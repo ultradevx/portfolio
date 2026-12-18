@@ -29,12 +29,12 @@ copy.addEventListener("click", async () => {
 
 // The page works without 3D, so a browser without WebGL only loses the pictures
 import("./scenes")
-  .then(({ startStack, startSphere }) => {
-    startStack(find<HTMLCanvasElement>("#stack"), find("#stack-spot"));
+  .then(({ startDesk, startSphere }) => {
     startSphere(
       find<HTMLCanvasElement>("#sphere"),
       find<HTMLInputElement>("#detail"),
       find<HTMLOutputElement>("#triangles"),
     );
+    return startDesk(find<HTMLCanvasElement>("#desk"), find("#desk-spot"));
   })
   .catch(() => root.classList.add("no-3d"));
