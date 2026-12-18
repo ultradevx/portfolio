@@ -7,11 +7,14 @@ import { reducedMotion } from "./dom";
 
 const BLUE = 0x4a7fe0;
 
-type Frame = (seconds: number) => void;
+type Stage = ReturnType<typeof createStage>;
+type Frame = (seconds: number, passed: number) => void;
 
 function createStage(canvas: HTMLCanvasElement, fov: number, distance: number) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = THREE.NeutralToneMapping;
+  // Asking for shader errors makes the page wait for the graphics card
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
 
   const scene = new THREE.Scene();
   const environment = new THREE.PMREMGenerator(renderer);
@@ -25,13 +28,15 @@ function createStage(canvas: HTMLCanvasElement, fov: number, distance: number) {
 }
 
 function animate(
-  { renderer, scene, camera }: ReturnType<typeof createStage>,
+  { renderer, scene, camera }: Stage,
   layout: (width: number, height: number) => void,
   frame: Frame,
 ) {
   const canvas = renderer.domElement;
-  const render = (seconds: number) => {
-    frame(seconds);
+  let seconds = 0;
+  const render = (passed = 0) => {
+    seconds += passed;
+    frame(seconds, passed);
     renderer.render(scene, camera);
   };
 
@@ -39,19 +44,23 @@ function animate(
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
     // Set here, because zooming the page changes it
-    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 3));
-    renderer.setSize(clientWidth, clientHeight, false);
+    const sharpness = Math.min(Math.max(devicePixelRatio, 1.5), 3);
+    renderer.setDrawingBufferSize(clientWidth, clientHeight, sharpness);
     camera.aspect = clientWidth / clientHeight;
     camera.updateProjectionMatrix();
     const height = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
     layout(height * camera.aspect, height);
-    render(reducedMotion.matches ? 0 : performance.now() / 1000);
+    render();
   }).observe(canvas);
 
-  // Only draw while the canvas is on screen
+  // Only draw while the canvas is on screen, and go on from the same moment after a pause
   new IntersectionObserver(([entry]) => {
     const isPlaying = entry.isIntersecting && !reducedMotion.matches;
-    renderer.setAnimationLoop(isPlaying ? (ms) => render(ms / 1000) : null);
+    let last = performance.now();
+    renderer.setAnimationLoop(isPlaying ? (now) => {
+      render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
+      last = now;
+    } : null);
   }).observe(canvas);
 
   return render;
@@ -130,8 +139,25 @@ function addShine(desk: THREE.Object3D) {
   });
 }
 
+// Sends one picture per frame to the graphics card, so the page never waits for all of them
+async function sendPictures({ renderer }: Stage, model: THREE.Object3D) {
+  const pictures = new Set<THREE.Texture>();
+  model.traverse((part) => {
+    const picture = part instanceof THREE.Mesh && (part.material as THREE.MeshStandardMaterial).emissiveMap;
+    if (picture) pictures.add(picture);
+  });
+  for (const picture of pictures) {
+    renderer.initTexture(picture);
+    await new Promise(requestAnimationFrame);
+  }
+}
+
 // The screen shows a still picture until the video runs
-function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>, canvas: HTMLCanvasElement) {
+function playGame(
+  screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>,
+  { renderer, scene, camera }: Stage,
+) {
+  const canvas = renderer.domElement;
   const video = document.createElement("video");
   video.muted = video.loop = video.playsInline = video.hidden = true;
   for (const type of ["mp4", "webm"]) {
@@ -143,7 +169,7 @@ function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
   }
   canvas.after(video);
 
-  video.addEventListener("playing", () => {
+  video.addEventListener("playing", async () => {
     const still = screen.material.emissiveMap!;
     const film = new THREE.VideoTexture(video);
     film.colorSpace = THREE.SRGBColorSpace;
@@ -154,8 +180,11 @@ function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
     film.minFilter = THREE.LinearMipmapLinearFilter;
     film.anisotropy = still.anisotropy;
     film.needsUpdate = true;
-    screen.material.emissiveMap = film;
-    screen.material.needsUpdate = true;
+    const playing = screen.clone();
+    playing.material = screen.material.clone();
+    playing.material.emissiveMap = film;
+    await renderer.compileAsync(playing, camera, scene);
+    screen.material = playing.material;
   }, { once: true });
 
   // A browser that blocks autoplay lets the video start after the first tap
@@ -215,6 +244,8 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
     pointer.y = clientY / innerHeight - 0.5;
   });
 
+  await stage.renderer.compileAsync(stage.scene, stage.camera);
+  await sendPictures(stage, model);
   animate(
     stage,
     (width, height) => {
@@ -226,12 +257,11 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
       group.position.set(x, y, 0);
       group.scale.setScalar(Math.min(box.width / 6.9, box.height / 5) * unit);
     },
-    (seconds) => {
+    (seconds, passed) => {
       const turn = 0.55 + Math.sin(seconds * 0.4) * 0.1 + pointer.x * 0.4;
       const tilt = 0.5 + pointer.y * 0.2;
-      const ease = seconds ? 0.06 : 1;
-      group.rotation.x += (tilt - group.rotation.x) * ease;
-      group.rotation.y += (turn - group.rotation.y) * ease;
+      group.rotation.x = THREE.MathUtils.damp(group.rotation.x, tilt, 3, passed);
+      group.rotation.y = THREE.MathUtils.damp(group.rotation.y, turn, 3, passed);
       ring.rotation.z = -seconds * 0.15;
       sheep.position.y = ground + Math.max(0, Math.sin(seconds * 2.4)) ** 2 * 0.06;
       snow.children.forEach((flake) => {
@@ -242,7 +272,7 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
     },
   );
   canvas.classList.add("ready");
-  if (!reducedMotion.matches) playGame(screen, canvas);
+  if (!reducedMotion.matches) playGame(screen, stage);
 }
 
 function createDot() {
@@ -257,7 +287,7 @@ function createDot() {
 
 export type Step = "points" | "triangles" | "light";
 
-export function startTeapot(
+export async function startTeapot(
   canvas: HTMLCanvasElement,
   slider: HTMLInputElement,
   output: HTMLOutputElement,
@@ -298,14 +328,25 @@ export function startTeapot(
   light.position.set(-3, 4, 5);
   stage.scene.add(teapot, light);
 
+  // Prepares every step, so that changing it never stops the page
+  surface.geometry = points.geometry = new TeapotGeometry(1, 2).deleteAttribute("uv");
+  for (const material of [invisible, lit]) {
+    surface.material = material;
+    await stage.renderer.compileAsync(stage.scene, stage.camera);
+  }
+
   const turn = { x: 0.35, y: -0.4 };
   const render = animate(
     stage,
     (width, height) => teapot.scale.setScalar(Math.min(width / 5, height / 2.9)),
-    (seconds) => teapot.rotation.set(turn.x, turn.y + seconds * 0.25, 0),
+    (seconds, passed) => {
+      const follow = (from: number, to: number) => (passed ? THREE.MathUtils.damp(from, to, 10, passed) : to);
+      teapot.rotation.x = follow(teapot.rotation.x, turn.x);
+      teapot.rotation.y = follow(teapot.rotation.y, turn.y + seconds * 0.25);
+    },
   );
   const refresh = () => {
-    if (reducedMotion.matches) render(0);
+    if (reducedMotion.matches) render();
   };
 
   function showDetail() {

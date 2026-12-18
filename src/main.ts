@@ -65,17 +65,26 @@ for (const type of ["pointerdown", "focusin"]) {
 }
 
 const shot = find<HTMLImageElement>("#shot");
-onChoose(".gallery", ({ image, alt }) => {
-  shot.src = `/images/lendloop-${image}.jpg`;
+let chosen = 0;
+onChoose(".gallery", async ({ image, alt }) => {
+  const choice = ++chosen;
+  const next = new Image();
+  next.src = `/images/lendloop-${image}.jpg`;
+  await next.decode().catch(() => {});
+  if (choice !== chosen) return;
+  shot.src = next.src;
   shot.alt = alt ?? "";
 });
 
-// The game video plays by itself while it is on screen, like a GIF
+// The game video plays by itself while it is on screen, like a GIF. It only gets
+// buttons when it can't do that, because drawing them makes scrolling stop
 const film = find<HTMLVideoElement>(".project video");
-if (!reducedMotion.matches) {
+if (reducedMotion.matches) {
+  film.controls = true;
+} else {
   const onScreen = new IntersectionObserver(([{ isIntersecting }]) => {
-    if (isIntersecting) film.play().catch(() => {});
-    else film.pause();
+    if (!isIntersecting) return film.pause();
+    film.play().catch((error: Error) => (film.controls ||= error.name === "NotAllowedError"));
   }, { threshold: 0.4 });
   onScreen.observe(film);
 }
@@ -89,14 +98,14 @@ copy.addEventListener("click", async () => {
 
 // The page works without 3D, so a browser without WebGL only loses the pictures
 import("./scenes")
-  .then(({ startDesk, startTeapot }) => {
-    const showStep = startTeapot(
+  .then(async ({ startDesk, startTeapot }) => {
+    await startDesk(find<HTMLCanvasElement>("#desk"), find("#desk-spot"));
+    const showStep = await startTeapot(
       find<HTMLCanvasElement>("#teapot"),
       find<HTMLInputElement>("#detail"),
       find<HTMLOutputElement>("#triangles"),
     );
     onChoose(".demo", ({ step }) => showStep(step as Step));
     buildOnFirstSight(find(".demo"));
-    return startDesk(find<HTMLCanvasElement>("#desk"), find("#desk-spot"));
   })
   .catch(() => root.classList.add("no-3d"));

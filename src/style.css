@@ -13,6 +13,8 @@
   --wait: light-dark(#a35a08, #f3bd72);
   --button: light-dark(#2f68cf, #3d74d6);
   --button-hover: light-dark(#2558b5, #3467c2);
+  --lift: 0 0.75rem 2rem rgb(40 70 140 / 0.14);
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --gap: clamp(2rem, 5vw, 4.5rem);
 }
 [data-theme="dark"] { color-scheme: dark; }
@@ -35,16 +37,31 @@ dt { font-weight: 550; }
 a { color: var(--link); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; cursor: pointer; }
-a, button, .courses li, .ways li, .more > li { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.4s var(--smooth); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
 .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .tags { display: flex; flex-wrap: wrap; align-content: start; gap: 0.375rem; }
-.tags li { padding: 0.125rem 0.625rem; border-radius: 0.5rem; background: #5d6b84; color: #fff; font-size: 0.875rem; font-weight: 500; }
-.tags .back { background: #3d6cc0; }
-.tags .front { background: #2a7a5a; }
-.tags .games { background: #6a5abf; }
+.tags li { padding: 0.125rem 0.625rem; border-radius: 0.5rem; color: #fff; font-size: 0.875rem; font-weight: 500; }
+.tags .laravel { background: #cf3427; }
+.tags .react { background: #0b748c; }
+.tags .mysql { background: #a85c08; }
+.tags .figma { background: #8a44d6; }
+.tags .vue { background: #21805a; }
+.tags .next { background: light-dark(#23272f, #4c566a); }
+.tags .typescript { background: #2d6cb8; }
+.tags .convex { background: #b4431c; }
+.tags .clerk { background: #5f46e8; }
+.tags .n8n { background: #c92e5c; }
+.tags .docker { background: #0f6fb5; }
+.tags .cpp { background: #0a5a9c; }
+.tags .opengl { background: #42708c; }
+.tags .raylib { background: #515866; }
+.tags .godot { background: #36739f; }
+.tags .gdscript { background: #2b5f86; }
+.tags .go { background: #057794; }
+.tags .cmake { background: #24783c; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem 1.25rem; }
 .about { display: grid; align-content: start; gap: 1rem; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 3; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--button); color: #fff; }
@@ -66,7 +83,7 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .plain:hover { border-color: var(--link); }
 
 /* Hero */
-#top { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: min(100svh - 4.75rem, 50rem); overflow: clip; background: var(--sky); }
+#top { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: min(100svh - 4.75rem, 50rem); overflow: clip; background: radial-gradient(40rem 20rem at 76% 46%, light-dark(#dcd6fb, #35386a), transparent), radial-gradient(34rem 24rem at 55% 85%, light-dark(#d3f0e4, #20444a), transparent), var(--sky); }
 #desk { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 #desk.ready { opacity: 1; }
 #desk-spot { margin-right: clamp(-6rem, (70rem - 100vw) / 4, 0rem); }
@@ -74,7 +91,7 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .no-3d .teaching { grid-template-columns: minmax(0, 1fr); }
 .hero, .glance { position: relative; }
 
-.bar { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--sky) 90%, transparent); backdrop-filter: blur(12px); }
+.bar { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--sky) 97%, transparent); }
 .top { display: flex; align-items: center; gap: 1rem 2rem; padding-block: 1rem; }
 .top a { color: inherit; text-decoration: none; }
 .top :is(a:hover, [aria-current="true"]) { color: var(--link); }
@@ -84,9 +101,9 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .menu { position: relative; }
 .menu button { display: flex; align-items: center; gap: 0.25rem; padding: 0; border: 0; background: none; }
 .menu button:hover { color: var(--link); }
-.menu .arrow { width: 0.875rem; transition: rotate 0.15s; }
+.menu .arrow { width: 0.875rem; transition: rotate 0.25s var(--smooth); }
 .menu [aria-expanded="true"] .arrow { rotate: 180deg; }
-.menu ul { position: absolute; top: calc(100% + 0.75rem); left: -0.75rem; width: max-content; max-width: calc(100vw - 2.5rem); padding: 0.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--raised); box-shadow: 0 1rem 2.5rem rgb(40 70 140 / 0.16); white-space: normal; opacity: 0; visibility: hidden; translate: 0 -0.25rem; transition: opacity 0.15s, translate 0.15s, visibility 0.15s; }
+.menu ul { position: absolute; top: calc(100% + 0.75rem); left: -0.75rem; width: max-content; max-width: calc(100vw - 2.5rem); padding: 0.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--raised); box-shadow: 0 1rem 2.5rem rgb(40 70 140 / 0.16); white-space: normal; opacity: 0; visibility: hidden; translate: 0 -0.25rem; transition: opacity 0.25s var(--smooth), translate 0.25s var(--smooth), visibility 0.25s; }
 .menu [aria-expanded="true"] + ul { opacity: 1; visibility: visible; translate: none; }
 .menu li a { display: grid; grid-template-columns: 2.25rem auto; align-items: center; gap: 0 0.75rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 0.625rem; }
 .menu li a:hover { background: var(--sky); }
@@ -103,6 +120,7 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem 2rem; padding-block: 1rem 2rem; }
 .hero-text { display: grid; align-content: center; justify-items: start; gap: 1.5rem; }
 .hero h1 { max-width: 13ch; }
+.hero em { background: linear-gradient(100deg, light-dark(#2f68cf, #8fb8ff), light-dark(#7a52d1, #c3b0ff)); background-clip: text; color: transparent; font-style: normal; }
 .hero p { max-width: 31rem; font-size: 1.125rem; color: var(--muted); }
 .hero .status, .invite .status { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.875rem; border-radius: 2rem; background: var(--mint); color: var(--good); font-size: 0.9375rem; font-weight: 500; }
 .hero .status { margin-bottom: -0.5rem; }
@@ -123,8 +141,11 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .jobs > li::before { content: ""; position: absolute; left: calc(1.5rem - 1px); top: 0; bottom: 0; width: 2px; background: var(--line); }
 .jobs > li:first-child::before { top: 2rem; }
 .jobs > li:last-child::before { bottom: auto; height: 2rem; }
-.badge { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.875rem; background: var(--sky); color: var(--link); font-size: 1.125rem; font-weight: 600; }
-.jobs > li:first-child .badge { background: var(--button); color: #fff; }
+.badge { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.875rem; color: #fff; font-size: 1.125rem; font-weight: 600; }
+:is(#korek, [href="#korek"]) .badge { background: #2f68cf; }
+:is(#jiasaz, [href="#jiasaz"]) .badge { background: #21805a; }
+:is(#udemy, [href="#udemy"]) .badge { background: #8a44d6; }
+:is(#university, [href="#university"]) .badge { background: #0b748c; }
 .role { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; min-height: 3rem; }
 .jobs p { color: var(--muted); }
 .jobs .where { grid-column: 1 / -1; color: var(--link); font-weight: 500; }
@@ -177,7 +198,7 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
   60%, to { transform: translate(var(--x), var(--y)); }
 }
 
-.rise { transition: opacity 0.6s ease-out, translate 0.6s ease-out; }
+.rise, .more > li { transition: opacity 0.8s var(--smooth), translate 0.8s var(--smooth), box-shadow 0.4s var(--smooth), border-color 0.15s; }
 .unseen { opacity: 0; translate: 0 1.25rem; }
 
 /* Projects */
@@ -197,7 +218,7 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .more-title { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
 .more > li { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--raised); }
-.more > li:hover { border-color: var(--link); }
+.more > li:hover { border-color: var(--link); box-shadow: var(--lift); }
 .more h4 { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; font-size: 1.0625rem; font-weight: 550; color: var(--muted); }
 .more a { text-decoration: none; }
 .more a::after { content: ""; position: absolute; inset: 0; border-radius: 1.25rem; }
@@ -227,7 +248,7 @@ a, button, .courses li, .ways li, .more > li { transition: color 0.15s, backgrou
 .teaching .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .courses { display: grid; gap: 0.75rem; }
 .courses li { position: relative; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: 0 0.875rem; padding: 1rem 1.25rem 1rem 1rem; border: 1px solid transparent; border-radius: 1rem; background: var(--raised); }
-.courses li:hover { border-color: var(--link); }
+.courses li:hover { border-color: var(--link); box-shadow: var(--lift); }
 .courses svg { grid-row: span 2; width: 2.75rem; height: 2.75rem; padding: 0.625rem; border-radius: 0.75rem; background: var(--sky); color: var(--ink); }
 .courses h3 { align-self: end; font-size: 1.125rem; }
 .courses a { text-decoration: none; }
