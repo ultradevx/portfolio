@@ -2,6 +2,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import { find, reducedMotion } from "./dom";
 import { startDrawings } from "./drawings";
+import { startMotion } from "./motion";
 import type { Step } from "./scenes";
 
 const root = document.documentElement;
@@ -22,16 +23,46 @@ function onChoose(group: string, choose: (data: DOMStringMap) => void) {
   }
 }
 
+// The first time the teapot is on screen it is built step by step, unless you already use it
+function buildOnFirstSight(demo: HTMLElement) {
+  if (reducedMotion.matches) return;
+  let isUsed = false;
+  for (const type of ["pointerdown", "keydown"]) demo.addEventListener(type, () => (isUsed = true));
+  const steps = demo.querySelectorAll<HTMLButtonElement>(".tabs button");
+  const onScreen = new IntersectionObserver(([{ isIntersecting }]) => {
+    if (!isIntersecting) return;
+    onScreen.disconnect();
+    steps.forEach((step, place) => setTimeout(() => isUsed || step.click(), place * 1300));
+  }, { threshold: 0.6 });
+  onScreen.observe(demo);
+}
+
 startDrawings();
+startMotion();
 
 // Marks the part of the page you are reading in the top bar
 const currentPart = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    const link = document.querySelector(`.bar nav [href="#${target.id}"]`);
+    const link = document.querySelector(`.bar nav > [href="#${target.id}"], .bar [data-part="${target.id}"]`);
     link?.setAttribute("aria-current", String(isIntersecting));
   }
 }, { rootMargin: "-45% 0px -55%" });
 document.querySelectorAll("main section, #contact").forEach((part) => currentPart.observe(part));
+
+// The Experience menu in the top bar closes after a choice, on Escape and on a click outside
+const menu = find(".menu");
+const opener = find<HTMLButtonElement>(".menu button");
+const openMenu = (isOpen: boolean) => opener.setAttribute("aria-expanded", String(isOpen));
+opener.addEventListener("click", () => openMenu(opener.getAttribute("aria-expanded") === "false"));
+menu.addEventListener("click", ({ target }) => (target as Element).closest("a") && openMenu(false));
+menu.addEventListener("keydown", ({ key }) => {
+  if (key !== "Escape") return;
+  openMenu(false);
+  opener.focus();
+});
+for (const type of ["pointerdown", "focusin"]) {
+  addEventListener(type, ({ target }) => menu.contains(target as Node) || openMenu(false));
+}
 
 const shot = find<HTMLImageElement>("#shot");
 onChoose(".gallery", ({ image, alt }) => {
@@ -65,6 +96,7 @@ import("./scenes")
       find<HTMLOutputElement>("#triangles"),
     );
     onChoose(".demo", ({ step }) => showStep(step as Step));
+    buildOnFirstSight(find(".demo"));
     return startDesk(find<HTMLCanvasElement>("#desk"), find("#desk-spot"));
   })
   .catch(() => root.classList.add("no-3d"));

@@ -5,7 +5,7 @@ import { TeapotGeometry } from "three/addons/geometries/TeapotGeometry.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { reducedMotion } from "./dom";
 
-const GOLD = 0xf3b95f;
+const BLUE = 0x4a7fe0;
 
 type Frame = (seconds: number) => void;
 
@@ -79,6 +79,39 @@ function createShadow() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.6;
   return shadow;
+}
+
+// A grid on the floor that fades out towards its edge
+function createFloor() {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext("2d")!;
+  context.strokeStyle = "rgb(110 140 200 / 0.55)";
+  context.lineWidth = 2;
+  for (let at = 0; at <= size; at += size / 16) {
+    context.moveTo(at, 0);
+    context.lineTo(at, size);
+    context.moveTo(0, at);
+    context.lineTo(size, at);
+  }
+  context.stroke();
+  const fade = context.createRadialGradient(size / 2, size / 2, size / 8, size / 2, size / 2, size / 2);
+  fade.addColorStop(0, "rgb(0 0 0 / 1)");
+  fade.addColorStop(1, "rgb(0 0 0 / 0)");
+  context.globalCompositeOperation = "destination-in";
+  context.fillStyle = fade;
+  context.fillRect(0, 0, size, size);
+
+  const grid = new THREE.CanvasTexture(canvas);
+  grid.colorSpace = THREE.SRGBColorSpace;
+  grid.anisotropy = 8;
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(6, 6),
+    new THREE.MeshBasicMaterial({ map: grid, transparent: true, depthWrite: false, toneMapped: false }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  return floor;
 }
 
 // The light is already painted into the texture, so the material only adds the shine
@@ -230,10 +263,12 @@ export function startTeapot(
   output: HTMLOutputElement,
 ) {
   const stage = createStage(canvas, 30, 6);
-  const lit = new THREE.MeshStandardMaterial({
-    color: GOLD,
-    roughness: 0.25,
-    flatShading: true,
+  stage.scene.environmentIntensity = 0.9;
+  const lit = new THREE.MeshPhysicalMaterial({
+    color: BLUE,
+    roughness: 0.35,
+    clearcoat: 1,
+    clearcoatRoughness: 0.15,
     side: THREE.DoubleSide,
     polygonOffset: true,
     polygonOffsetFactor: 1,
@@ -246,17 +281,18 @@ export function startTeapot(
     polygonOffsetFactor: 6,
   });
   const surface = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(new THREE.BufferGeometry(), lit);
-  const line = new THREE.LineBasicMaterial({ transparent: true });
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), line);
+  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BLUE }));
   const points = new THREE.Points(
     surface.geometry,
-    new THREE.PointsMaterial({ color: 0xd48a24, size: 0.14, map: createDot(), alphaTest: 0.5 }),
+    new THREE.PointsMaterial({ color: 0x2f68cf, size: 0.14, map: createDot(), alphaTest: 0.5 }),
   );
   const teapot = new THREE.Group();
   const shadow = createShadow();
   shadow.scale.setScalar(0.42);
-  shadow.position.y = -1;
-  teapot.add(surface, lines, points, shadow);
+  shadow.position.y = -0.8;
+  const floor = createFloor();
+  floor.position.y = -0.81;
+  teapot.add(floor, shadow, surface, lines, points);
 
   const light = new THREE.DirectionalLight(0xffffff, 2.2);
   light.position.set(-3, 4, 5);
@@ -265,7 +301,7 @@ export function startTeapot(
   const turn = { x: 0.35, y: -0.4 };
   const render = animate(
     stage,
-    (width, height) => teapot.scale.setScalar(Math.min(width / 4.6, height / 2.9)),
+    (width, height) => teapot.scale.setScalar(Math.min(width / 5, height / 2.9)),
     (seconds) => teapot.rotation.set(turn.x, turn.y + seconds * 0.25, 0),
   );
   const refresh = () => {
@@ -288,12 +324,9 @@ export function startTeapot(
   }
 
   function showStep(step: Step) {
-    const isLit = step === "light";
-    surface.material = isLit ? lit : invisible;
-    lines.visible = step !== "points";
-    line.color.set(isLit ? 0x8a5a14 : 0xd48a24);
-    line.opacity = isLit ? 0.3 : 1;
-    points.visible = !isLit;
+    surface.material = step === "light" ? lit : invisible;
+    lines.visible = step === "triangles";
+    points.visible = step !== "light";
     refresh();
   }
 
