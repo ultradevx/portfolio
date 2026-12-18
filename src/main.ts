@@ -1,6 +1,7 @@
 import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import { find } from "./dom";
+import type { Step } from "./scenes";
 
 const root = document.documentElement;
 find("#theme").addEventListener("click", () => {
@@ -8,17 +9,23 @@ find("#theme").addEventListener("click", () => {
   localStorage.setItem("theme", root.dataset.theme);
 });
 
-const shot = find<HTMLImageElement>("#shot");
-const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tabs button")];
-for (const tab of tabs) {
-  tab.addEventListener("click", () => {
-    shot.src = `/images/lendloop-${tab.dataset.image}.jpg`;
-    shot.alt = tab.dataset.alt ?? "";
-    for (const other of tabs) {
-      other.setAttribute("aria-pressed", String(other === tab));
-    }
-  });
+function onChoose(group: string, choose: (data: DOMStringMap) => void) {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(`${group} .tabs button`)];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const other of buttons) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      choose(button.dataset);
+    });
+  }
 }
+
+const shot = find<HTMLImageElement>("#shot");
+onChoose(".gallery", ({ image, alt }) => {
+  shot.src = `/images/lendloop-${image}.jpg`;
+  shot.alt = alt ?? "";
+});
 
 const copy = find<HTMLButtonElement>("#copy");
 copy.addEventListener("click", async () => {
@@ -29,12 +36,13 @@ copy.addEventListener("click", async () => {
 
 // The page works without 3D, so a browser without WebGL only loses the pictures
 import("./scenes")
-  .then(({ startDesk, startSphere }) => {
-    startSphere(
-      find<HTMLCanvasElement>("#sphere"),
+  .then(({ startDesk, startTeapot }) => {
+    const showStep = startTeapot(
+      find<HTMLCanvasElement>("#teapot"),
       find<HTMLInputElement>("#detail"),
       find<HTMLOutputElement>("#triangles"),
     );
+    onChoose(".demo", ({ step }) => showStep(step as Step));
     return startDesk(find<HTMLCanvasElement>("#desk"), find("#desk-spot"));
   })
   .catch(() => root.classList.add("no-3d"));

@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mohammed Khalid, full-stack engineer</title>
-    <meta name="description" content="Full-stack engineer in Erbil, Iraq. I build web systems with Laravel and React, make my own apps and tools, and teach C++ graphics." />
-    <meta property="og:title" content="Mohammed Khalid, full-stack engineer" />
+    <title>Mohammed Khalid, full-stack engineer and game developer</title>
+    <meta name="description" content="Full-stack engineer and game developer in Erbil, Iraq. I build web systems with Laravel and React, make games with Godot and Unity, and teach 3D graphics." />
+    <meta property="og:title" content="Mohammed Khalid, full-stack engineer and game developer" />
     <meta property="og:description" content="I build systems that finish what they start." />
     <meta property="og:url" content="https://ultradevx.vercel.app/" />
     <meta property="og:image" content="https://ultradevx.vercel.app/images/share.png" />
@@ -42,9 +42,9 @@
         <div class="hero-text">
           <h1>I build systems that finish what they start.</h1>
           <p>
-            I'm a full-stack engineer in Erbil, Iraq. I build web systems with
-            Laravel and React, make my own apps and tools, and teach C++
-            graphics.
+            I'm a full-stack engineer and game developer in Erbil, Iraq. I build
+            web systems with Laravel and React, make games with Godot and Unity,
+            and teach 3D graphics on Udemy.
           </p>
           <p class="actions">
             <a class="button primary" href="#experience">See my work</a>
@@ -58,7 +58,7 @@
         <li><a href="#experience">Company systems</a><span>Led the build of a company-wide CRM</span></li>
         <li><a href="#experience">Client work</a><span>Online shops, shipping and HR</span></li>
         <li><a href="#projects">My own projects</a><span>LendLoop, oopsdex and an OpenGL kit</span></li>
-        <li><a href="#teaching">Teaching</a><span>500+ students on Udemy</span></li>
+        <li><a href="#teaching">Games and graphics</a><span>Godot, Unity and two Udemy courses</span></li>
       </ul>
     </div>
 
@@ -151,6 +151,11 @@
           <h3 class="more-title">More projects</h3>
           <ul class="more">
             <li>
+              <strong>Walk the Curled World</strong>
+              <p>My own 3D open-world game, still in progress. Its snowy villages sit on a ground that curls up into the sky.</p>
+              <span>Godot</span>
+            </li>
+            <li>
               <a href="https://github.com/ultradevx/oopsdex">oopsdex</a>
               <p>A handbook of error messages. Point it at a log to find the cause and the fix.</p>
               <span>Go</span>
@@ -170,21 +175,40 @@
       </section>
 
       <section id="teaching" class="wrap teaching">
-        <div class="sphere">
-          <canvas id="sphere" aria-hidden="true"></canvas>
-          <label for="detail">Detail: <output id="triangles" for="detail"></output></label>
-          <input id="detail" type="range" min="4" max="48" value="8" />
+        <div class="demo">
+          <canvas id="teapot" aria-hidden="true"></canvas>
+          <div class="controls">
+            <div class="tabs" role="group" aria-label="Steps of drawing the teapot">
+              <button type="button" aria-pressed="false" data-step="points">Points</button>
+              <button type="button" aria-pressed="false" data-step="triangles">Triangles</button>
+              <button type="button" aria-pressed="true" data-step="light">Light</button>
+            </div>
+            <div class="detail">
+              <label for="detail">Detail</label>
+              <output id="triangles" for="detail"></output>
+              <input id="detail" type="range" min="2" max="10" value="4" />
+            </div>
+          </div>
         </div>
         <div class="about">
           <h2>I teach graphics, one triangle at a time</h2>
           <p>
-            3D shapes on a screen are usually made of triangles.
-            <span class="needs-3d">Move the slider to add more, and watch a rough ball turn into a smooth one.</span>
+            A 3D shape starts as points. Join them into triangles, add light, and
+            it looks solid.
+            <span class="needs-3d">The teapot is a famous test model: try the steps, move the slider, and drag it to turn it.</span>
           </p>
-          <p>Since 2021, 500+ students have taken my two C++ courses on Udemy.</p>
+          <p>Since 2021, 500+ students have taken my two graphics courses on Udemy.</p>
           <ul class="courses">
-            <li><a href="https://www.udemy.com/course/modern-opengl/">Modern OpenGL</a><span>100+ lectures, rated 4 out of 5</span></li>
-            <li><a href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/">Raylib</a><span>Rated 4.5 out of 5</span></li>
+            <li>
+              <h3><a href="https://www.udemy.com/course/modern-opengl/">Modern OpenGL</a></h3>
+              <p>100+ lectures on 3D graphics</p>
+              <p class="rating"><span class="stars" style="--rating: 4" aria-hidden="true">★★★★★</span> 4 out of 5</p>
+            </li>
+            <li>
+              <h3><a href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/">Raylib</a></h3>
+              <p>A fast and easy graphics library</p>
+              <p class="rating"><span class="stars" style="--rating: 4.5" aria-hidden="true">★★★★★</span> 4.5 out of 5</p>
+            </li>
           </ul>
         </div>
       </section>
@@ -195,7 +219,7 @@
           <dl class="skills">
             <div><dt>Back end</dt><dd>PHP, Laravel, Livewire, MySQL, REST APIs</dd></div>
             <div><dt>Front end</dt><dd>React, Next.js, TypeScript, Vue.js, Angular, Tailwind CSS</dd></div>
-            <div><dt>Graphics</dt><dd>C++, OpenGL, Raylib, three.js</dd></div>
+            <div><dt>Games and graphics</dt><dd>Godot, Unity, C++, OpenGL, Raylib, three.js</dd></div>
             <div><dt>Tools</dt><dd>Git, Docker, n8n, Figma</dd></div>
             <div><dt>Also</dt><dd>Python, Java, Go</dd></div>
             <div><dt>Languages</dt><dd>Kurdish, English, Arabic, and German in progress</dd></div>

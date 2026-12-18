@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { TeapotGeometry } from "three/addons/geometries/TeapotGeometry.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { reducedMotion } from "./dom";
 
 const GOLD = 0xf3b95f;
@@ -9,7 +11,6 @@ type Frame = (seconds: number) => void;
 
 function createStage(canvas: HTMLCanvasElement, fov: number, distance: number) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
 
   const scene = new THREE.Scene();
@@ -37,6 +38,8 @@ function animate(
   new ResizeObserver(() => {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
+    // Set here, because zooming the page changes it
+    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 3));
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;
     camera.updateProjectionMatrix();
@@ -54,35 +57,94 @@ function animate(
   return render;
 }
 
-function createBall(geometry: THREE.BufferGeometry) {
-  const ball = new THREE.Mesh(
-    geometry,
-    new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.6, flatShading: true }),
+function createShadow() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const context = canvas.getContext("2d")!;
+  const fade = context.createRadialGradient(128, 128, 40, 128, 128, 128);
+  fade.addColorStop(0, "rgb(24 40 80 / 0.4)");
+  fade.addColorStop(1, "rgb(24 40 80 / 0)");
+  context.fillStyle = fade;
+  context.fillRect(0, 0, 256, 256);
+
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(8, 6.2),
+    new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(canvas),
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    }),
   );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -0.6;
+  return shadow;
+}
+
+// The light is already painted into the texture, so the material only adds the shine
+function addShine(desk: THREE.Object3D) {
+  desk.traverse((part) => {
+    if (!(part instanceof THREE.Mesh)) return;
+    const { map, name } = part.material as THREE.MeshStandardMaterial;
+    if (map) map.anisotropy = 8;
+    part.material = new THREE.MeshStandardMaterial({
+      color: 0x000000,
+      emissive: 0xffffff,
+      emissiveMap: map,
+      roughness: name === "gloss" ? 0.18 : 0.5,
+      toneMapped: false,
+    });
+  });
+}
+
+function showTriangles(ball: THREE.Mesh) {
+  ball.material = new THREE.MeshStandardMaterial({
+    color: GOLD,
+    roughness: 0.4,
+    flatShading: true,
+  });
   const edges = new THREE.LineSegments(
-    new THREE.EdgesGeometry(geometry),
+    new THREE.EdgesGeometry(ball.geometry),
     new THREE.LineBasicMaterial({ color: 0x8a5a14, transparent: true, opacity: 0.3 }),
   );
   ball.add(edges);
-  return ball;
+}
+
+// Snow falls in front of the game screen
+function createSnow() {
+  const snow = new THREE.Group();
+  snow.position.set(1.72, 1.06, -0.66);
+  snow.rotation.y = -0.42;
+  const shape = new THREE.SphereGeometry(0.01, 8, 6);
+  const white = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  for (let i = 0; i < 24; i++) {
+    const flake = new THREE.Mesh(shape, white);
+    flake.position.set((Math.random() - 0.5) * 1.5, 0, 0.04 + Math.random() * 0.28);
+    flake.userData.start = Math.random();
+    snow.add(flake);
+  }
+  return snow;
 }
 
 export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
   const stage = createStage(canvas, 24, 17);
-  const { scene: model } = await new GLTFLoader().loadAsync("/models/desk.glb");
-  const desk = model.getObjectByName("desk") as THREE.Mesh;
-  const ballModel = model.getObjectByName("ball") as THREE.Mesh;
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const { scene: model } = await loader.loadAsync("/models/desk.glb");
+  const getPart = (name: string) => model.getObjectByName(name)!;
 
-  // The light is already painted into the texture
-  const { map } = desk.material as THREE.MeshStandardMaterial;
-  desk.material = new THREE.MeshBasicMaterial({ map, toneMapped: false });
-  const ball = createBall(ballModel.geometry);
-  ball.position.copy(ballModel.position);
+  const ball = getPart("ball") as THREE.Mesh;
+  const sheep = getPart("sheep");
+  const ground = sheep.position.y;
+  const snow = createSnow();
+  addShine(getPart("desk"));
+  addShine(getPart("picture"));
+  showTriangles(ball);
 
+  model.add(createShadow(), snow);
+  model.position.y = -0.55;
   const group = new THREE.Group();
-  group.add(desk, ball);
+  group.add(model);
   group.rotation.set(0.5, 0.55, 0);
-  for (const part of group.children) part.position.y -= 0.6;
 
   const light = new THREE.DirectionalLight(0xffffff, 2);
   light.position.set(-3, 6, 5);
@@ -103,7 +165,7 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
       const x = (box.left + box.width / 2 - stageBox.left) * unit - width / 2;
       const y = height / 2 - (box.top + box.height / 2 - stageBox.top) * unit;
       group.position.set(x, y, 0);
-      group.scale.setScalar(Math.min(box.width / 5.8, box.height / 4.8) * unit);
+      group.scale.setScalar(Math.min(box.width / 6.9, box.height / 5) * unit);
     },
     (seconds) => {
       const turn = 0.55 + Math.sin(seconds * 0.4) * 0.1 + pointer.x * 0.4;
@@ -112,59 +174,112 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
       group.rotation.x += (tilt - group.rotation.x) * ease;
       group.rotation.y += (turn - group.rotation.y) * ease;
       ball.rotation.y = seconds * 0.4;
+      sheep.position.y = ground + Math.max(0, Math.sin(seconds * 2.4)) ** 2 * 0.06;
+      snow.children.forEach((flake) => {
+        const fallen = (seconds * 0.1 + flake.userData.start) % 1;
+        flake.position.y = 0.54 - fallen * 0.98;
+        flake.scale.setScalar(Math.min(1, fallen * 8, (1 - fallen) * 8));
+      });
     },
   );
   canvas.classList.add("ready");
 }
 
-export function startSphere(
+function createDot() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const context = canvas.getContext("2d")!;
+  context.fillStyle = "white";
+  context.arc(32, 32, 30, 0, Math.PI * 2);
+  context.fill();
+  return new THREE.CanvasTexture(canvas);
+}
+
+export type Step = "points" | "triangles" | "light";
+
+export function startTeapot(
   canvas: HTMLCanvasElement,
   slider: HTMLInputElement,
   output: HTMLOutputElement,
 ) {
   const stage = createStage(canvas, 30, 6);
-  const surface = new THREE.Mesh(
-    new THREE.BufferGeometry(),
-    new THREE.MeshStandardMaterial({
-      color: GOLD,
-      roughness: 0.6,
-      flatShading: true,
-      polygonOffset: true,
-      polygonOffsetFactor: 1,
-    }),
+  const lit = new THREE.MeshStandardMaterial({
+    color: GOLD,
+    roughness: 0.25,
+    flatShading: true,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+  });
+  // Draws nothing, but still hides the points and lines at the back
+  const invisible = new THREE.MeshBasicMaterial({
+    colorWrite: false,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 6,
+  });
+  const surface = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(new THREE.BufferGeometry(), lit);
+  const line = new THREE.LineBasicMaterial({ transparent: true });
+  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), line);
+  const points = new THREE.Points(
+    surface.geometry,
+    new THREE.PointsMaterial({ color: 0xd48a24, size: 0.14, map: createDot(), alphaTest: 0.5 }),
   );
-  const edges = new THREE.LineSegments(
-    new THREE.BufferGeometry(),
-    new THREE.LineBasicMaterial({ color: 0x8a5a14, transparent: true, opacity: 0.35 }),
-  );
-  const ball = new THREE.Group();
-  ball.add(surface, edges);
-  ball.rotation.x = 0.35;
+  const teapot = new THREE.Group();
+  const shadow = createShadow();
+  shadow.scale.setScalar(0.42);
+  shadow.position.y = -1;
+  teapot.add(surface, lines, points, shadow);
 
-  const light = new THREE.DirectionalLight(0xffffff, 2);
-  light.position.set(3, 4, 5);
-  stage.scene.add(ball, light);
+  const light = new THREE.DirectionalLight(0xffffff, 2.2);
+  light.position.set(-3, 4, 5);
+  stage.scene.add(teapot, light);
 
-  function update() {
-    const detail = Number(slider.value);
-    surface.geometry.dispose();
-    edges.geometry.dispose();
-    surface.geometry = new THREE.SphereGeometry(1, detail, Math.round(detail / 2) + 1);
-    edges.geometry = new THREE.WireframeGeometry(surface.geometry);
-    const triangles = (surface.geometry.index?.count ?? 0) / 3;
-    output.value = `${triangles.toLocaleString("en")} triangles`;
-  }
-  update();
-
+  const turn = { x: 0.35, y: -0.4 };
   const render = animate(
     stage,
-    (width, height) => ball.scale.setScalar(Math.min(width, height) / 2.5),
-    (seconds) => {
-      ball.rotation.y = seconds * 0.25;
-    },
+    (width, height) => teapot.scale.setScalar(Math.min(width / 4.6, height / 2.9)),
+    (seconds) => teapot.rotation.set(turn.x, turn.y + seconds * 0.25, 0),
   );
-  slider.addEventListener("input", () => {
-    update();
+  const refresh = () => {
     if (reducedMotion.matches) render(0);
+  };
+
+  function showDetail() {
+    surface.geometry.dispose();
+    lines.geometry.dispose();
+    surface.geometry = new TeapotGeometry(1, Number(slider.value)).center();
+    // With these, every dot would show only one pixel of its picture
+    surface.geometry.deleteAttribute("uv");
+    points.geometry = surface.geometry;
+    lines.geometry = new THREE.WireframeGeometry(surface.geometry);
+    const triangles = surface.geometry.index!.count / 3;
+    output.value = `${triangles.toLocaleString("en")} triangles`;
+    const filled = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+    slider.style.setProperty("--filled", `${filled * 100}%`);
+    refresh();
+  }
+
+  function showStep(step: Step) {
+    const isLit = step === "light";
+    surface.material = isLit ? lit : invisible;
+    lines.visible = step !== "points";
+    line.color.set(isLit ? 0x8a5a14 : 0xd48a24);
+    line.opacity = isLit ? 0.3 : 1;
+    points.visible = !isLit;
+    refresh();
+  }
+
+  slider.addEventListener("input", showDetail);
+  canvas.addEventListener("pointerdown", ({ pointerId }) => canvas.setPointerCapture(pointerId));
+  canvas.addEventListener("pointermove", ({ pointerId, movementX, movementY }) => {
+    if (!canvas.hasPointerCapture(pointerId)) return;
+    turn.y += movementX * 0.01;
+    turn.x = THREE.MathUtils.clamp(turn.x + movementY * 0.01, -1.2, 1.2);
+    refresh();
   });
+
+  showDetail();
+  showStep("light");
+  return showStep;
 }
