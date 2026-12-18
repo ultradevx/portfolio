@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohammed Khalid, full-stack engineer</title>
+    <meta name="description" content="Full-stack engineer in Erbil, Iraq. I build web systems with Laravel and React, make my own apps and tools, and teach C++ graphics." />
+    <meta property="og:title" content="Mohammed Khalid, full-stack engineer" />
+    <meta property="og:description" content="I build systems that finish what they start." />
+    <meta name="theme-color" content="#eaf2fd" />
+    <link rel="icon" href="/icon.svg" />
+    <script>
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#experience">Skip to my experience</a>
+
+    <div id="top">
+      <canvas id="stack" aria-hidden="true"></canvas>
+
+      <header class="wrap top">
+        <a class="name" href="#top">Mohammed Khalid</a>
+        <nav aria-label="Main">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="theme" class="icon-button" type="button" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" /></svg>
+        </button>
+      </header>
+
+      <section class="wrap hero">
+        <div class="hero-text">
+          <h1>I build systems that finish what they start.</h1>
+          <p>
+            I'm a full-stack engineer in Erbil, Iraq. I build web systems with
+            Laravel and React, make my own apps and tools, and teach C++
+            graphics.
+          </p>
+          <p class="actions">
+            <a class="button primary" href="#experience">See my work</a>
+            <a class="button plain" href="#contact">Get in touch</a>
+          </p>
+        </div>
+        <div id="stack-spot"></div>
+      </section>
+
+      <ul class="wrap glance">
+        <li><a href="#experience">Company systems</a><span>Led the build of a company-wide CRM</span></li>
+        <li><a href="#experience">Client work</a><span>Online shops, shipping and HR</span></li>
+        <li><a href="#projects">My own projects</a><span>LendLoop, oopsdex and an OpenGL kit</span></li>
+        <li><a href="#teaching">Teaching</a><span>500+ students on Udemy</span></li>
+      </ul>
+    </div>
+
+    <main>
+      <section id="experience" class="wrap section">
+        <h2>Experience</h2>
+        <ol class="jobs">
+          <li>
+            <span class="years">2024 to now</span>
+            <div>
+              <h3>Senior CIM Developer, Korek Telecom</h3>
+              <p>
+                I led the year-long build of the CRM that the whole company uses.
+                It replaced a vendor's platform, and both systems ran side by
+                side during the move. I joined as a CIM Developer and became
+                senior in my first year.
+              </p>
+            </div>
+            <span class="tech">Laravel, React, MySQL, Figma</span>
+            <dl class="built">
+              <div><dt>Sales and customer service</dt><dd>One engine runs 11+ flows, like selling a SIM or changing its owner. Every step is saved, so a retry never loses data.</dd></div>
+              <div><dt>Connected systems</dt><dd>4+ core systems, each with its own Laravel service, and shared logging and error handling.</dd></div>
+              <div><dt>Billing errors</dt><dd>When billing fails, the transaction is flagged and corrected later, so nothing disappears.</dd></div>
+              <div><dt>Ownership checks</dt><dd>An enquiry, documents and a one-time code protect the sensitive actions.</dd></div>
+              <div><dt>Sign-in and permissions</dt><dd>Staff sign in with two steps and only open the screens they are allowed to use.</dd></div>
+              <div><dt>Design and front end</dt><dd>I designed the interface in Figma and built 50+ React screens from shared components.</dd></div>
+            </dl>
+          </li>
+          <li>
+            <span class="years">2023 to 2024</span>
+            <div>
+              <h3>Full-Stack Developer, JIASAZ</h3>
+              <p>
+                Client projects: online shops, the EagleExpress shipping platform,
+                an HR system and the IQBooks app. I began as an intern, then
+                worked part-time.
+              </p>
+            </div>
+            <span class="tech">Laravel, Vue.js, Next.js</span>
+          </li>
+          <li>
+            <span class="years">2021 to now</span>
+            <div>
+              <h3>Instructor, Udemy</h3>
+              <p>I made two C++ graphics courses, Modern OpenGL and Raylib. More than 500 students have joined.</p>
+            </div>
+            <span class="tech">C++, OpenGL, Raylib</span>
+          </li>
+          <li>
+            <span class="years">2020 to 2024</span>
+            <div>
+              <h3>Erbil Polytechnic University</h3>
+              <p>Bachelor's in Information System Engineering.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="projects">
+        <div class="wrap section">
+          <h2>Projects</h2>
+          <div class="project">
+            <div class="gallery">
+              <img id="shot" src="/images/lendloop-home.jpg" width="1920" height="1200" loading="lazy" alt="LendLoop home page with a board of tools" />
+              <div class="tabs" role="group" aria-label="LendLoop screens">
+                <button type="button" aria-pressed="true" data-image="home" data-alt="LendLoop home page with a board of tools">Home</button>
+                <button type="button" aria-pressed="false" data-image="tools" data-alt="List of tools that neighbors lend">Tools</button>
+                <button type="button" aria-pressed="false" data-image="calendar" data-alt="Calendar for choosing the days to borrow a tool">Booking</button>
+              </div>
+            </div>
+            <div class="about">
+              <h3>LendLoop</h3>
+              <p>
+                An app for lending tools to your neighbors. The server checks the
+                dates when someone asks and again when the owner approves, so a
+                tool can't be promised twice.
+              </p>
+              <p>
+                Emails go out through signed n8n workflows. If one can't be sent,
+                the app keeps it and tries again.
+              </p>
+              <p class="tech">Next.js, TypeScript, Convex, Clerk, n8n, Docker</p>
+              <p class="actions">
+                <a class="button primary" href="https://lend-loop-beta.vercel.app">Open the app</a>
+                <a href="https://github.com/ultradevx/LendLoop">Read the code</a>
+              </p>
+            </div>
+          </div>
+
+          <h3 class="more-title">More projects</h3>
+          <ul class="more">
+            <li>
+              <a href="https://github.com/ultradevx/oopsdex">oopsdex</a>
+              <p>A handbook of error messages. Point it at a log to find the cause and the fix.</p>
+              <span>Go</span>
+            </li>
+            <li>
+              <a href="https://github.com/ultradevx/OpenGL-Cross-Platform">OpenGL Cross-Platform</a>
+              <p>A starter kit that builds the same OpenGL project on Windows, Linux and macOS.</p>
+              <span>C++, CMake</span>
+            </li>
+            <li>
+              <a href="https://github.com/ultradevx/Modern-OpenGL-Course">Modern OpenGL Course</a>
+              <p>The code for my OpenGL course on Udemy.</p>
+              <span>C++, OpenGL</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="teaching" class="wrap teaching">
+        <div class="sphere">
+          <canvas id="sphere" aria-hidden="true"></canvas>
+          <label for="detail">Detail: <output id="triangles" for="detail"></output></label>
+          <input id="detail" type="range" min="4" max="48" value="8" />
+        </div>
+        <div class="about">
+          <h2>I teach graphics, one triangle at a time</h2>
+          <p>
+            3D shapes on a screen are usually made of triangles.
+            <span class="needs-3d">Move the slider to add more, and watch a rough ball turn into a smooth one.</span>
+          </p>
+          <p>Since 2021, 500+ students have taken my two C++ courses on Udemy.</p>
+          <ul class="courses">
+            <li><a href="https://www.udemy.com/course/modern-opengl/">Modern OpenGL</a><span>100+ lectures, rated 4 out of 5</span></li>
+            <li><a href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/">Raylib</a><span>Rated 4.5 out of 5</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="wrap section">
+          <h2>What I work with</h2>
+          <dl class="skills">
+            <div><dt>Back end</dt><dd>PHP, Laravel, Livewire, MySQL, REST APIs</dd></div>
+            <div><dt>Front end</dt><dd>React, Next.js, TypeScript, Vue.js, Angular, Tailwind CSS</dd></div>
+            <div><dt>Graphics</dt><dd>C++, OpenGL, Raylib, three.js</dd></div>
+            <div><dt>Tools</dt><dd>Git, Docker, n8n, Figma</dd></div>
+            <div><dt>Also</dt><dd>Python, Java, Go</dd></div>
+            <div><dt>Languages</dt><dd>Kurdish, English, Arabic, and German in progress</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap section">
+        <div>
+          <h2>Hiring, or have a project in mind?</h2>
+          <p>Call me or send me an email.</p>
+        </div>
+        <dl class="ways">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:muhamedxalid1@gmail.com">muhamedxalid1@gmail.com</a></dd>
+            <dd><button id="copy" class="button plain" type="button">Copy</button></dd>
+          </div>
+          <div><dt>Phone</dt><dd><a href="tel:+9647507707851">+964 750 770 7851</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohammed-khalid-7ba012207/">Mohammed Khalid</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/ultradevx">ultradevx</a></dd></div>
+        </dl>
+      </div>
+    </footer>
+  </body>
+</html>
