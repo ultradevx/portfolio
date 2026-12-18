@@ -1,6 +1,7 @@
 import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import { find } from "./dom";
+import { startDrawings } from "./drawings";
 import type { Step } from "./scenes";
 
 const root = document.documentElement;
@@ -20,6 +21,17 @@ function onChoose(group: string, choose: (data: DOMStringMap) => void) {
     });
   }
 }
+
+startDrawings();
+
+// Marks the part of the page you are reading in the top bar
+const currentPart = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const link = document.querySelector(`.bar nav [href="#${target.id}"]`);
+    link?.setAttribute("aria-current", String(isIntersecting));
+  }
+}, { rootMargin: "-45% 0px -55%" });
+document.querySelectorAll("main section, #contact").forEach((part) => currentPart.observe(part));
 
 const shot = find<HTMLImageElement>("#shot");
 onChoose(".gallery", ({ image, alt }) => {

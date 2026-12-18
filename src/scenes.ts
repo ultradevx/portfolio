@@ -97,17 +97,32 @@ function addShine(desk: THREE.Object3D) {
   });
 }
 
-function showTriangles(ball: THREE.Mesh) {
-  ball.material = new THREE.MeshStandardMaterial({
-    color: GOLD,
-    roughness: 0.4,
-    flatShading: true,
-  });
-  const edges = new THREE.LineSegments(
-    new THREE.EdgesGeometry(ball.geometry),
-    new THREE.LineBasicMaterial({ color: 0x8a5a14, transparent: true, opacity: 0.3 }),
-  );
-  ball.add(edges);
+// The screen shows a still picture until the video runs
+function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>, canvas: HTMLCanvasElement) {
+  const video = document.createElement("video");
+  // Starts with the jeep, so it is clear that the picture moves
+  video.src = "/videos/curled-world.mp4#t=3.8";
+  video.muted = video.loop = video.playsInline = true;
+
+  video.addEventListener("playing", () => {
+    const still = screen.material.emissiveMap!;
+    const film = new THREE.VideoTexture(video);
+    film.colorSpace = THREE.SRGBColorSpace;
+    film.flipY = still.flipY;
+    film.offset.copy(still.offset);
+    film.repeat.copy(still.repeat);
+    film.generateMipmaps = true;
+    film.minFilter = THREE.LinearMipmapLinearFilter;
+    film.anisotropy = still.anisotropy;
+    film.needsUpdate = true;
+    screen.material.emissiveMap = film;
+    screen.material.needsUpdate = true;
+  }, { once: true });
+
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }).observe(canvas);
 }
 
 // Snow falls in front of the game screen
@@ -132,13 +147,14 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
   const { scene: model } = await loader.loadAsync("/models/desk.glb");
   const getPart = (name: string) => model.getObjectByName(name)!;
 
-  const ball = getPart("ball") as THREE.Mesh;
+  const ring = getPart("ring");
   const sheep = getPart("sheep");
   const ground = sheep.position.y;
   const snow = createSnow();
   addShine(getPart("desk"));
-  addShine(getPart("picture"));
-  showTriangles(ball);
+  addShine(ring);
+  const screen = getPart("picture") as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+  addShine(screen);
 
   model.add(createShadow(), snow);
   model.position.y = -0.55;
@@ -173,7 +189,7 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
       const ease = seconds ? 0.06 : 1;
       group.rotation.x += (tilt - group.rotation.x) * ease;
       group.rotation.y += (turn - group.rotation.y) * ease;
-      ball.rotation.y = seconds * 0.4;
+      ring.rotation.z = -seconds * 0.15;
       sheep.position.y = ground + Math.max(0, Math.sin(seconds * 2.4)) ** 2 * 0.06;
       snow.children.forEach((flake) => {
         const fallen = (seconds * 0.1 + flake.userData.start) % 1;
@@ -183,6 +199,7 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
     },
   );
   canvas.classList.add("ready");
+  if (!reducedMotion.matches) playGame(screen, canvas);
 }
 
 function createDot() {

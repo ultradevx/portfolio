@@ -22,10 +22,8 @@
   <body>
     <a class="skip" href="#experience">Skip to my experience</a>
 
-    <div id="top">
-      <canvas id="desk" aria-hidden="true"></canvas>
-
-      <header class="wrap top">
+    <header class="bar">
+      <div class="wrap top">
         <a class="name" href="#top">Mohammed Khalid</a>
         <nav aria-label="Main">
           <a href="#experience">Experience</a>
@@ -36,7 +34,11 @@
         <button id="theme" class="icon-button" type="button" aria-label="Switch between light and dark">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" /></svg>
         </button>
-      </header>
+      </div>
+    </header>
+
+    <div id="top">
+      <canvas id="desk" aria-hidden="true"></canvas>
 
       <section class="wrap hero">
         <div class="hero-text">
@@ -57,7 +59,7 @@
       <ul class="wrap glance">
         <li><a href="#experience">Company systems</a><span>Led the build of a company-wide CRM</span></li>
         <li><a href="#experience">Client work</a><span>Online shops, shipping and HR</span></li>
-        <li><a href="#projects">My own projects</a><span>LendLoop, oopsdex and an OpenGL kit</span></li>
+        <li><a href="#projects">My own projects</a><span>LendLoop and my own 3D game</span></li>
         <li><a href="#teaching">Games and graphics</a><span>Godot, Unity and two Udemy courses</span></li>
       </ul>
     </div>
@@ -78,14 +80,115 @@
               </p>
             </div>
             <span class="tech">Laravel, React, MySQL, Figma</span>
-            <dl class="built">
-              <div><dt>Sales and customer service</dt><dd>One engine runs 11+ flows, like selling a SIM or changing its owner. Every step is saved, so a retry never loses data.</dd></div>
-              <div><dt>Connected systems</dt><dd>4+ core systems, each with its own Laravel service, and shared logging and error handling.</dd></div>
-              <div><dt>Billing errors</dt><dd>When billing fails, the transaction is flagged and corrected later, so nothing disappears.</dd></div>
-              <div><dt>Ownership checks</dt><dd>An enquiry, documents and a one-time code protect the sensitive actions.</dd></div>
-              <div><dt>Sign-in and permissions</dt><dd>Staff sign in with two steps and only open the screens they are allowed to use.</dd></div>
-              <div><dt>Design and front end</dt><dd>I designed the interface in Figma and built 50+ React screens from shared components.</dd></div>
-            </dl>
+            <div class="built">
+              <ul class="cards">
+                <li>
+                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
+                    <path class="line" d="M40 52h200" />
+                    <path class="line good draw" pathLength="1" data-from="0.7" d="M40 52h67" />
+                    <path class="line good draw" pathLength="1" data-from="1.7" d="M107 52h66" />
+                    <path class="line good draw" pathLength="1" data-from="5.9" d="M173 52h67" />
+                    <circle class="dot" cx="40" cy="52" r="14" />
+                    <g data-from="0.4"><circle class="fill good" cx="40" cy="52" r="14" /><path class="tick light" d="m34.5 52.5 4 4 7-8" /></g>
+                    <text x="40" y="88" class="middle">Customer</text>
+                    <circle class="dot" cx="107" cy="52" r="14" />
+                    <g data-from="1.4"><circle class="fill good" cx="107" cy="52" r="14" /><path class="tick light" d="m101.5 52.5 4 4 7-8" /></g>
+                    <text x="107" y="88" class="middle">SIM</text>
+                    <circle class="dot" cx="173" cy="52" r="14" />
+                    <g data-from="5.4"><circle class="fill good" cx="173" cy="52" r="14" /><path class="tick light" d="m167.5 52.5 4 4 7-8" /></g>
+                    <text x="173" y="88" class="middle">Payment</text>
+                    <circle class="dot" cx="240" cy="52" r="14" />
+                    <g data-from="6.3"><circle class="fill good" cx="240" cy="52" r="14" /><path class="tick light" d="m234.5 52.5 4 4 7-8" /></g>
+                    <text x="240" y="88" class="middle">Done</text>
+                    <g data-from="2.6" data-to="5.2"><circle class="fill wait" cx="173" cy="52" r="14" /><path class="tick light" d="M173 45v8m0 5v.1" /></g>
+                    <text x="140" y="126" class="middle wait" data-from="2.7" data-to="4.1">Connection lost</text>
+                    <text x="140" y="126" class="middle" data-from="4.4" data-to="6.2">Trying again from step 3</text>
+                    <text x="140" y="126" class="middle good" data-from="6.5">Sale finished, nothing lost</text>
+                  </svg>
+                  <h4>A sale, step by step</h4>
+                  <p>One engine runs 11+ flows, such as selling or swapping a SIM, top-ups, bundles and gift cards. Every step is saved, so a retry never loses data.</p>
+                </li>
+                <li>
+                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
+                    <path class="line" d="M140 75 52 32M140 75 228 32M140 75 52 118M140 75 228 118" />
+                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: -88px; --y: -43px" />
+                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: 88px; --y: -43px; --wait: 0.75s" />
+                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: 88px; --y: 43px; --wait: 1.5s" />
+                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: -88px; --y: 43px; --wait: 2.25s" />
+                    <rect class="fill blue" x="104" y="55" width="72" height="40" rx="10" /><text x="140" y="80" class="middle light">CRM</text>
+                    <rect class="box" x="8" y="17" width="88" height="30" rx="8" /><text x="52" y="36.5" class="middle">Billing</text>
+                    <rect class="box" x="184" y="17" width="88" height="30" rx="8" /><text x="228" y="36.5" class="middle">Network</text>
+                    <rect class="box" x="8" y="103" width="88" height="30" rx="8" /><text x="52" y="122.5" class="middle">Ownership</text>
+                    <rect class="box" x="184" y="103" width="88" height="30" rx="8" /><text x="228" y="122.5" class="middle">Documents</text>
+                  </svg>
+                  <h4>Connected systems</h4>
+                  <p>4+ core systems, each with its own Laravel service, and shared logging and error handling.</p>
+                </li>
+                <li>
+                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
+                    <rect class="box" x="14" y="14" width="252" height="34" rx="8" /><text x="28" y="35.5">Top-up</text>
+                    <rect class="box" x="14" y="58" width="252" height="34" rx="8" /><text x="28" y="79.5">Bundle</text>
+                    <rect class="box" x="14" y="102" width="252" height="34" rx="8" /><text x="28" y="123.5">Gift card</text>
+                    <text x="252" y="35.5" class="end good" data-from="0.5">Paid</text>
+                    <text x="252" y="123.5" class="end good" data-from="1.3">Paid</text>
+                    <g data-from="1" data-to="3.1"><rect class="edge wait" x="14" y="58" width="252" height="34" rx="8" /><text x="252" y="79.5" class="end wait">Billing failed</text></g>
+                    <g data-from="3.4" data-to="5.4"><rect class="edge wait" x="14" y="58" width="252" height="34" rx="8" /><text x="252" y="79.5" class="end wait">Flagged</text></g>
+                    <g data-from="5.7"><rect class="edge good" x="14" y="58" width="252" height="34" rx="8" /><text x="252" y="79.5" class="end good">Corrected</text></g>
+                  </svg>
+                  <h4>Billing errors</h4>
+                  <p>When billing fails, the transaction is flagged and corrected later, so nothing disappears.</p>
+                </li>
+                <li>
+                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
+                    <circle class="dot" cx="30" cy="24" r="10" /><g data-from="0.6"><circle class="fill good" cx="30" cy="24" r="10" /><path class="tick light" d="m24.5 24.5 4 4 7-8" /></g><text x="52" y="28.5">Enquiry</text>
+                    <circle class="dot" cx="30" cy="56" r="10" /><g data-from="1.6"><circle class="fill good" cx="30" cy="56" r="10" /><path class="tick light" d="m24.5 56.5 4 4 7-8" /></g><text x="52" y="60.5">Documents</text>
+                    <text x="20" y="103">Code</text>
+                    <rect class="box" x="68" y="82" width="28" height="34" rx="7" /><text x="82" y="104" class="middle" data-from="2.8">4</text>
+                    <rect class="box" x="104" y="82" width="28" height="34" rx="7" /><text x="118" y="104" class="middle" data-from="3.2">8</text>
+                    <rect class="box" x="140" y="82" width="28" height="34" rx="7" /><text x="154" y="104" class="middle" data-from="3.6">2</text>
+                    <rect class="box" x="176" y="82" width="28" height="34" rx="7" /><text x="190" y="104" class="middle" data-from="4">9</text>
+                    <text x="20" y="140" class="good" data-from="5">The owner is confirmed</text>
+                  </svg>
+                  <h4>Ownership checks</h4>
+                  <p>An enquiry, documents and a one-time code protect the sensitive actions.</p>
+                </li>
+                <li>
+                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
+                    <rect class="box" x="14" y="14" width="106" height="122" rx="10" />
+                    <text x="28" y="38">Sign in</text>
+                    <rect class="field" x="28" y="50" width="78" height="20" rx="5" /><g data-from="0.6"><circle class="ink" cx="38" cy="60" r="2.5" /><circle class="ink" cx="47" cy="60" r="2.5" /><circle class="ink" cx="56" cy="60" r="2.5" /><circle class="ink" cx="65" cy="60" r="2.5" /><circle class="ink" cx="74" cy="60" r="2.5" /><circle class="ink" cx="83" cy="60" r="2.5" /></g>
+                    <rect class="field" x="28" y="76" width="78" height="20" rx="5" /><text x="36" y="90.5" data-from="1.8">7 3 1 5</text>
+                    <rect class="fill blue" x="28" y="104" width="78" height="20" rx="5" /><path class="tick light" data-from="3" d="m61.5 113.5 4 4 7-8" />
+                    <g data-from="3.6"><rect class="box" x="134" y="14" width="132" height="26" rx="7" /><text x="146" y="31.5">Sell a SIM</text><path class="tick good" d="m244 27 4 4 7-8" /></g>
+                    <g data-from="4"><rect class="box" x="134" y="46" width="132" height="26" rx="7" /><text x="146" y="63.5">Top-up</text><path class="tick good" d="m244 59 4 4 7-8" /></g>
+                    <g data-from="4.4" class="faded"><rect class="box" x="134" y="78" width="132" height="26" rx="7" /><text x="146" y="95.5">Reports</text><path class="lock" d="M244 88h10v8h-10zM246 88v-3a3 3 0 0 1 6 0v3" /></g>
+                    <g data-from="4.8" class="faded"><rect class="box" x="134" y="110" width="132" height="26" rx="7" /><text x="146" y="127.5">Settings</text><path class="lock" d="M244 120h10v8h-10zM246 120v-3a3 3 0 0 1 6 0v3" /></g>
+                  </svg>
+                  <h4>Sign-in and permissions</h4>
+                  <p>Staff sign in with two steps and only open the screens they are allowed to use.</p>
+                </li>
+                <li>
+                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
+                    <path class="box" d="M34 14h58l22 22v100H34z" /><path class="box" d="M92 14v22h22" />
+                    <path class="line thin draw" pathLength="1" data-from="0.5" d="M48 52h52" />
+                    <path class="line thin draw" pathLength="1" data-from="0.9" d="M48 66h52" />
+                    <path class="line thin draw" pathLength="1" data-from="1.3" d="M48 80h34" />
+                    <path class="sign draw" pathLength="1" data-from="2.2" d="M48 114c6-16 12-16 10-4s8 4 12-4 4 10 10 4 6-4 14-2" />
+                    <path class="line blue draw" pathLength="1" data-from="3.6" d="M128 76h34m-8-8 8 8-8 8" />
+                    <path class="box" d="M174 46h28l8 10h50v58h-86z" />
+                    <g data-from="4.6"><rect class="fill blue" x="192" y="68" width="50" height="26" rx="6" /><text x="217" y="85.5" class="middle light">PDF</text></g>
+                    <text x="217" y="134" class="middle good" data-from="5.2">Filed</text>
+                  </svg>
+                  <h4>Contracts and documents</h4>
+                  <p>The server makes each contract as a PDF and files it in the document system.</p>
+                </li>
+              </ul>
+              <p class="note">These are drawings with sample data. The real screens are private.</p>
+              <dl>
+                <div><dt>Design and front end</dt><dd>I designed the interface in Figma and built 50+ React screens from shared components.</dd></div>
+                <div><dt>Documentation and demos</dt><dd>I drew the technical diagrams, wrote the documentation and showed new features to sales and technical teams.</dd></div>
+              </dl>
+            </div>
           </li>
           <li>
             <span class="years">2023 to 2024</span>
@@ -93,8 +196,9 @@
               <h3>Full-Stack Developer, JIASAZ</h3>
               <p>
                 Client projects: online shops, the EagleExpress shipping platform,
-                an HR system and the IQBooks app. I began as an intern, then
-                worked part-time.
+                an HR system and the IQBooks app. I built shops in several
+                languages and moved older Slim APIs to Laravel. I began as an
+                intern, then worked part-time.
               </p>
             </div>
             <span class="tech">Laravel, Vue.js, Next.js</span>
@@ -148,13 +252,24 @@
             </div>
           </div>
 
+          <div class="project flipped">
+            <video src="/videos/curled-world.mp4" poster="/images/curled-world.jpg" width="1200" height="810" controls muted loop playsinline preload="none" aria-label="A stone villa on a snowy night, then a jeep driving through deep snow"></video>
+            <div class="about">
+              <h3>Walk the Curled World</h3>
+              <p>
+                My own 3D open-world game, still in progress. The world is the
+                inside of a ring, so the ground curls up into the sky.
+              </p>
+              <p>
+                You walk, drive and dig through deep snow, while the time of day,
+                the weather and the seasons change around you.
+              </p>
+              <p class="tech">Godot, GDScript</p>
+            </div>
+          </div>
+
           <h3 class="more-title">More projects</h3>
           <ul class="more">
-            <li>
-              <strong>Walk the Curled World</strong>
-              <p>My own 3D open-world game, still in progress. Its snowy villages sit on a ground that curls up into the sky.</p>
-              <span>Godot</span>
-            </li>
             <li>
               <a href="https://github.com/ultradevx/oopsdex">oopsdex</a>
               <p>A handbook of error messages. Point it at a log to find the cause and the fix.</p>
@@ -216,34 +331,122 @@
       <section id="skills">
         <div class="wrap section">
           <h2>What I work with</h2>
-          <dl class="skills">
-            <div><dt>Back end</dt><dd>PHP, Laravel, Livewire, MySQL, REST APIs</dd></div>
-            <div><dt>Front end</dt><dd>React, Next.js, TypeScript, Vue.js, Angular, Tailwind CSS</dd></div>
-            <div><dt>Games and graphics</dt><dd>Godot, Unity, C++, OpenGL, Raylib, three.js</dd></div>
-            <div><dt>Tools</dt><dd>Git, Docker, n8n, Figma</dd></div>
-            <div><dt>Also</dt><dd>Python, Java, Go</dd></div>
-            <div><dt>Languages</dt><dd>Kurdish, English, Arabic, and German in progress</dd></div>
-          </dl>
+          <ul class="skills">
+            <li>
+              <h3>Back end and integrations</h3>
+              <p>I design REST APIs and make different systems work together. At Korek I linked a new CRM to 4+ core systems.</p>
+              <ul class="logos">
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#laravel" /></svg>Laravel</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#php" /></svg>PHP</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#java" /></svg>Java</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#spring" /></svg>Spring</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#mysql" /></svg>MySQL</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#livewire" /></svg>Livewire</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#dotnet" /></svg>.NET</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#convex" /></svg>Convex</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Front end and design</h3>
+              <p>I draw the screens in Figma, then build them from shared parts. The CRM alone has 50+ screens.</p>
+              <ul class="logos">
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#react" /></svg>React</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#nextjs" /></svg>Next.js</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#typescript" /></svg>TypeScript</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#javascript" /></svg>JavaScript</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#vue" /></svg>Vue.js</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#angular" /></svg>Angular</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#tailwind" /></svg>Tailwind CSS</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#figma" /></svg>Figma</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Games and 3D graphics</h3>
+              <p>I'm making my own 3D open-world game in Godot, and I teach graphics with OpenGL and Raylib on Udemy.</p>
+              <ul class="logos">
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#godot" /></svg>Godot</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#unity" /></svg>Unity</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#cpp" /></svg>C++</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#opengl" /></svg>OpenGL</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#raylib" /></svg>Raylib</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#sfml" /></svg>SFML</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#three" /></svg>three.js</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Tools and other languages</h3>
+              <p>For building, shipping and automating.</p>
+              <ul class="logos">
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#git" /></svg>Git</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#gitlab" /></svg>GitLab</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#docker" /></svg>Docker</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#n8n" /></svg>n8n</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#cmake" /></svg>CMake</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#python" /></svg>Python</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#go" /></svg>Go</li>
+                <li><svg aria-hidden="true"><use href="/images/logos.svg#flutter" /></svg>Flutter</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Working with people</h3>
+              <p>
+                I write technical documentation, show new features to sales and
+                technical teams, work directly with vendors, and teach 500+
+                students on Udemy.
+              </p>
+              <ul class="logos">
+                <li>Kurdish <span>native</span></li>
+                <li>English <span>professional</span></li>
+                <li>Arabic <span>intermediate</span></li>
+                <li>German <span>learning</span></li>
+              </ul>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
 
     <footer id="contact">
       <div class="wrap section">
-        <div>
-          <h2>Hiring, or have a project in mind?</h2>
-          <p>Call me or send me an email.</p>
-        </div>
-        <dl class="ways">
-          <div>
-            <dt>Email</dt>
-            <dd><a href="mailto:muhamedxalid1@gmail.com">muhamedxalid1@gmail.com</a></dd>
-            <dd><button id="copy" class="button plain" type="button">Copy</button></dd>
+        <div class="contact">
+          <div class="invite">
+            <h2>Hiring, or have a project in mind?</h2>
+            <p>Call me or send me an email. I'm in Erbil, Iraq, and I speak English, Kurdish and Arabic.</p>
+            <p class="actions">
+              <a class="button primary" href="mailto:muhamedxalid1@gmail.com">Send an email</a>
+              <a class="button plain" href="tel:+9647507707851">Call me</a>
+            </p>
           </div>
-          <div><dt>Phone</dt><dd><a href="tel:+9647507707851">+964 750 770 7851</a></dd></div>
-          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohammed-khalid-7ba012207/">Mohammed Khalid</a></dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/ultradevx">ultradevx</a></dd></div>
-        </dl>
+          <ul class="ways">
+            <li class="email">
+              <svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17zm0 1 8.5 6.5 8.5-6.5" /></svg>
+              <h3>Email</h3>
+              <a href="mailto:muhamedxalid1@gmail.com">muhamedxalid1<wbr />@gmail.com</a>
+              <button id="copy" class="button plain" type="button">Copy</button>
+            </li>
+            <li>
+              <svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.3 1.7a11 11 0 0 0 5.6 5.6l1.7-2.3 5 2V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z" /></svg>
+              <h3>Phone</h3>
+              <a href="tel:+9647507707851">+964 750 770 7851</a>
+            </li>
+            <li>
+              <svg class="linkedin" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.2 7.6v9.200h2.900V9.6zm1.450-4.5a1.7 1.7 0 1 0 0 3.400 1.7 1.7 0 0 0 0-3.400zM10 9.6v9.200h2.900v-4.900c0-1.3.6-2 1.7-2s1.5.8 1.5 2v4.900H19v-5.5c0-2.6-1.3-3.900-3.3-3.900-1.3 0-2.200.6-2.800 1.5V9.6z" /></svg>
+              <h3>LinkedIn</h3>
+              <a href="https://www.linkedin.com/in/mohammed-khalid-7ba012207/">Mohammed Khalid</a>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="/images/logos.svg#github" /></svg>
+              <h3>GitHub</h3>
+              <a href="https://github.com/ultradevx">ultradevx</a>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="/images/logos.svg#instagram" /></svg>
+              <h3>Instagram</h3>
+              <a href="https://www.instagram.com/ultradev.x/">ultradev.x</a>
+            </li>
+          </ul>
+        </div>
+        <p class="end">Mohammed Khalid <a href="#top">Back to top</a></p>
       </div>
     </footer>
   </body>
