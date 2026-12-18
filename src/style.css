@@ -100,6 +100,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .years { color: var(--muted); }
 .jobs .tech { line-height: 1.8; }
 .built { grid-column: 1 / -1; margin-top: 1.25rem; }
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+.numbers li { display: grid; align-content: start; padding: 1.125rem 1.5rem 1.25rem; border: 1px solid var(--line); border-radius: 1.25rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+.numbers strong { color: var(--link); font-size: 2rem; font-stretch: 106%; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .cards li { padding: 1rem 1rem 1.5rem; border-radius: 1.25rem; background: var(--sky); }
 .cards h4 { margin: 1.125rem 0.5rem 0; font-size: 1.0625rem; font-weight: 550; }
@@ -228,7 +231,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .skills > li:nth-child(n) { grid-column: 1 / -1; }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jobs > li, .more li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards, .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 44rem) {
   html { scroll-padding-top: 3.25rem; }
@@ -243,6 +246,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(19rem, 84%); gap: 0.875rem; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
   .cards li { scroll-snap-align: start; }
   .built dl { grid-template-columns: minmax(0, 1fr); }
+  .numbers { gap: 0.875rem; }
+  .numbers li { padding: 0.875rem 1rem 1rem; }
+  .numbers strong { font-size: 1.625rem; }
   .skills > li { padding: 1.25rem; }
   .ways { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; font-size: 1rem; }
 }

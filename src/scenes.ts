@@ -100,9 +100,15 @@ function addShine(desk: THREE.Object3D) {
 // The screen shows a still picture until the video runs
 function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>, canvas: HTMLCanvasElement) {
   const video = document.createElement("video");
-  // Starts with the jeep, so it is clear that the picture moves
-  video.src = "/videos/curled-world.mp4#t=3.8";
-  video.muted = video.loop = video.playsInline = true;
+  video.muted = video.loop = video.playsInline = video.hidden = true;
+  for (const type of ["mp4", "webm"]) {
+    const source = document.createElement("source");
+    // Starts with the jeep, so it is clear that the picture moves
+    source.src = `/videos/curled-world-small.${type}#t=3.8`;
+    source.type = `video/${type}`;
+    video.append(source);
+  }
+  canvas.after(video);
 
   video.addEventListener("playing", () => {
     const still = screen.material.emissiveMap!;
@@ -119,8 +125,12 @@ function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
     screen.material.needsUpdate = true;
   }, { once: true });
 
+  // A browser that blocks autoplay lets the video start after the first tap
+  const play = () => video.play().catch((error: Error) => {
+    if (error.name === "NotAllowedError") addEventListener("pointerdown", play, { once: true });
+  });
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) video.play().catch(() => {});
+    if (entry.isIntersecting) play();
     else video.pause();
   }).observe(canvas);
 }
