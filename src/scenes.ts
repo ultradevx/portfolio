@@ -104,7 +104,7 @@ function playGame(screen: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
   for (const type of ["mp4", "webm"]) {
     const source = document.createElement("source");
     // Starts with the jeep, so it is clear that the picture moves
-    source.src = `/videos/curled-world-small.${type}#t=3.8`;
+    source.src = `/videos/curled-world-small.${type}#t=3.6`;
     source.type = `video/${type}`;
     video.append(source);
   }

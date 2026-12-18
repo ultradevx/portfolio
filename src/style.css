@@ -21,7 +21,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
 body {
   margin: 0;
-  background: var(--page);
+  background: linear-gradient(var(--sky), var(--sky)) top / 100% 8rem no-repeat var(--page);
   color: var(--ink);
   font: 400 1.0625rem/1.65 "Archivo Variable", system-ui, sans-serif;
 }
@@ -35,6 +35,7 @@ dt { font-weight: 550; }
 a { color: var(--link); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; cursor: pointer; }
+a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
@@ -223,7 +224,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ways a::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
 .ways .linkedin { fill: light-dark(#0a66c2, #62a8ee); }
 #copy { position: relative; z-index: 1; grid-column: 3; grid-row: 1 / span 2; width: 6.25rem; padding-inline: 0; }
-.end { display: flex; justify-content: space-between; margin-top: 2rem; color: var(--muted); font-size: 0.9375rem; }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 2rem; color: var(--muted); font-size: 0.9375rem; }
 
 @media (max-width: 56rem) {
   .project, .teaching, .contact { grid-template-columns: minmax(0, 1fr); }

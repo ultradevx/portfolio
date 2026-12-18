@@ -1,6 +1,6 @@
 import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
-import { find } from "./dom";
+import { find, reducedMotion } from "./dom";
 import { startDrawings } from "./drawings";
 import type { Step } from "./scenes";
 
@@ -38,6 +38,16 @@ onChoose(".gallery", ({ image, alt }) => {
   shot.src = `/images/lendloop-${image}.jpg`;
   shot.alt = alt ?? "";
 });
+
+// The game video plays by itself while it is on screen, like a GIF
+const film = find<HTMLVideoElement>(".project video");
+if (!reducedMotion.matches) {
+  const onScreen = new IntersectionObserver(([{ isIntersecting }]) => {
+    if (isIntersecting) film.play().catch(() => {});
+    else film.pause();
+  }, { threshold: 0.4 });
+  onScreen.observe(film);
+}
 
 const copy = find<HTMLButtonElement>("#copy");
 copy.addEventListener("click", async () => {
