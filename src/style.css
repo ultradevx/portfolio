@@ -46,7 +46,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .tags li { padding: 0.125rem 0.625rem; border-radius: 0.5rem; color: #fff; font-size: 0.875rem; font-weight: 500; }
 .tags .laravel { background: #cf3427; }
 .tags .react { background: #0b748c; }
-.tags .mysql { background: #a85c08; }
+.tags .oracle { background: #9a3b26; }
 .tags .figma { background: #8a44d6; }
 .tags .vue { background: #21805a; }
 .tags .next { background: light-dark(#23272f, #4c566a); }
