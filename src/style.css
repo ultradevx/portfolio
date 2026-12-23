@@ -161,6 +161,8 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .built dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
 .built dl div { padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 1.25rem; }
 .built dd { color: var(--muted); font-size: 1rem; }
+.built .extra { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-top: 0; }
+.built .extra div { padding: 1rem 0 0; border-width: 1px 0 0; border-radius: 0; }
 
 .drawing { display: block; width: 100%; background: linear-gradient(140deg, var(--from), var(--to)); }
 .drawing.blue { --from: #4c8df0; --to: #2a5cc4; }
@@ -313,6 +315,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .built .extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 44rem) {
   html { scroll-padding-top: 3.25rem; }
@@ -337,7 +340,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
   .years { justify-self: start; grid-row: 3; margin-top: 0.375rem; }
   .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(19rem, 84%); gap: 0.875rem; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
   .cards li { scroll-snap-align: start; }
-  .built dl { grid-template-columns: minmax(0, 1fr); }
+  .built :is(dl, .extra) { grid-template-columns: minmax(0, 1fr); }
   .built .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .numbers li { padding: 0.75rem 0.75rem 0.875rem; }
   .numbers strong { font-size: 1.5rem; }
