@@ -129,107 +129,120 @@
               <h4 class="label">What I built there</h4>
               <ul class="cards">
                 <li>
-                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
-                    <path class="line" d="M40 52h200" />
-                    <path class="line good draw" pathLength="1" data-from="0.7" d="M40 52h67" />
-                    <path class="line good draw" pathLength="1" data-from="1.7" d="M107 52h66" />
-                    <path class="line good draw" pathLength="1" data-from="5.9" d="M173 52h67" />
-                    <circle class="dot" cx="40" cy="52" r="14" />
-                    <g data-from="0.4"><circle class="fill good" cx="40" cy="52" r="14" /><path class="tick light" d="m34.5 52.5 4 4 7-8" /></g>
-                    <text x="40" y="88" class="middle">Customer</text>
-                    <circle class="dot" cx="107" cy="52" r="14" />
-                    <g data-from="1.4"><circle class="fill good" cx="107" cy="52" r="14" /><path class="tick light" d="m101.5 52.5 4 4 7-8" /></g>
-                    <text x="107" y="88" class="middle">SIM</text>
-                    <circle class="dot" cx="173" cy="52" r="14" />
-                    <g data-from="5.4"><circle class="fill good" cx="173" cy="52" r="14" /><path class="tick light" d="m167.5 52.5 4 4 7-8" /></g>
-                    <text x="173" y="88" class="middle">Payment</text>
-                    <circle class="dot" cx="240" cy="52" r="14" />
-                    <g data-from="6.3"><circle class="fill good" cx="240" cy="52" r="14" /><path class="tick light" d="m234.5 52.5 4 4 7-8" /></g>
-                    <text x="240" y="88" class="middle">Done</text>
-                    <g data-from="2.6" data-to="5.2"><circle class="fill wait" cx="173" cy="52" r="14" /><path class="tick light" d="M173 45v8m0 5v.1" /></g>
-                    <text x="140" y="126" class="middle wait" data-from="2.7" data-to="4.1">Error in step 3</text>
-                    <text x="140" y="126" class="middle" data-from="4.4" data-to="6.2">Recorded and handled</text>
-                    <text x="140" y="126" class="middle good" data-from="6.5">Finished, processed once</text>
+                  <svg class="drawing blue" viewBox="0 0 336 210" aria-hidden="true">
+                    <g transform="translate(0 -12)">
+                    <rect class="shade" x="33" y="36" width="280" height="174" rx="14" /><rect class="win" x="28" y="28" width="280" height="174" rx="14" />
+                    <text x="48" y="58" class="title">New line</text>
+                    <g data-from="0" data-to="6"><rect class="pill blue" x="212" y="42" width="78" height="22" rx="11" /><text x="251" y="57.3" class="middle blue">Step 3 of 4</text></g>
+                    <g data-from="6.4"><rect class="pill good" x="224" y="42" width="66" height="22" rx="11" /><text x="257" y="57.3" class="middle good">Finished</text></g>
+                    <path class="line" d="M76 104h184" />
+                    <path class="line good draw" pathLength="1" data-from="0.7" d="M76 104h61" />
+                    <path class="line good draw" pathLength="1" data-from="1.7" d="M137 104h62" />
+                    <path class="line good draw" pathLength="1" data-from="5.9" d="M199 104h61" />
+                    <circle class="dot" cx="76" cy="104" r="16" /><g data-from="0.4"><circle class="fill good" cx="76" cy="104" r="16" /><path class="tick light" d="m70 104.6 4.32 4.32 7.92-8.88" /></g><text x="76" y="139" class="middle">Customer</text>
+                    <circle class="dot" cx="137" cy="104" r="16" /><g data-from="1.4"><circle class="fill good" cx="137" cy="104" r="16" /><path class="tick light" d="m131 104.6 4.32 4.32 7.92-8.88" /></g><text x="137" y="139" class="middle">SIM</text>
+                    <circle class="dot" cx="199" cy="104" r="16" /><g data-from="5.4"><circle class="fill good" cx="199" cy="104" r="16" /><path class="tick light" d="m193 104.6 4.32 4.32 7.92-8.88" /></g><text x="199" y="139" class="middle">Payment</text>
+                    <circle class="dot" cx="260" cy="104" r="16" /><g data-from="6.3"><circle class="fill good" cx="260" cy="104" r="16" /><path class="tick light" d="m254 104.6 4.32 4.32 7.92-8.88" /></g><text x="260" y="139" class="middle">Done</text>
+                    <g data-from="2.6" data-to="5.2"><circle class="fill wait" cx="199" cy="104" r="16" /><path class="tick light" d="M199 96v9m0 6v.1" /></g>
+                    <rect class="field" x="46" y="156" width="244" height="34" rx="9" />
+                    <text x="168" y="177.5" class="middle wait" data-from="2.7" data-to="4.1">Error in step 3</text>
+                    <text x="168" y="177.5" class="middle" data-from="4.4" data-to="6.2">Recorded and handled</text>
+                    <text x="168" y="177.5" class="middle good" data-from="6.5">Finished, processed once</text>
+                    </g>
                   </svg>
                   <h4>A sale, step by step</h4>
                   <p>I designed the shared core behind new lines, SIM swaps and changes of owner. It records each step, and a finished sale is never processed twice.</p>
                 </li>
                 <li>
-                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
-                    <path class="line" d="M140 75 52 32M140 75 228 32M140 75 52 118M140 75 228 118" />
-                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: -88px; --y: -43px" />
-                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: 88px; --y: -43px; --wait: 0.75s" />
-                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: 88px; --y: 43px; --wait: 1.5s" />
-                    <circle class="pulse" cx="140" cy="75" r="4" style="--x: -88px; --y: 43px; --wait: 2.25s" />
-                    <rect class="fill blue" x="104" y="55" width="72" height="40" rx="10" /><text x="140" y="80" class="middle light">CRM</text>
-                    <rect class="box" x="8" y="17" width="88" height="30" rx="8" /><text x="52" y="36.5" class="middle">Billing</text>
-                    <rect class="box" x="184" y="17" width="88" height="30" rx="8" /><text x="228" y="36.5" class="middle">Orders</text>
-                    <rect class="box" x="8" y="103" width="88" height="30" rx="8" /><text x="52" y="122.5" class="middle">Validation</text>
-                    <rect class="box" x="184" y="103" width="88" height="30" rx="8" /><text x="228" y="122.5" class="middle">Documents</text>
+                  <svg class="drawing violet" viewBox="0 0 336 210" aria-hidden="true">
+                    <path class="wire" d="M168 105 72 54M168 105 264 54M168 105 72 156M168 105 264 156" />
+                    <circle class="pulse" cx="168" cy="105" r="5" style="--x: -96px; --y: -51px; --wait: 0.0s" />
+                    <circle class="pulse" cx="168" cy="105" r="5" style="--x: 96px; --y: -51px; --wait: 0.75s" />
+                    <circle class="pulse" cx="168" cy="105" r="5" style="--x: 96px; --y: 51px; --wait: 1.5s" />
+                    <circle class="pulse" cx="168" cy="105" r="5" style="--x: -96px; --y: 51px; --wait: 2.25s" />
+                    <rect class="shade" x="25" y="31" width="104" height="62" rx="13" /><rect class="win" x="20" y="23" width="104" height="62" rx="13" /><path class="icon" transform="translate(72 45)" d="M-6-8h12v16l-3-2-3 2-3-2-3 2zM-2-3h4M-2 1h4" /><text x="72" y="73" class="middle">Billing</text>
+                    <rect class="shade" x="217" y="31" width="104" height="62" rx="13" /><rect class="win" x="212" y="23" width="104" height="62" rx="13" /><path class="icon" transform="translate(264 45)" d="M-8-4 0-8l8 4v8L0 8l-8-4zM-8-4 0 0l8-4M0 0v8" /><text x="264" y="73" class="middle">Orders</text>
+                    <rect class="shade" x="25" y="133" width="104" height="62" rx="13" /><rect class="win" x="20" y="125" width="104" height="62" rx="13" /><path class="icon" transform="translate(72 147)" d="M0-8l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8v-5zM-3 0l2 2 4-4" /><text x="72" y="175" class="middle">Validation</text>
+                    <rect class="shade" x="217" y="133" width="104" height="62" rx="13" /><rect class="win" x="212" y="125" width="104" height="62" rx="13" /><path class="icon" transform="translate(264 147)" d="M-6-8h7l5 5V8H-6zM1-8v5h5M-2 2h4" /><text x="264" y="175" class="middle">Documents</text>
+                    <rect class="shade" x="137" y="79" width="72" height="68" rx="18" /><rect class="core" x="132" y="71" width="72" height="68" rx="18" /><text x="168" y="111" class="middle light big">CRM</text>
                   </svg>
                   <h4>Connected systems</h4>
                   <p>I built Laravel services that connect the CRM to billing, order, validation and document systems.</p>
                 </li>
                 <li>
-                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
-                    <rect class="box" x="14" y="14" width="252" height="34" rx="8" /><text x="28" y="35.5">October</text>
-                    <rect class="box" x="14" y="58" width="252" height="34" rx="8" /><text x="28" y="79.5">November</text>
-                    <rect class="box" x="14" y="102" width="252" height="34" rx="8" /><text x="28" y="123.5">December</text>
-                    <text x="252" y="35.5" class="end good" data-from="0.5">Paid</text>
-                    <text x="252" y="123.5" class="end good" data-from="1.3">Paid</text>
-                    <g data-from="1" data-to="3.1"><rect class="edge wait" x="14" y="58" width="252" height="34" rx="8" /><text x="252" y="79.5" class="end wait">Update failed</text></g>
-                    <g data-from="3.4" data-to="5.4"><rect class="edge wait" x="14" y="58" width="252" height="34" rx="8" /><text x="252" y="79.5" class="end wait">Flagged</text></g>
-                    <g data-from="5.7"><rect class="edge good" x="14" y="58" width="252" height="34" rx="8" /><text x="252" y="79.5" class="end good">Corrected</text></g>
+                  <svg class="drawing teal" viewBox="0 0 336 210" aria-hidden="true">
+                    <g transform="translate(0 -12)">
+                    <rect class="shade" x="33" y="36" width="280" height="174" rx="14" /><rect class="win" x="28" y="28" width="280" height="174" rx="14" />
+                    <text x="48" y="58" class="title">Bills</text>
+                    <text x="290" y="58" class="end soft">3 months</text>
+                    <rect class="field" x="42" y="74" width="252" height="34" rx="9" /><text x="56" y="95.5">October</text>
+                    <rect class="field" x="42" y="116" width="252" height="34" rx="9" /><text x="56" y="137.5">November</text>
+                    <rect class="field" x="42" y="158" width="252" height="34" rx="9" /><text x="56" y="179.5">December</text>
+                    <g data-from="0.5"><rect class="pill good" x="236" y="80" width="48" height="22" rx="11" /><text x="260" y="95.3" class="middle good">Paid</text></g>
+                    <g data-from="1.3"><rect class="pill good" x="236" y="164" width="48" height="22" rx="11" /><text x="260" y="179.3" class="middle good">Paid</text></g>
+                    <g data-from="1" data-to="3.1"><rect class="pill wait" x="184" y="122" width="100" height="22" rx="11" /><text x="234" y="137.3" class="middle wait">Update failed</text></g>
+                    <g data-from="3.4" data-to="5.4"><rect class="pill wait" x="218" y="122" width="66" height="22" rx="11" /><text x="251" y="137.3" class="middle wait">Flagged</text></g>
+                    <g data-from="5.7"><rect class="pill good" x="208" y="122" width="76" height="22" rx="11" /><text x="246" y="137.3" class="middle good">Corrected</text></g>
+                    </g>
                   </svg>
                   <h4>Bill payment</h4>
                   <p>Bills for single lines and companies. If a later update fails, the payment is still recorded and flagged.</p>
                 </li>
                 <li>
-                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
-                    <circle class="dot" cx="30" cy="24" r="10" /><g data-from="0.6"><circle class="fill good" cx="30" cy="24" r="10" /><path class="tick light" d="m24.5 24.5 4 4 7-8" /></g><text x="52" y="28.5">Approval</text>
-                    <circle class="dot" cx="30" cy="56" r="10" /><g data-from="1.6"><circle class="fill good" cx="30" cy="56" r="10" /><path class="tick light" d="m24.5 56.5 4 4 7-8" /></g><text x="52" y="60.5">Documents</text>
-                    <text x="20" y="103">Code</text>
-                    <rect class="box" x="68" y="82" width="28" height="34" rx="7" /><text x="82" y="104" class="middle" data-from="2.8">4</text>
-                    <rect class="box" x="104" y="82" width="28" height="34" rx="7" /><text x="118" y="104" class="middle" data-from="3.2">8</text>
-                    <rect class="box" x="140" y="82" width="28" height="34" rx="7" /><text x="154" y="104" class="middle" data-from="3.6">2</text>
-                    <rect class="box" x="176" y="82" width="28" height="34" rx="7" /><text x="190" y="104" class="middle" data-from="4">9</text>
-                    <text x="20" y="140" class="good" data-from="5">The customer is confirmed</text>
+                  <svg class="drawing plum" viewBox="0 0 336 210" aria-hidden="true">
+                    <g transform="translate(0 -12)">
+                    <g transform="rotate(-5 98 110)"><rect class="shade" x="27" y="66" width="152" height="104" rx="13" /><rect class="win" x="22" y="58" width="152" height="104" rx="13" /><rect class="field" x="36" y="74" width="44" height="52" rx="8" /><circle class="face" cx="58" cy="93" r="8" /><path class="face" d="M43 126c0-22 30-22 30 0z" /><path class="bar-line" d="M94 82h62M94 97h48M94 112h56M36 144h84" /></g>
+                    <g data-from="0.8"><circle class="fill good ring" cx="164" cy="64" r="15" /><path class="tick light" d="m158.5 64.55 3.96 3.96 7.26-8.14" /></g>
+                    <rect class="shade" x="201" y="34" width="112" height="180" rx="20" /><rect class="phone" x="196" y="26" width="112" height="180" rx="20" /><rect class="win" x="202" y="32" width="100" height="168" rx="15" /><rect class="notch" x="236" y="39" width="32" height="6" rx="3" />
+                    <text x="252" y="68" class="middle">Enter code</text>
+                    <rect class="field" x="209" y="80" width="19" height="30" rx="6" /><text x="218.5" y="100" class="middle title" data-from="2.2">4</text>
+                    <rect class="field" x="231" y="80" width="19" height="30" rx="6" /><text x="240.5" y="100" class="middle title" data-from="2.6">8</text>
+                    <rect class="field" x="253" y="80" width="19" height="30" rx="6" /><text x="262.5" y="100" class="middle title" data-from="3">2</text>
+                    <rect class="field" x="275" y="80" width="19" height="30" rx="6" /><text x="284.5" y="100" class="middle title" data-from="3.4">9</text>
+                    <g data-from="4.4"><circle class="pill good" cx="252" cy="146" r="19" /><path class="tick good" d="m244.5 146.75 5.4 5.4 9.9-11.1" /><text x="252" y="185" class="middle good">Confirmed</text></g>
+                    </g>
                   </svg>
                   <h4>Approvals and codes</h4>
                   <p>Approvals, documents and one-time codes protect the sensitive actions.</p>
                 </li>
                 <li>
-                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
-                    <rect class="box" x="14" y="14" width="106" height="122" rx="10" />
-                    <text x="28" y="38">New user</text>
-                    <rect class="field" x="28" y="50" width="78" height="20" rx="5" /><text x="36" y="64.5" data-from="0.6">Shop 12</text>
-                    <rect class="field" x="28" y="76" width="78" height="20" rx="5" /><text x="36" y="90.5" data-from="1.8">Sales</text>
-                    <rect class="fill blue" x="28" y="104" width="78" height="20" rx="5" /><path class="tick light" data-from="3" d="m61.5 113.5 4 4 7-8" />
-                    <g data-from="3.6"><rect class="box" x="134" y="14" width="132" height="26" rx="7" /><text x="146" y="31.5">Sell a SIM</text><path class="tick good" d="m244 27 4 4 7-8" /></g>
-                    <g data-from="4"><rect class="box" x="134" y="46" width="132" height="26" rx="7" /><text x="146" y="63.5">Swap a SIM</text><path class="tick good" d="m244 59 4 4 7-8" /></g>
-                    <g data-from="4.4" class="faded"><rect class="box" x="134" y="78" width="132" height="26" rx="7" /><text x="146" y="95.5">Reports</text><path class="lock" d="M244 88h10v8h-10zM246 88v-3a3 3 0 0 1 6 0v3" /></g>
-                    <g data-from="4.8" class="faded"><rect class="box" x="134" y="110" width="132" height="26" rx="7" /><text x="146" y="127.5">Settings</text><path class="lock" d="M244 120h10v8h-10zM246 120v-3a3 3 0 0 1 6 0v3" /></g>
+                  <svg class="drawing indigo" viewBox="0 0 336 210" aria-hidden="true">
+                    <g transform="translate(0 -12)">
+                    <rect class="shade" x="33" y="36" width="280" height="174" rx="14" /><rect class="win" x="28" y="28" width="280" height="174" rx="14" />
+                    <circle class="avatar" cx="62" cy="64" r="18" /><circle class="win" cx="62" cy="59" r="6" /><path class="win" d="M51 76c1-12 21-12 22 0a18 18 0 0 1-22 0z" />
+                    <text x="92" y="61" class="title">New user</text>
+                    <text x="92" y="78" class="soft">Shop 12, Sales</text>
+                    <path class="rule" d="M46 96h244" /><text x="48" y="117.5">Sell a SIM</text><rect class="off" x="256" y="104" width="34" height="19" rx="9.5" /><circle class="knob" cx="265.5" cy="113.5" r="7" />
+                    <g data-from="1.2"><rect class="fill good" x="256" y="104" width="34" height="19" rx="9.5" /><circle class="knob" cx="280.5" cy="113.5" r="7" /></g>
+                    <path class="rule" d="M46 130h244" /><text x="48" y="151.5">Swap a SIM</text><rect class="off" x="256" y="138" width="34" height="19" rx="9.5" /><circle class="knob" cx="265.5" cy="147.5" r="7" />
+                    <g data-from="2"><rect class="fill good" x="256" y="138" width="34" height="19" rx="9.5" /><circle class="knob" cx="280.5" cy="147.5" r="7" /></g>
+                    <path class="rule" d="M46 164h244" /><text x="48" y="185.5" class="soft">Reports</text><rect class="off" x="256" y="172" width="34" height="19" rx="9.5" /><circle class="knob" cx="265.5" cy="181.5" r="7" />
+                    </g>
                   </svg>
                   <h4>Shops and user access</h4>
                   <p>I built most of the tools that manage shops, staff and what each person is allowed to open.</p>
                 </li>
                 <li>
-                  <svg class="drawing" viewBox="0 0 280 150" aria-hidden="true">
-                    <path class="box" d="M34 14h58l22 22v100H34z" /><path class="box" d="M92 14v22h22" />
-                    <path class="line thin draw" pathLength="1" data-from="0.5" d="M48 52h52" />
-                    <path class="line thin draw" pathLength="1" data-from="0.9" d="M48 66h52" />
-                    <path class="line thin draw" pathLength="1" data-from="1.3" d="M48 80h34" />
-                    <path class="sign draw" pathLength="1" data-from="2.2" d="M48 114c6-16 12-16 10-4s8 4 12-4 4 10 10 4 6-4 14-2" />
-                    <path class="line blue draw" pathLength="1" data-from="3.6" d="M128 76h34m-8-8 8 8-8 8" />
-                    <path class="box" d="M174 46h28l8 10h50v58h-86z" />
-                    <g data-from="4.6"><rect class="fill blue" x="192" y="68" width="50" height="26" rx="6" /><text x="217" y="85.5" class="middle light">PDF</text></g>
-                    <text x="217" y="134" class="middle good" data-from="5.2">Filed</text>
+                  <svg class="drawing sea" viewBox="0 0 336 210" aria-hidden="true">
+                    <g transform="rotate(-9 94 200)"><rect class="shade" x="43" y="36" width="112" height="152" rx="10" /><rect class="win paper" x="38" y="28" width="112" height="152" rx="10" /><text x="94" y="56" class="middle title">عقد</text><path class="bar-line" d="M54 76h80M54 90h80M54 104h56" /></g>
+                    <g transform="rotate(9 242 200)"><rect class="shade" x="191" y="36" width="112" height="152" rx="10" /><rect class="win paper" x="186" y="28" width="112" height="152" rx="10" /><text x="242" y="56" class="middle title">پسوڵە</text><path class="bar-line" d="M202 76h80M202 90h80M202 104h56" /></g>
+                    <g transform="rotate(0 168 200)"><rect class="shade" x="117" y="36" width="112" height="152" rx="10" /><rect class="win paper" x="112" y="28" width="112" height="152" rx="10" /><text x="168" y="56" class="middle title">Contract</text><path class="bar-line" d="M128 76h80M128 90h80M128 104h56" /><path class="rule" d="M128 158h80" /><path class="sign draw" pathLength="1" data-from="1.4" d="M132 150c8-22 16-22 14-6s10 6 16-5 5 13 13 5 8-5 24-3" /></g>
+                    <g data-from="3.2"><circle class="fill good ring" cx="224" cy="170" r="16" /><path class="tick light" d="m218 170.6 4.32 4.32 7.92-8.88" /></g>
                   </svg>
                   <h4>Contracts and documents</h4>
                   <p>I designed the printed contract and built contracts, invoices and receipts in Arabic, English and Kurdish.</p>
                 </li>
               </ul>
               <p class="note">These are drawings with sample data. The real screens are private.</p>
+              <h4 class="label">More of my work there</h4>
+              <dl class="extra">
+                <div><dt><svg class="blue" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6" /></svg>Reports</dt><dd>Sales, call and case reports. Each person only sees data for their own work location.</dd></div>
+                <div><dt><svg class="violet" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 16.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5z" /></svg>Document capture</dt><dd>Staff take photos of customer documents with the camera, inside the sale itself.</dd></div>
+                <div><dt><svg class="teal" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12v7.5h13V12M10 19.5V15h4v4.5" /></svg>Shop management</dt><dd>Screens for shop profiles, map locations, employees, attendance, shifts and activity charts.</dd></div>
+                <div><dt><svg class="plum" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8M12 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM8.2 14.3a5.4 5.4 0 0 1 0-7.6M15.8 14.3a5.4 5.4 0 0 0 0-7.6M5.4 17a9.2 9.2 0 0 1 0-13M18.6 17a9.2 9.2 0 0 0 0-13" /></svg>Outage alerts</dt><dd>I extended a dashboard that texts staff when network sites go down, with site checks and Excel export.</dd></div>
+                <div><dt><svg class="indigo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4zM4 8l8 4 8-4M12 12v8.5M8 6l8 4" /></svg>Office supplies</dt><dd>I added a supplies feature to the vehicle fleet system, from database tables to screens and export.</dd></div>
+                <div><dt><svg class="sea" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14" /></svg>Java and .NET</dt><dd>I extended a Spring Boot transaction service and fixed approval bugs in an ASP.NET Core document system.</dd></div>
+              </dl>
               <dl>
                 <div><dt>Design and front end</dt><dd>I use Figma for design, and built most of the transaction screens in Next.js and React from shared components.</dd></div>
                 <div><dt>Documentation and demos</dt><dd>I drew the technical diagrams, wrote the documentation and showed new features to sales and technical teams.</dd></div>
