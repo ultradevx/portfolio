@@ -69,7 +69,7 @@ let chosen = 0;
 onChoose(".gallery", async ({ image, alt }) => {
   const choice = ++chosen;
   const next = new Image();
-  next.src = `/images/lendloop-${image}.jpg`;
+  next.src = `${import.meta.env.BASE_URL}images/lendloop-${image}.jpg`;
   await next.decode().catch(() => {});
   if (choice !== chosen) return;
   shot.src = next.src;
