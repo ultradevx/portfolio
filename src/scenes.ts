@@ -163,7 +163,7 @@ function playGame(
   for (const type of ["mp4", "webm"]) {
     const source = document.createElement("source");
     // Starts with the jeep, so it is clear that the picture moves
-    source.src = `/videos/curled-world-small.${type}#t=3.6`;
+    source.src = `${import.meta.env.BASE_URL}videos/curled-world-small.${type}#t=3.6`;
     source.type = `video/${type}`;
     video.append(source);
   }
@@ -216,7 +216,7 @@ function createSnow() {
 export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
   const stage = createStage(canvas, 24, 17);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const { scene: model } = await loader.loadAsync("/models/desk.glb");
+  const { scene: model } = await loader.loadAsync(`${import.meta.env.BASE_URL}models/desk.glb`);
   const getPart = (name: string) => model.getObjectByName(name)!;
 
   const ring = getPart("ring");

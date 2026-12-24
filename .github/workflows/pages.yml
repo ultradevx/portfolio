@@ -1,0 +1,52 @@
+name: Build and deploy
+
+# When it runs: on every pull request, on every push to main,
+# and by hand from the Actions tab
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Jobs can only read the code. The deploy job asks for more below
+permissions:
+  contents: read
+
+jobs:
+  # CI: checks the types and builds the site on a clean machine
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # Installs the exact versions in package-lock.json
+      - run: npm ci
+      # GitHub Pages serves the site from /portfolio/, not from /
+      - run: npm run build -- --base=/portfolio/
+      # Hands the finished site to the deploy job
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  # CD: puts the site online. It only runs if the build passed, and only for main
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # If two merges come close together, they deploy one after the other
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
