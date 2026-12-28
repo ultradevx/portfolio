@@ -24,8 +24,8 @@ jobs:
           cache: npm
       # Installs the exact versions in package-lock.json
       - run: npm ci
-      # GitHub Pages serves the site from /portfolio/, not from /
-      - run: npm run build -- --base=/portfolio/
+      # GitHub Pages serves the site at its own domain, portfolio.ultradevx.dev, so from /
+      - run: npm run build
       # Hands the finished site to the deploy job
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
