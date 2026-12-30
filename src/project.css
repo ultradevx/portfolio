@@ -61,7 +61,7 @@ h2 + .group { margin-top: 0; }
 
 /* LendLoop and OpenGL: the picture next to the name */
 :is(.board, .cubes) > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 2rem var(--gap); }
-:is(.board, .cubes) h1 { font-size: clamp(3rem, 5.4vw, 5rem); }
+:is(.board, .cubes) h1 { font-size: calc(var(--head-size) * clamp(3rem, 5.4vw, 5rem)); }
 .gallery .tabs { margin-top: 1.25rem; }
 .board img { aspect-ratio: 16 / 10; object-fit: cover; }
 [data-theme="light"] .board img { border: 0.125rem solid var(--ink); }
@@ -111,7 +111,7 @@ h2 + .group { margin-top: 0; }
 /* Raylib: the finished app on both sides of the text, in its dark and in its light mode */
 .player > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
 .player .intro { order: 1; }
-.player h1 { font-size: clamp(3rem, 5.4vw, 5rem); }
+.player h1 { font-size: calc(var(--head-size) * clamp(3rem, 5.4vw, 5rem)); }
 .player img:last-child { order: 2; }
 [data-theme="light"] :is(.player, .lessons) img { box-shadow: 0 0 0 0.125rem var(--line); }
 .lessons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }

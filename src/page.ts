@@ -1,14 +1,14 @@
 // What every page needs: the look, the top bar, the videos and the contact part
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/league-spartan/latin-800.css";
-import "@fontsource/abril-fatface/latin-400.css";
+import "@fontsource/bevan/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { showReached, startMotion } from "./motion";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
-onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1a1b1f" : "#ffffff"));
+onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#0a0b0d" : "#ffffff"));
 
 // Changes the page with an animation from style.css
 let latest: ViewTransition | undefined;
@@ -46,7 +46,7 @@ switcher.addEventListener("click", async () => {
   };
   if (reducedMotion.matches || !document.startViewTransition) return change();
   // The page must not wait for the headings of the other look while it changes
-  await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em "Abril Fatface"');
+  await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em Bevan');
   const { left, top, width, height } = switcher.getBoundingClientRect();
   root.style.setProperty("--from", `${left + width / 2}px ${top + height / 2}px`);
   animateChange("changing", change);

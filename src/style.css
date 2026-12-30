@@ -1,19 +1,21 @@
 /* Dark is the classic look: black and white, like an old film. Light is the modern one. */
 :root {
   color-scheme: light;
-  --top: light-dark(#ffffff, #1a1b1f);
-  --page: light-dark(#eceef3, #1e1f23);
-  --paper: light-dark(#ffffff, #27282d);
-  --raised: light-dark(#ffffff, #323439);
-  --field: light-dark(#eceef3, #3a3c43);
-  --line: light-dark(#d5d8e0, #4b4d54);
+  --top: light-dark(#ffffff, #0a0b0d);
+  --page: light-dark(#eceef3, #0d0e11);
+  --paper: light-dark(#ffffff, #131417);
+  --raised: light-dark(#ffffff, #1e2025);
+  --field: light-dark(#eceef3, #26282e);
+  --line: light-dark(#d5d8e0, #3c3e45);
   --ink: light-dark(#16171d, #f1f0ec);
   --muted: light-dark(#555863, #bcbcbb);
   --red: #ff2e4d;
-  --street: light-dark(#16171d, #0f1012);
+  --street: light-dark(#16171d, #060709);
   --head: "League Spartan", system-ui, sans-serif;
   --head-weight: 800;
   --head-space: -0.03em;
+  --head-size: 1;
+  --head-line: 0.95;
   --big-corner: clamp(4rem, 11vw, 9rem);
   --corner: 1rem;
   --button-corner: 0.75rem;
@@ -22,9 +24,12 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --head: "Abril Fatface", "League Spartan", serif;
+  --head: Bevan, "League Spartan", serif;
   --head-weight: 400;
-  --head-space: 0;
+  --head-space: -0.01em;
+  --head-size: 0.86; /* its letters are wide */
+  --head-line: 1.02;
+  --grain: url("/images/grain.png") 0 0 / 6rem;
   --big-corner: 0;
   --corner: 0;
   --button-corner: 0.125rem;
@@ -37,10 +42,10 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.125rem
 h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 h1, h2, h3, h4, .big, dt { font-family: var(--head); font-weight: var(--head-weight); letter-spacing: var(--head-space); line-height: 1.1; text-wrap: balance; }
-h1 { font-size: clamp(3.25rem, 6.7vw, 6rem); line-height: 0.95; }
-h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1; }
-h3 { font-size: clamp(1.75rem, 2.7vw, 2.375rem); }
-h4 { font-size: 1.5rem; }
+h1 { font-size: calc(var(--head-size) * clamp(3.25rem, 6.7vw, 6rem)); line-height: var(--head-line); }
+h2 { font-size: calc(var(--head-size) * clamp(2.5rem, 4.6vw, 4rem)); line-height: 1; }
+h3 { font-size: calc(var(--head-size) * clamp(1.75rem, 2.7vw, 2.375rem)); }
+h4 { font-size: calc(var(--head-size) * 1.5rem); }
 a { color: inherit; text-decoration: underline var(--red) 0.125rem; text-underline-offset: 0.3em; }
 a:hover { text-decoration-thickness: 0.25rem; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -51,7 +56,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .section > h2 { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
 .paper { background: var(--paper); }
 /* The sections of the classic look have a soft light, like the wall of a film set */
-[data-theme="dark"] .paper { background: radial-gradient(60rem 34rem at 72% 0, #393b41, transparent) var(--paper); }
+[data-theme="dark"] .paper { background: var(--grain), radial-gradient(60rem 34rem at 72% 0, #24262b, transparent) var(--paper); }
 .about { display: grid; align-content: start; gap: 1rem; }
 .job, .small { color: var(--muted); }
 .with { font-weight: 600; }
@@ -82,14 +87,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-theme="dark"] .picture { border: clamp(0.5rem, 1vw, 0.875rem) solid #e9e7e1; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45); rotate: -1.2deg; }
 [data-theme="dark"] :is(.flipped .picture, .more li:nth-child(2) .picture) { rotate: 1.2deg; }
 [data-theme="dark"] .picture :is(img, video) { filter: grayscale(1) contrast(0.86) brightness(1.12); }
-[data-theme="dark"] .picture::after { content: ""; position: absolute; inset: 0; background: radial-gradient(farthest-corner, transparent 55%, rgb(0 0 0 / 0.4)); pointer-events: none; }
+[data-theme="dark"] .picture::after { content: ""; position: absolute; inset: 0; background: var(--grain), radial-gradient(farthest-corner, transparent 55%, rgb(0 0 0 / 0.4)); pointer-events: none; }
 /* The colors come back when you point at a photo */
 @media (hover: hover) {
   .picture :is(img, video), figure :is(img, video), .top-part :is(img, video) { transition: filter 0.5s; }
   [data-theme="dark"] :is(.project, .more li, .next-project, figure):hover :is(img, video), [data-theme="dark"] :is(.top-part, .lessons, .row) :is(img, video):hover { filter: none; }
 }
-/* The grain of the film */
-[data-theme="dark"] body::after { content: ""; position: fixed; inset: 0; z-index: 4; background: url("/images/grain.png") 0 0 / 6rem; opacity: 0.7; pointer-events: none; }
+/* The grain of the film. It is behind the text, so that everything stays easy to read */
+[data-theme="dark"] body { background: var(--grain), var(--page); }
 
 /* Top bar */
 .bar { position: sticky; top: 0; z-index: 2; background: var(--top); }
@@ -133,7 +138,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-theme="light"] .icon-button svg { rotate: 180deg; }
 
 /* The city at the top and at the end of every page. It is the same one, then and now. */
-#top, #contact { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(var(--top), light-dark(#ffffff, #3b3d43) 75%); }
+#top, #contact { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(var(--top), light-dark(#ffffff, #24262b) 75%); }
 .city { --high: 28rem; position: absolute; inset: auto 0 0; z-index: -2; height: var(--high); background: 50% 100% / auto 100% repeat-x url("/images/city-modern.svg"); }
 [data-theme="dark"] .city { background-image: url("/images/city-classic.svg"); }
 .city svg { position: absolute; left: 50%; bottom: 0; height: 100%; translate: -50%; fill: #f4f1e6; }
@@ -150,7 +155,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* At night the desk throws the logo into the sky. By day it is a balloon on a string. */
 .signal { overflow: visible; }
-.disc { fill: light-dark(#ffffff, #1a1b1f); stroke: light-dark(#16171d, #ecebe5); stroke-width: 5; }
+.disc { fill: light-dark(#ffffff, #0a0b0d); stroke: light-dark(#16171d, #ecebe5); stroke-width: 5; }
 /* Its sides touch the circle, and it gets weaker on the way up */
 .beam { fill: url(#light); }
 .string { fill: #16171d; stroke: #16171d; stroke-width: 2.5; fill-opacity: 0; stroke-linecap: round; stroke-linejoin: round; }
@@ -196,6 +201,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bars dd { display: flex; align-items: center; gap: 1rem; margin-top: 0.375rem; font: var(--head-weight) clamp(1.75rem, 3vw, 2.5rem)/1 var(--head); letter-spacing: var(--head-space); white-space: nowrap; }
 .bars dd::before { content: ""; width: calc((100% - 8.5rem) * var(--part)); height: clamp(2.5rem, 4.5vw, 3.75rem); border-radius: calc(var(--corner) / 2); background: var(--ink); }
 .bars div:last-child dd::before { background: var(--red); }
+/* A strip of film with a picture for each minute. The red ones are the minutes that it needs now. */
+.minutes { display: grid; grid-template-columns: repeat(15, 1fr); align-content: center; row-gap: 1.25rem; }
+.minutes > div { display: grid; align-content: end; grid-column: 1 / 6; white-space: nowrap; }
+.minutes > div:nth-child(2) { grid-column: 6 / -1; text-align: right; }
+.minutes dt { color: var(--muted); font: 500 1rem/1.4 "Archivo Variable", system-ui, sans-serif; letter-spacing: 0; }
+.minutes dd { font: var(--head-weight) calc(var(--head-size) * clamp(2.5rem, 4.6vw, 4rem))/1 var(--head); letter-spacing: var(--head-space); }
+.minutes > div:nth-child(2) dd { color: var(--muted); font-size: calc(var(--head-size) * clamp(1.75rem, 3vw, 2.5rem)); }
+.minutes > .film { position: relative; grid-column: 1 / -1; grid-template-columns: subgrid; padding-block: 1.125rem; border-radius: calc(var(--corner) / 2); background: light-dark(#16171d, #060709); }
+.film::before, .film::after { content: ""; position: absolute; inset: 0.375rem 0.375rem auto; height: 0.375rem; background: repeating-linear-gradient(90deg, light-dark(#ffffff, #8b8d94) 0 0.5rem, transparent 0.5rem 1rem); }
+.film::after { inset: auto 0.375rem 0.375rem; }
+.film i { height: clamp(2.75rem, 5vw, 4rem); margin-inline: 0.09375rem; border-radius: 0.125rem; background: light-dark(#4a4d58, #3a3c43); }
+.film i:nth-child(-n + 5) { background: var(--red); }
 
 /* The six parts I built. The chosen one has eyes, and its drawing is next to the list. */
 .show { position: relative; display: grid; align-content: start; min-height: 28rem; padding-right: 58%; }
@@ -229,10 +246,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .drawing .middle { text-anchor: middle; }
 .drawing .end { text-anchor: end; }
 /* Surfaces */
-.drawing .win { fill: light-dark(#ffffff, #1d1e22); }
+.drawing .win { fill: light-dark(#ffffff, #0f1013); }
 .drawing .paper { stroke: var(--line); }
 .drawing .shade { fill: none; }
-.drawing .field, .drawing .pill.now { fill: light-dark(#eceef3, #34363c); }
+.drawing .field, .drawing .pill.now { fill: light-dark(#eceef3, #26282e); }
 .drawing :is(.core, .phone, .notch) { fill: light-dark(#16171d, #0c0d0f); }
 .drawing .core { fill: var(--ink); }
 .drawing :is(.avatar, .face) { fill: light-dark(#9a9da8, #8a8b90); }
@@ -244,14 +261,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .drawing .line { stroke: var(--line); stroke-width: 4; }
 .drawing .line.good { stroke: var(--ink); }
 .drawing .draw { stroke-dasharray: 1; }
-.drawing .dot { fill: light-dark(#ffffff, #1d1e22); stroke: var(--line); stroke-width: 3; }
+.drawing .dot { fill: light-dark(#ffffff, #0f1013); stroke: var(--line); stroke-width: 3; }
 .drawing .wire { stroke: light-dark(#16171d, #8a8b90); stroke-width: 2.5; }
 .drawing .rule { stroke: var(--line); stroke-width: 1.5; }
 .drawing .bar-line { stroke: var(--line); stroke-width: 5; }
 .drawing .icon { stroke: var(--ink); stroke-width: 1.75; }
 .drawing .sign { stroke: var(--red); stroke-width: 2.5; }
 .drawing .tick { stroke: light-dark(#ffffff, #16171d); stroke-width: 2.5; }
-.drawing .ring { stroke: light-dark(#ffffff, #1d1e22); stroke-width: 3; }
+.drawing .ring { stroke: light-dark(#ffffff, #0f1013); stroke-width: 3; }
 .drawing .fill.good { fill: var(--ink); }
 .drawing .fill.wait { fill: var(--red); }
 .drawing .wait .tick, .drawing .fill.wait + .tick { stroke: #fff; }
@@ -449,7 +466,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #top { min-height: 0; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-text { gap: 1.5rem; padding-block: 2.5rem 0; }
-  h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+  h1 { font-size: calc(var(--head-size) * clamp(3rem, 15vw, 4.5rem)); }
+  [data-theme="dark"] { --head-size: 0.77; }
   .lost { width: 9rem; padding-bottom: 3rem; }
   .demo .picture { aspect-ratio: 1; }
   #desk-spot::before { background-image: url("/images/desk-modern-phone.webp"); }
