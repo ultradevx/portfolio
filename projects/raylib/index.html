@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- part: head -->
+    <title>Learn Raylib, a C++ graphics course for beginners | Mohammed Khalid</title>
+    <meta name="description" content="My Udemy course about graphics in C++ with Raylib. It starts with a rectangle and ends with an app that plays the Quran, and the code of every lesson is on GitHub." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Course",
+            "name": "Learn Raylib: C++ fast and easy graphics library",
+            "description": "Graphics in C++ with Raylib, from a rectangle to an app that plays the Quran.",
+            "url": "https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/",
+            "image": "https://portfolio.ultradevx.dev/images/raylib-card.jpg",
+            "provider": { "@type": "Organization", "name": "Udemy", "url": "https://www.udemy.com/" },
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Projects", "item": "https://portfolio.ultradevx.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Learn Raylib" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/project.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the project</a>
+
+    <!-- part: header -->
+
+    <main id="story">
+      <div class="top-part player">
+        <div class="wrap">
+          <div class="intro">
+            <a class="back" href="/#projects">All projects</a>
+            <h1>Learn Raylib</h1>
+            <p class="lead">My C++ course for beginners. It starts with a rectangle and ends with an app that plays the Quran.</p>
+            <p class="actions">
+              <a class="button primary" href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/" target="_blank" rel="noopener">See the course</a>
+              <a href="https://github.com/ultradevx/LearnRaylib" target="_blank" rel="noopener">Read the code</a>
+            </p>
+          </div>
+          <img src="/images/raylib-player-dark.jpg" width="900" height="1050" alt="The app from the last lesson in dark mode, with the name of the surah, a slider and buttons for back, pause and next" />
+          <img src="/images/raylib-player-light.jpg" width="900" height="1050" alt="The same app in light mode, in white and gold" />
+        </div>
+      </div>
+
+      <section class="wrap part">
+        <h2>From a rectangle to an app</h2>
+        <div class="text">
+          <p>
+            The course is on Udemy. It's about graphics in C++ with Raylib, a
+            small library for games. Each lesson adds one new thing and is a
+            small program of its own, more than 40 in all.
+          </p>
+          <p>
+            The code is free on GitHub. Each lesson has its own branch there, so
+            you can open any step and try it. Together, this course and my
+            <a href="/projects/modern-opengl/">OpenGL course</a> have more than
+            500 students.
+          </p>
+        </div>
+        <ol class="lessons">
+          <li>
+            <img src="/images/raylib-rectangles.jpg" width="720" height="720" loading="lazy" alt="Three rectangles, each fades from one color to another" />
+            <strong>Lesson 1</strong> Rectangles with colors
+          </li>
+          <li>
+            <img src="/images/raylib-tile-map.jpg" width="720" height="720" loading="lazy" alt="A blue square stands between walls of orange tiles" />
+            <strong>Lesson 23</strong> Walls that stop you
+          </li>
+          <li>
+            <img src="/images/raylib-light-bulb.jpg" width="720" height="720" loading="lazy" alt="A pink light bulb above ten buttons in different colors" />
+            <strong>Lesson 27</strong> Buttons that color a lamp
+          </li>
+          <li>
+            <img src="/images/raylib-snake.jpg" width="720" height="720" loading="lazy" alt="A light blue line that bends like a snake" />
+            <strong>Lesson 32</strong> A snake that you steer
+          </li>
+          <li>
+            <img src="/images/raylib-slider.jpg" width="720" height="720" loading="lazy" alt="A plain blue slider, filled up to a quarter" />
+            <strong>Lesson 37</strong> A slider for the sound
+          </li>
+          <li>
+            <img src="/images/raylib-play-button.jpg" width="720" height="840" loading="lazy" alt="The app with a round picture, a slider and a gray pause button" />
+            <strong>Lesson 40</strong> Play and pause
+          </li>
+          <li>
+            <img src="/images/raylib-next-back.jpg" width="720" height="840" loading="lazy" alt="The app with the name Al-Qari'ah and three round blue buttons" />
+            <strong>Lesson 42</strong> Next and back
+          </li>
+          <li>
+            <img src="/images/raylib-player-light.jpg" width="900" height="1050" loading="lazy" alt="The finished app in white and gold, with a switch in the corner" />
+            <strong>Lesson 44</strong> Dark and light mode
+          </li>
+        </ol>
+      </section>
+
+      <section class="wrap part">
+        <h2>A button is a circle</h2>
+        <div class="text">
+          <p>
+            Raylib draws shapes, but it has no buttons and no sliders. So in the
+            course we make them ourselves.
+          </p>
+          <p>
+            The play button is a circle and one question: is the mouse inside
+            it? It's the same check as in lesson 21, where a ball follows the
+            mouse but stays inside a circle.
+          </p>
+          <pre class="code" tabindex="0" role="group" aria-label="Code of the play button">isButtonHover = CheckCollisionPointCircle(
+    position, GetMousePosition(), radius);
+
+if(isButtonHover &amp;&amp; IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    isPlayed = isPlayed ? <b>false</b> : <b>true</b>;
+}</pre>
+          <p>
+            The slider is a rectangle that gets wider while the sound plays. When
+            you drag it, the same math runs the other way and finds the right
+            second.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Made with</h2>
+        <div class="text">
+          <ul class="tags"><li class="cpp">C++</li><li class="raylib">Raylib</li></ul>
+          <ul class="links">
+            <li><a href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/" target="_blank" rel="noopener">The course on Udemy</a></li>
+            <li><a href="https://github.com/ultradevx/LearnRaylib" target="_blank" rel="noopener">The code of the lessons</a></li>
+            <li><a href="https://github.com/ultradevx/Raylib_Examples" target="_blank" rel="noopener">More examples, some of them in 3D</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="Next project">
+        <a class="next-project" href="/projects/oopsdex/">
+          <span>Next project <strong>Oopsdex</strong></span>
+          <img src="/images/oopsdex-start.jpg" width="1920" height="1200" loading="lazy" alt="" />
+        </a>
+      </nav>
+    </main>
+
+    <!-- part: footer -->
+  </body>
+</html>
