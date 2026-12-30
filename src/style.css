@@ -248,7 +248,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .tabs button:hover { color: var(--link); }
 .tabs button[aria-pressed="true"] { background: var(--raised); color: var(--link); box-shadow: 0 1px 3px rgb(24 40 80 / 0.14); }
 .more-title { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
 .more > li { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--raised); }
 .more > li:hover { border-color: var(--link); box-shadow: var(--lift); }
 .more img { width: calc(100% + 3rem); height: auto; margin: -1.5rem -1.5rem 0.75rem; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 1.1875rem 1.1875rem 0 0; }

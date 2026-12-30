@@ -69,9 +69,27 @@ figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; lin
 .row > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .row img { aspect-ratio: 16 / 10; object-fit: cover; }
 
+/* Raylib: the finished app on both sides of the text, in its dark and in its light mode */
+.player { padding-block: clamp(2rem, 4vw, 3.5rem); background: light-dark(#ffecb0, #33240b); }
+.player > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); width: min(80rem, 100% - 2.5rem); }
+.player .intro { order: 1; justify-items: center; text-align: center; }
+.player .actions { justify-content: center; }
+.player img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.player img:last-child { order: 2; }
+.lessons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+.lessons li { color: var(--muted); line-height: 1.45; }
+.lessons strong { display: block; color: var(--ink); font-weight: 550; }
+.lessons img { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; border-radius: 1rem; box-shadow: 0 0 0 1px var(--line); }
+/* The slider comes from a lower window. Its color goes on, so the pictures in the row are equally high */
+.lessons [src*="slider"] { aspect-ratio: 6 / 7; object-fit: contain; background: #0d1117; }
+
 @media (max-width: 56rem) {
   .part, .board > .wrap, .becomes, .stills { grid-template-columns: minmax(0, 1fr); }
   .part { gap: 1.25rem; }
+  .player > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+  .player .intro { order: 0; grid-column: 1 / -1; justify-items: start; text-align: left; }
+  .player .actions { justify-content: start; }
+  .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .board::before { mask: linear-gradient(transparent 35%, #000 60%); }
   .part > :not(h2, .text) { margin-top: 0.75rem; }
 }
