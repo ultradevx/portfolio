@@ -342,6 +342,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #copy:hover { background: var(--ink); color: light-dark(#16171d, #e9e7e1); }
 
 .end { background: var(--street); color: #f1f0ec; font-size: 1rem; }
+.end span:first-child a { margin-left: 0.75rem; }
 .end p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; min-height: 3.5rem; padding-block: 0.75rem; }
 
 .rise { transition: opacity 0.8s var(--smooth), translate 0.8s var(--smooth); }

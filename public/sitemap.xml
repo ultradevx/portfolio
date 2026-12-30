@@ -11,4 +11,12 @@
   <url><loc>https://ultradevx.dev/projects/long-climb/</loc></url>
   <url><loc>https://ultradevx.dev/projects/modern-opengl/</loc></url>
   <url><loc>https://ultradevx.dev/projects/raylib/</loc></url>
+  <url>
+    <loc>https://ultradevx.dev/logos/</loc>
+    <image:image><image:loc>https://ultradevx.dev/ultradevx-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://ultradevx.dev/logos/ultradevx-logo-white.png</image:loc></image:image>
+    <image:image><image:loc>https://ultradevx.dev/ultradevx-logo-with-name.png</image:loc></image:image>
+    <image:image><image:loc>https://ultradevx.dev/logos/ultradevx-logo-with-name-white.png</image:loc></image:image>
+    <image:image><image:loc>https://oopsdex.ultradevx.dev/oopsdex-logo.png</image:loc></image:image>
+  </url>
 </urlset>
