@@ -3,7 +3,7 @@
 The personal site of Mohammed Khalid, a full-stack engineer in Erbil, Iraq.
 
 - **Experience, projects, teaching and skills** on one page.
-- **A page for each project**, like [LendLoop](https://portfolio.ultradevx.dev/projects/lendloop/).
+- **A page for each project**, like [LendLoop](https://ultradevx.dev/projects/lendloop/).
 - **3D scenes** shown with three.js: a desk modeled in Blender, and a teapot you can build from more or fewer triangles.
 - **A classic and a modern look**. The classic one is black and white, like an old film, and only the red stays. The modern one has colors. The button in the top bar changes between them, and for a moment you see both.
 - **It still reads well** without WebGL, and nothing moves by itself if you turn motion off.
@@ -23,7 +23,7 @@ Copy a folder in `projects`, and change its text, title and description. Then ad
 
 ## Deployment
 
-- **GitHub Actions** builds every pull request. After a merge to `main` it deploys the site to GitHub Pages, at https://portfolio.ultradevx.dev. The steps are in `.github/workflows/pages.yml`. The domain is at Cloudflare.
+- **GitHub Actions** builds every pull request. After a merge to `main` it deploys the site to GitHub Pages, at https://ultradevx.dev. The steps are in `.github/workflows/pages.yml`. The domain is at Cloudflare.
 - **Vercel** serves a copy at https://ultradevx.vercel.app, and makes a preview for each pull request.
 
 ## The two looks

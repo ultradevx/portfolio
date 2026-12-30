@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 
-const SITE = "https://portfolio.ultradevx.dev";
+const SITE = "https://ultradevx.dev";
 const projects = readdirSync("projects");
 
 // Every page has the same head, top bar and footer. They are in parts/, and a page
@@ -34,6 +34,6 @@ const parts: Plugin = {
 export default defineConfig({
   plugins: [parts],
   build: {
-    rolldownOptions: { input: ["index.html", ...projects.map((project) => `projects/${project}/index.html`)] },
+    rolldownOptions: { input: ["index.html", "404.html", ...projects.map((project) => `projects/${project}/index.html`)] },
   },
 });

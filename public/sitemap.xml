@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://portfolio.ultradevx.dev/</loc></url>
-  <url><loc>https://portfolio.ultradevx.dev/projects/oopsdex/</loc></url>
-  <url><loc>https://portfolio.ultradevx.dev/projects/lendloop/</loc></url>
-  <url><loc>https://portfolio.ultradevx.dev/projects/walk-the-curled-world/</loc></url>
-  <url><loc>https://portfolio.ultradevx.dev/projects/modern-opengl/</loc></url>
-  <url><loc>https://portfolio.ultradevx.dev/projects/raylib/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ultradevx.dev/</loc>
+    <image:image><image:loc>https://ultradevx.dev/ultradevx-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://ultradevx.dev/ultradevx-logo-with-name.png</image:loc></image:image>
+  </url>
+  <url><loc>https://ultradevx.dev/projects/oopsdex/</loc></url>
+  <url><loc>https://ultradevx.dev/projects/lendloop/</loc></url>
+  <url><loc>https://ultradevx.dev/projects/walk-the-curled-world/</loc></url>
+  <url><loc>https://ultradevx.dev/projects/modern-opengl/</loc></url>
+  <url><loc>https://ultradevx.dev/projects/raylib/</loc></url>
 </urlset>
