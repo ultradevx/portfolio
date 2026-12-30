@@ -6,9 +6,13 @@ import { startMotion } from "./motion";
 import type { Step } from "./scenes";
 
 const root = document.documentElement;
+// Phones paint their status bar in this color, so it has to match the top of the page
+const colorPhoneBar = () => find<HTMLMetaElement>("meta[name=theme-color]").content = root.dataset.theme === "dark" ? "#0f1118" : "#eaf2fd";
+colorPhoneBar();
 find("#theme").addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
+  colorPhoneBar();
 });
 
 function onChoose(group: string, choose: (data: DOMStringMap) => void) {
