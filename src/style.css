@@ -339,13 +339,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rise { transition: opacity 0.8s var(--smooth), translate 0.8s var(--smooth); }
 .unseen { opacity: 0; translate: 0 1.25rem; }
 
-/* The new look comes in from the right, so for a moment you see both. A thin line is between them. */
-.edge { position: fixed; inset: 0 0 0 auto; z-index: 5; width: 0.25rem; background: var(--red); view-transition-name: edge; }
-.edge.there { right: auto; left: 0; }
+/* The new look opens in a circle from the button, like in an old film. */
+.changing * { transition: none !important; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: wipe 1.8s cubic-bezier(0.5, 0, 0.5, 1) both; }
-::view-transition-group(edge) { animation-duration: 1.8s; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
-@keyframes wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+::view-transition-new(root) { animation: open 0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes open { from { clip-path: circle(0 at var(--from)); } to { clip-path: circle(150% at var(--from)); } }
 
 @media (max-width: 56rem) {
   .korek, .project, .teaching, .contact { grid-template-columns: minmax(0, 1fr); }

@@ -97,7 +97,7 @@ function animate(
     const isPlaying = entry.isIntersecting && !reducedMotion.matches;
     let last = performance.now();
     renderer.setAnimationLoop(isPlaying ? (now) => {
-      render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
+      if (!document.documentElement.classList.contains("changing")) render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
       last = now;
     } : null);
   }).observe(canvas);
@@ -314,7 +314,7 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
     },
   );
   onLook(() => {
-    if (reducedMotion.matches) render();
+    render();
   });
   canvas.classList.add("ready");
   if (!reducedMotion.matches) playGame(screen, stage);
@@ -390,7 +390,7 @@ export async function startTeapot(
     },
   );
   const refresh = () => {
-    if (reducedMotion.matches) render();
+    render();
   };
   onLook(() => {
     lit.color.set(isClassic() ? 0xe6e4de : 0xff2e4d);

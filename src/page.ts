@@ -10,7 +10,7 @@ const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
 onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1a1b1f" : "#ffffff"));
 
-// The other look comes in from the right. A browser that can't do that only changes it.
+// The other look opens from the button. A browser that can't do that only changes it.
 const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
 switcher.addEventListener("click", async () => {
@@ -25,14 +25,12 @@ switcher.addEventListener("click", async () => {
   if (reducedMotion.matches || !document.startViewTransition) return change();
   // The page must not wait for the headings of the other look while it changes
   await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em "Abril Fatface"');
-  const edge = document.createElement("div");
-  edge.className = "edge";
-  document.body.append(edge);
-  const transition = document.startViewTransition(() => {
-    change();
-    edge.classList.add("there");
-  });
-  transition.finished.finally(() => edge.remove());
+  const { left, top, width, height } = switcher.getBoundingClientRect();
+  root.style.setProperty("--from", `${left + width / 2}px ${top + height / 2}px`);
+  // Only the circle moves now, so it is smooth and every button has its new colors at once
+  root.classList.add("changing");
+  const transition = document.startViewTransition(change);
+  transition.finished.finally(() => root.classList.remove("changing"));
 });
 
 startMotion();
