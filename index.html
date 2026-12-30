@@ -342,26 +342,38 @@
       <section id="teaching" class="paper">
         <div class="wrap section teaching">
           <div class="demo">
-            <div class="picture"><canvas id="teapot" aria-hidden="true"></canvas></div>
-            <div class="controls">
-              <div class="tabs" role="group" aria-label="Steps of drawing the teapot">
-                <button type="button" aria-pressed="false" data-step="points">Points</button>
-                <button type="button" aria-pressed="false" data-step="triangles">Triangles</button>
-                <button type="button" aria-pressed="true" data-step="light">Light</button>
+            <div class="picture" data-lesson="lamp">
+              <div class="lamp">
+                <i></i>
+                <button type="button" aria-label="Yellow" aria-pressed="false" style="--color: 253 249 0"></button>
+                <button type="button" aria-label="Blue" aria-pressed="false" style="--color: 0 121 241"></button>
+                <button type="button" aria-label="Green" aria-pressed="false" style="--color: 0 228 48"></button>
+                <button type="button" aria-label="Pink" aria-pressed="false" style="--color: 255 109 194"></button>
+                <button type="button" aria-label="Orange" aria-pressed="false" style="--color: 255 161 0"></button>
+                <button type="button" aria-label="Purple" aria-pressed="false" style="--color: 200 122 255"></button>
+                <button type="button" aria-label="Gold" aria-pressed="false" style="--color: 255 203 0"></button>
+                <button type="button" aria-label="Beige" aria-pressed="false" style="--color: 211 176 131"></button>
+                <button type="button" aria-label="Sky blue" aria-pressed="false" style="--color: 102 191 255"></button>
+                <button type="button" aria-label="Lime" aria-pressed="false" style="--color: 0 158 47"></button>
               </div>
-              <div class="detail">
-                <label for="detail">Detail</label>
-                <output id="triangles" for="detail"></output>
-                <input id="detail" type="range" min="2" max="10" value="6" />
-              </div>
+              <img src="/images/opengl-cubes.jpg" width="1600" height="1000" loading="lazy" alt="Cubes with laughing faces in many colors turn in front of a dark blue background" />
+              <img src="/images/raylib-player-dark.jpg" width="900" height="1050" loading="lazy" alt="The app with the name of the surah, a slider and buttons for back, pause and next" />
             </div>
+            <div class="tabs" role="group" aria-label="Things you build in my courses">
+              <button type="button" aria-pressed="true" data-lesson="lamp">Lamp</button>
+              <button type="button" aria-pressed="false" data-lesson="cubes">3D cubes</button>
+              <button type="button" aria-pressed="false" data-lesson="player">Quran player</button>
+            </div>
+            <p data-lesson="lamp">Lesson 27 of my Raylib course: buttons that color a lamp. Press a color. <a href="https://github.com/ultradevx/LearnRaylib/blob/27-Button-Rounded/main.cpp" target="_blank" rel="noopener">See the code</a></p>
+            <p data-lesson="cubes" hidden>Cubes with a texture and light, an example from the starter kit for my OpenGL course. <a href="https://github.com/ultradevx/OpenGL-Cross-Platform" target="_blank" rel="noopener">See the code</a></p>
+            <p data-lesson="player" hidden>Lesson 44, the last one of my Raylib course: the finished app plays the Quran. <a href="https://github.com/ultradevx/LearnRaylib/blob/44-Dark-Light-Mode-Toggle/main.cpp" target="_blank" rel="noopener">See the code</a></p>
           </div>
           <div class="about">
-            <h2>I teach graphics, one triangle at a time</h2>
+            <h2>I teach graphics in C++</h2>
             <p>
-              A 3D shape starts as points. Join them into triangles, add light, and
-              it looks solid.
-              <span class="needs-3d">The teapot is a famous test model: try the steps, move the slider, and drag it to turn it.</span>
+              You start with a window and a rectangle. Every lesson is a small
+              program that adds one new thing, until you have a 3D scene or a
+              real app.
             </p>
             <p>
               More than 500 students have joined my two courses on Udemy. The one
