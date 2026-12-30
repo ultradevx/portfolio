@@ -168,8 +168,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* First screen */
 #top { min-height: min(100svh - 4.75rem, 51rem); display: grid; }
-#desk { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+#desk { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; }
 #desk.ready { opacity: 1; }
+/* Until the 3D desk is loaded, a picture of it lies in the same place */
+#desk-spot::before { content: ""; position: absolute; inset: -10%; z-index: -1; background: center / contain no-repeat url("/images/desk-modern.webp"); transition: opacity 0.4s; }
+[data-theme="dark"] #desk-spot::before { background-image: url("/images/desk-classic.webp"); }
+#desk.ready + .hero #desk-spot::before { opacity: 0; }
 .no-3d :is(#desk, .demo, .needs-3d) { display: none; }
 .no-3d .teaching { grid-template-columns: minmax(0, 1fr); }
 .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); }
@@ -387,6 +391,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero-text { gap: 1.5rem; padding-block: 2.5rem 0; }
   h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
   .lost { width: 9rem; padding-bottom: 3rem; }
+  #desk-spot::before { background-image: url("/images/desk-modern-phone.webp"); }
+  [data-theme="dark"] #desk-spot::before { background-image: url("/images/desk-classic-phone.webp"); }
   #desk-spot { height: 20rem; margin: 7.5rem -1rem 1.5rem; }
   #desk-spot .signal { left: 57%; bottom: 80%; width: 27%; }
   .city { --high: 20rem; }
