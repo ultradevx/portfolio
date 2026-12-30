@@ -40,13 +40,13 @@ for (const type of ["pointerdown", "focusin"]) {
   addEventListener(type, ({ target }) => menu.contains(target as Node) || openMenu(false));
 }
 
-// The buttons below the LendLoop pictures
+// The buttons below a picture show other pictures in its place
 for (const shot of document.querySelectorAll<HTMLImageElement>(".gallery > img")) {
   let chosen = 0;
   onChoose(".gallery", async ({ image, alt }) => {
     const choice = ++chosen;
     const next = new Image();
-    next.src = `${import.meta.env.BASE_URL}images/lendloop-${image}.jpg`;
+    next.src = `${import.meta.env.BASE_URL}images/${image}.jpg`;
     await next.decode().catch(() => {});
     if (choice !== chosen) return;
     shot.src = next.src;

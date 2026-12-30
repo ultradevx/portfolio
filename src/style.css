@@ -62,6 +62,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .tags .raylib { background: #515866; }
 .tags .godot { background: #36739f; }
 .tags .gdscript { background: #2b5f86; }
+.tags .blender { background: #b3560d; }
 .tags .go { background: #057794; }
 .tags .cmake { background: #24783c; }
 .tags .javascript { background: #8a6a08; }

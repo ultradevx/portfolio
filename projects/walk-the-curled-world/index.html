@@ -3,7 +3,7 @@
   <head>
     <!-- part: head -->
     <title>Walk the Curled World, a 3D game in Godot | Mohammed Khalid</title>
-    <meta name="description" content="My own 3D open-world game in Godot, still in progress. The world is the inside of a ring, so the ground curls up into the sky. You walk, drive and dig through deep snow." />
+    <meta name="description" content="My own 3D open-world game in Godot, still in progress. The world is the inside of a ring, so the ground curls up into the sky. Real pictures and clips of the world, the deep snow and the seasons." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -13,7 +13,7 @@
             "name": "Walk the Curled World",
             "description": "A 3D open-world game on the inside of a ring, still in progress.",
             "url": "https://portfolio.ultradevx.dev/projects/walk-the-curled-world/",
-            "image": "https://portfolio.ultradevx.dev/images/curled-world-village.jpg",
+            "image": "https://portfolio.ultradevx.dev/images/curled-world-villages.jpg",
             "genre": "Open world",
             "creativeWorkStatus": "In progress",
             "creator": { "@id": "https://ultradevx.dev/#me" }
@@ -37,9 +37,10 @@
 
     <main id="story">
       <div class="top-part film">
-        <video poster="/images/curled-world.jpg" width="1200" height="810" muted loop playsinline preload="metadata" aria-label="A stone villa on a snowy night, then a jeep driving through deep snow">
-          <source src="/videos/curled-world.mp4" type="video/mp4" />
-          <source src="/videos/curled-world.webm" type="video/webm" />
+        <video poster="/images/curled-world-hero.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="On a snowy night, a man with a backpack walks up a path to a villa with a lamp in front of it">
+          <source src="/videos/curled-world-hero-small.mp4" type="video/mp4" media="(max-width: 44rem)" />
+          <source src="/videos/curled-world-hero-av1.mp4" type='video/mp4; codecs="av01.0.09M.10"' />
+          <source src="/videos/curled-world-hero.mp4" type="video/mp4" />
         </video>
         <div class="wrap">
           <div class="intro">
@@ -54,8 +55,9 @@
         <h2>What you do in it</h2>
         <div class="text">
           <p>
-            You walk, drive and dig through deep snow, while the time of day, the
-            weather and the seasons change around you.
+            You walk, drive and dig through deep snow. People go to work, to the
+            market and home again, while the time of day, the weather and the
+            seasons change around you.
           </p>
         </div>
       </section>
@@ -65,25 +67,228 @@
         <div class="text">
           <p>
             On a flat map, the land ends at the horizon. In a ring it keeps going
-            up, so you see the next places above you.
+            up, so the next villages hang above you.
+          </p>
+          <p>
+            It's not a flat world that only looks bent. The ground is really
+            built as a ring, and the land over your head is its other side.
+          </p>
+        </div>
+      </section>
+      <video class="edge" poster="/images/curled-world-ring.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="The camera looks along a village road and turns up. The road goes on into the sky, to an old city and the next villages">
+        <source src="/videos/curled-world-ring-small.mp4" type="video/mp4" media="(max-width: 44rem)" />
+        <source src="/videos/curled-world-ring.mp4" type="video/mp4" />
+      </video>
+
+      <section class="wrap part">
+        <h2>Gravity in a ring</h2>
+        <div class="text">
+          <p>
+            Gravity pulls toward the ground wherever you are, so “up” always points
+            to the middle of the ring, and it turns with every step. A game
+            engine expects one direction for down. Of five ways that were tested,
+            only one let everything come to rest: 360 thin gravity zones, one
+            after the other around the ring.
+          </p>
+          <p>
+            The cars have their own physics too. Each wheel has a spring, a
+            damper and grip. With 20 trucks, Godot's own vehicle needed 13.7 ms
+            for each frame, and this one needs 2.1 ms.
+          </p>
+        </div>
+        <div class="views">
+          <figure>
+            <svg class="ring" viewBox="0 0 680 680" role="img" aria-label="The ring from the side: houses, trees and a jeep stand on its inside, and gravity pulls outward everywhere">
+              <defs>
+                <path id="house" d="M-18 0v-29h36V0H5v-13h-9V0z" />
+                <path id="tree" d="M0-46 15-8H3V0h-6v-8h-12z" />
+                <path id="jeep" d="M-32-8v-13h19l6-14h36v27h-4a8 8 0 0 0-16 0h-19a8 8 0 0 0-16 0z M-18-13a6 6 0 1 0 .1 0z M17-13a6 6 0 1 0 .1 0z" />
+                <path id="pull" d="M340 482v46m-10-11 10 11 10-11" />
+                <path id="around" d="M36 340a304 304 0 0 1 608 0" />
+              </defs>
+              <circle class="ground" cx="340" cy="340" r="286" />
+              <path class="snow" d="M220.900 595.300a281.700 281.700 0 0 0 238.200 0" />
+                <use class="wall" href="#house" transform="rotate(-27 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(-15 340 340) translate(340 616)" />
+                <use class="car" href="#jeep" transform="rotate(16 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(33 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(46 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(58 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(72 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(98 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(110 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(124 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(147 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(160 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(198 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(212 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(226 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(238 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(252 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(284 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(297 340 340) translate(340 616)" />
+                <use class="wall" href="#house" transform="rotate(312 340 340) translate(340 616)" />
+                <use class="leaves" href="#tree" transform="rotate(322 340 340) translate(340 616)" />
+              <path class="person" d="M340 594v-22m-9 44 9-22 9 22m-20-32 11-12 11 12" /><circle class="head" cx="340" cy="560" r="8" />
+                <use class="pull" href="#pull" transform="rotate(0 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(45 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(90 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(135 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(180 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(225 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(270 340 340)" />
+                <use class="pull" href="#pull" transform="rotate(315 340 340)" />
+              <text x="340" y="328" class="big">640 m</text>
+              <text x="340" y="360">to the ground<tspan x="340" dy="30">above you</tspan></text>
+              <text><textPath href="#around" startOffset="50%">2 km around</textPath></text>
+            </svg>
+            <figcaption>From the side. One time around would take 12 minutes on foot, and a bit more than one in the jeep.</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/curled-world-villages.jpg" width="1920" height="1080" loading="lazy" alt="A road goes through one village after another and climbs up the sky between the mountains" />
+            <figcaption>From the inside. The road goes through one village after another until it's over your head.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Snow you can really dig</h2>
+        <div class="text">
+          <p>
+            The snow isn't a picture on the ground. It's a map of depths, so the
+            shovel takes away what its edge touches, and a heap grows where you
+            throw it.
+          </p>
+          <p>
+            Feet and wheels press the snow down. New snow slowly fills your paths
+            and tracks again, and they are still there after you save the game.
           </p>
         </div>
         <div class="stills">
           <figure>
-            <img src="/images/curled-world-village.jpg" width="1200" height="810" loading="lazy" alt="A jeep drives into a snowy village at night, and the street with its houses climbs up in front of it" />
-            <figcaption>The street and its houses climb up in front of the jeep.</figcaption>
+            <video poster="/images/curled-world-dig.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A man digs a path through deep snow with a shovel and throws the snow aside">
+              <source src="/videos/curled-world-dig.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Each push of the shovel takes real snow away.</figcaption>
           </figure>
           <figure>
-            <img src="/images/curled-world-valley.jpg" width="1200" height="810" loading="lazy" alt="The jeep on a snowy mountain road, with green fields high up at the top of the picture" />
-            <figcaption>The green fields at the top aren't sky. They're ground, further around the ring.</figcaption>
+            <video poster="/images/curled-world-drive.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A black jeep drives a curve through deep snow and leaves two tracks">
+              <source src="/videos/curled-world-drive.mp4" type="video/mp4" />
+            </video>
+            <figcaption>The jeep has less grip here, and it leaves its tracks.</figcaption>
           </figure>
+        </div>
+        <figure>
+          <div class="both">
+            <img src="/images/curled-world-snow-before.jpg" width="1920" height="1080" loading="lazy" alt="Deep, untouched snow in front of the villa" />
+            <img src="/images/curled-world-snow-after.jpg" width="1920" height="1080" loading="lazy" alt="The same place with a path that somebody dug through the snow" />
+            <input type="range" min="0" max="100" value="52" aria-label="How much of the path you see" />
+          </div>
+          <figcaption>Drag the line to dig the path.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap part">
+        <h2>A day, a storm and a year</h2>
+        <div class="text">
+          <p>
+            A day takes 24 minutes. In the evening the windows light up, the
+            shops close and people go home. The weather changes every few
+            minutes, and each season has its own.
+          </p>
+        </div>
+        <div class="stills">
+          <figure>
+            <video poster="/images/curled-world-day.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A village from morning to night: the light changes, and in the dark all windows are lit">
+              <source src="/videos/curled-world-day.mp4" type="video/mp4" />
+            </video>
+            <figcaption>One day in twelve seconds.</figcaption>
+          </figure>
+          <figure>
+            <video poster="/images/curled-world-weather.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Fields and houses in the sun, then under clouds, in the rain, in a storm and in the sun again">
+              <source src="/videos/curled-world-weather.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Sun, clouds, rain, a storm, and sun again.</figcaption>
+          </figure>
+        </div>
+        <figure class="gallery">
+          <img src="/images/curled-world-winter.jpg" width="1920" height="1080" loading="lazy" alt="The orchard of a village in winter, under deep snow" />
+          <div class="tabs" role="group" aria-label="Seasons">
+            <button type="button" aria-pressed="false" data-image="curled-world-spring" data-alt="The orchard of a village in spring, with fresh green grass">Spring</button>
+            <button type="button" aria-pressed="false" data-image="curled-world-summer" data-alt="The orchard of a village in summer, with dry yellow grass">Summer</button>
+            <button type="button" aria-pressed="false" data-image="curled-world-autumn" data-alt="The orchard of a village in autumn, with brown leaves">Autumn</button>
+            <button type="button" aria-pressed="true" data-image="curled-world-winter" data-alt="The orchard of a village in winter, under deep snow">Winter</button>
+          </div>
+          <figcaption>The first village in four seasons. The story begins there on a snowy night, so you don't see the others in the game yet.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap part">
+        <h2>On the road and at home</h2>
+        <div class="text">
+          <p>
+            You drive a jeep, an open truck or a snowplough, with wipers, lights,
+            a horn and a radio. At home you make a fire, chop wood, sleep and
+            save the game.
+          </p>
+        </div>
+        <figure class="row">
+          <div>
+            <img src="/images/curled-world-jeep.jpg" width="1920" height="1080" loading="lazy" alt="A black jeep stands in deep snow between two houses" />
+            <img src="/images/curled-world-driving.jpg" width="1920" height="1080" loading="lazy" alt="Two hands on the wheel at night in a snowstorm. A snowplough comes toward the car" />
+            <img src="/images/curled-world-inside.jpg" width="1920" height="1080" loading="lazy" alt="The living room of the villa with an open fire, a sofa and tea on the table" />
+          </div>
+          <figcaption>The jeep in deep snow, the way home at night, and the living room of the villa.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap part">
+        <h2>The hardest problem so far</h2>
+        <div class="text">
+          <p>
+            The game builds its whole world when it starts. On 12 December that
+            took more than two minutes before you could walk.
+          </p>
+          <p>
+            Now the finished plan of the world is kept in a file, and the ground,
+            the snow and the collision shapes are made on other threads.
+          </p>
+          <dl class="bars">
+            <div><dt>Before</dt><dd style="--part: 1">131 seconds</dd></div>
+            <div><dt>Now</dt><dd style="--part: 0.16">21 seconds</dd></div>
+          </dl>
+          <p class="small">Measured once each, on a PC with an RTX 5070 and a Ryzen 7 7800X3D.</p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>What is still missing</h2>
+        <div class="text">
+          <p>
+            A lot. Only the beginning of the story is there, and a part of the
+            first village is still closed. The village at the sea has no people
+            and no sounds yet, and nobody has a recorded voice. I don't have a
+            release date.
+          </p>
         </div>
       </section>
 
       <section class="wrap part">
         <h2>Made with</h2>
         <div class="text">
-          <ul class="tags"><li class="godot">Godot</li><li class="gdscript">GDScript</li></ul>
+          <ul class="tags"><li class="godot">Godot</li><li class="gdscript">GDScript</li><li class="blender">Blender</li></ul>
+          <p>
+            I started on 5 December 2026, and I make the game with the help of
+            AI. Claude writes code and Blender scripts with me, and Tripo Studio
+            made many of the people, animals and small things. The main character
+            comes from MetaHuman Creator.
+          </p>
+          <p>
+            Most textures are from Poly Haven and ambientCG, many movements from
+            Quaternius and the Carnegie Mellon motion capture database, and most
+            sounds from the Sonniss bundles and Freesound.
+          </p>
+          <p class="small">All pictures and clips are from the game. For some of them I set the hour, the weather or the season by hand.</p>
         </div>
       </section>
 
