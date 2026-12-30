@@ -1,8 +1,33 @@
 import { find, onChoose } from "./dom";
+import { startPlayer } from "./player";
 
-// A real lesson of the Raylib course: ten buttons that color a lamp. The lamp starts white,
-// like in the lesson, so you see the colors of the picture
+// Real lessons of my courses, to try on the page
 export function startLessons() {
+  startLamp();
+  const player = startPlayer(find(".quran"), find(".reciter"));
+  const picture = find(".demo .picture");
+  let showCubes: (() => void) | undefined;
+
+  onChoose(".demo", ({ lesson }) => {
+    picture.dataset.lesson = lesson;
+    for (const text of document.querySelectorAll<HTMLElement>(".demo > p")) text.hidden = text.dataset.lesson !== lesson;
+    if (lesson !== "player") player.pause();
+    if (lesson !== "cubes") return;
+    if (showCubes) return showCubes();
+    // Without WebGL, the picture of the cubes stays
+    showCubes = () => {};
+    import("./cubes")
+      .then(async ({ startCubes }) => {
+        showCubes = await startCubes(find<HTMLCanvasElement>(".cube-view"), () => picture.dataset.lesson === "cubes");
+        showCubes();
+      })
+      .catch(() => {});
+  });
+}
+
+// Lesson 27 of the Raylib course: ten buttons that color a lamp. The lamp starts white,
+// like in the lesson, so you see the colors of the picture
+function startLamp() {
   const lamp = find(".lamp");
   const buttons = [...lamp.querySelectorAll("button")];
   for (const button of buttons) {
@@ -11,9 +36,4 @@ export function startLessons() {
       for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
     });
   }
-
-  onChoose(".demo", ({ lesson }) => {
-    find(".demo .picture").dataset.lesson = lesson;
-    for (const text of document.querySelectorAll<HTMLElement>(".demo > p")) text.hidden = text.dataset.lesson !== lesson;
-  });
 }

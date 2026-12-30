@@ -357,16 +357,28 @@
                 <button type="button" aria-label="Lime" aria-pressed="false" style="--color: 0 158 47"></button>
               </div>
               <img src="/images/opengl-cubes.jpg" width="1600" height="1000" loading="lazy" alt="Cubes with laughing faces in many colors turn in front of a dark blue background" />
-              <img src="/images/raylib-player-dark.jpg" width="900" height="1050" loading="lazy" alt="The app with the name of the surah, a slider and buttons for back, pause and next" />
+              <canvas class="cube-view" tabindex="0" role="img" aria-label="Turning cubes with laughing faces. Drag them or press the arrow keys to look from another side"></canvas>
+              <div class="quran" data-mode="dark">
+                <button type="button" class="mode" aria-label="Light mode of the app" aria-pressed="false"></button>
+                <i></i>
+                <output class="surah"></output>
+                <span class="time played"></span>
+                <input type="range" min="0" step="1" value="0" aria-label="Place in the surah" />
+                <span class="time length"></span>
+                <button type="button" class="back" aria-label="Surah before"></button>
+                <button type="button" class="play" aria-label="Play"></button>
+                <button type="button" class="next" aria-label="Next surah"></button>
+                <audio preload="none"></audio>
+              </div>
             </div>
             <div class="tabs" role="group" aria-label="Things you build in my courses">
               <button type="button" aria-pressed="true" data-lesson="lamp">Lamp</button>
               <button type="button" aria-pressed="false" data-lesson="cubes">3D cubes</button>
               <button type="button" aria-pressed="false" data-lesson="player">Quran player</button>
             </div>
-            <p data-lesson="lamp">Lesson 27 of my Raylib course: buttons that color a lamp. Press a color. <a href="https://github.com/ultradevx/LearnRaylib/blob/27-Button-Rounded/main.cpp" target="_blank" rel="noopener">See the code</a></p>
-            <p data-lesson="cubes" hidden>Cubes with a texture and light, an example from the starter kit for my OpenGL course. <a href="https://github.com/ultradevx/OpenGL-Cross-Platform" target="_blank" rel="noopener">See the code</a></p>
-            <p data-lesson="player" hidden>Lesson 44, the last one of my Raylib course: the finished app plays the Quran. <a href="https://github.com/ultradevx/LearnRaylib/blob/44-Dark-Light-Mode-Toggle/main.cpp" target="_blank" rel="noopener">See the code</a></p>
+            <p data-lesson="lamp">Lesson 27 of my Raylib course, made small for this page: buttons that color a lamp. Press a color. <a href="https://github.com/ultradevx/LearnRaylib/blob/27-Button-Rounded/main.cpp" target="_blank" rel="noopener">See the code</a></p>
+            <p data-lesson="cubes" hidden>An example from the starter kit for my OpenGL course, with the same cubes and the same shader. Drag to look around. <a href="https://github.com/ultradevx/OpenGL-Cross-Platform/blob/main/examples/cubes.cpp" target="_blank" rel="noopener">See the code</a></p>
+            <p data-lesson="player" hidden>Lesson 44 of my Raylib course, made small for this page: an app that plays the Quran. <span class="reciter" role="status">Recited by Aaqib Azeez, a <a href="https://commons.wikimedia.org/wiki/File:Chapter_101,_Al-Qaria_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3" target="_blank" rel="noopener">free recording</a>.</span> <a href="https://github.com/ultradevx/LearnRaylib/blob/44-Dark-Light-Mode-Toggle/main.cpp" target="_blank" rel="noopener">See the code</a></p>
           </div>
           <div class="about">
             <h2>I teach graphics in C++</h2>
