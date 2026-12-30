@@ -283,9 +283,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .demo { display: grid; gap: 1rem; }
 .demo .picture { position: relative; aspect-ratio: 4 / 3; background: #0d1117; }
 .demo .picture > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; opacity: 0; transition: opacity 0.4s, visibility 0.4s, filter 0.5s; }
-.demo [data-lesson="lamp"] > .lamp, .demo [data-lesson="cubes"] > .lamp + img, .demo [data-lesson="player"] > img + img { visibility: visible; opacity: 1; }
-.demo img { background: #0d1117; }
-.demo .lamp + img { object-fit: cover; }
+.demo [data-lesson="lamp"] > .lamp, .demo [data-lesson="cubes"] > .lamp + img, .demo [data-lesson="cubes"] > .ready, .demo [data-lesson="player"] > .quran { visibility: visible; opacity: 1; }
+[data-theme] .demo .picture img { object-fit: cover; filter: none; }
+.cube-view { cursor: grab; touch-action: pan-y; }
+.cube-view:active { cursor: grabbing; }
 .demo .tabs { margin-top: 0.5rem; }
 .demo > p { color: var(--muted); }
 .demo > p a { color: var(--ink); font-weight: 600; white-space: nowrap; }
@@ -303,6 +304,38 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lamp button:is(:hover, [aria-pressed="true"]) { box-shadow: 0 0 0 calc(4 * var(--px)) rgb(255 255 255 / 0.6); }
 .lamp button:active { background: rgb(var(--color)); }
 .lamp button:focus-visible { outline-offset: calc(5 * var(--px)); }
+/* The window of lesson 44, also with the sizes and the colors from its code. --x and --y start in the middle */
+@font-face { font-family: Raylib; src: url("/fonts/raylib.woff2") format("woff2"); font-display: swap; }
+.quran { --color: 102 191 255; --back: #0d1117; --ink: #fff; --calm: 0.7; --strong: 1; --picture: 255 255 255; overflow: hidden; container-type: size; background: var(--back); color: var(--ink); font: 1rem/1 Raylib, var(--text, sans-serif); }
+.quran[data-mode="light"] { --color: 255 203 0; --back: #fff; --ink: #000; --calm: 1; --strong: 0.7; --picture: 255 203 0; }
+.quran[data-mode="light"] { border-radius: inherit; box-shadow: inset 0 0 0 0.125rem var(--line); }
+.demo .picture > .quran { transition: opacity 0.4s, visibility 0.4s; }
+.quran > :not(audio) { --px: calc(100cqh / 580); --x: 0; position: absolute; left: calc(50% + var(--x) * var(--px)); top: calc(46% + var(--y) * var(--px)); translate: -50% 0; margin: 0; padding: 0; }
+.quran i { --y: -206; width: calc(212 * var(--px)); height: calc(212 * var(--px)); background: url("/images/player-quran.webp") center / 100% rgb(var(--picture)); background-blend-mode: multiply; mask: url("/images/player-quran.webp") center / 100%; }
+.quran .surah { --y: 50; font-size: calc(30 * var(--px)); white-space: nowrap; }
+.quran .time { --y: 116; font-size: calc(23 * var(--px)); }
+.quran .played { --x: -173; translate: -100% 0; }
+.quran .length { --x: 173; translate: 0 0; }
+.quran button { border: 0; }
+.quran :is(.play, .back, .next) { --y: 200; --size: 70; display: grid; place-items: center; width: calc(var(--size) * var(--px)); height: calc(var(--size) * var(--px)); border-radius: 50%; background: rgb(var(--color) / var(--calm)); translate: -50% -50%; }
+.quran :is(.play, .back, .next):hover:enabled { background: rgb(var(--color) / var(--strong)); }
+.quran button:disabled { opacity: 0.4; cursor: default; }
+.quran .play { --size: 100; }
+.quran .back { --x: -100; scale: -1 1; }
+.quran .next { --x: 100; }
+.quran :is(.back, .next)::before { content: ""; width: 50%; height: 50%; background: var(--ink); mask: url("/images/player-next.webp") center / 100% 100%; }
+.quran .play::before { content: ""; width: 33.3%; height: 33.3%; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.quran .playing::before { background: linear-gradient(90deg, var(--ink) 37.5%, transparent 0 62.5%, var(--ink) 0); clip-path: none; }
+.quran .mode { top: calc(20 * var(--px)); right: calc(20 * var(--px)); left: auto; width: calc(101 * var(--px)); height: calc(52 * var(--px)); background: rgb(var(--color) / var(--calm)); mask: url("/images/player-dark.webp") center / 100%; translate: 0 0; }
+.quran .mode::after { content: ""; position: absolute; inset: -0.5rem; }
+.quran .mode:hover { background: rgb(var(--color) / var(--strong)); }
+.quran[data-mode="light"] .mode { mask-image: url("/images/player-light.webp"); }
+/* The line is thin, but the place to touch is as high as a finger */
+.quran input { --y: 121; appearance: none; width: calc(314 * var(--px)); height: max(2rem, calc(44 * var(--px))); background: none; cursor: pointer; translate: -50% -50%; }
+.quran input::-webkit-slider-runnable-track { height: calc(24 * var(--px)); border: calc(7 * var(--px)) solid rgb(var(--color) / 0.7); border-radius: calc(12 * var(--px)); background: linear-gradient(90deg, rgb(var(--color) / 0.9) var(--filled, 0%), rgb(var(--color) / 0.3) 0); background-clip: padding-box; }
+.quran input::-moz-range-track { box-sizing: border-box; height: calc(24 * var(--px)); border: calc(7 * var(--px)) solid rgb(var(--color) / 0.7); border-radius: calc(12 * var(--px)); background: linear-gradient(90deg, rgb(var(--color) / 0.9) var(--filled, 0%), rgb(var(--color) / 0.3) 0); background-clip: padding-box; }
+.quran input::-webkit-slider-thumb { appearance: none; width: calc(10 * var(--px)); height: calc(10 * var(--px)); border: 0; border-radius: 50%; background: #0079f1; box-shadow: 0 0 0 1px #000; }
+.quran input::-moz-range-thumb { width: calc(10 * var(--px)); height: calc(10 * var(--px)); border: 0; border-radius: 50%; background: #0079f1; box-shadow: 0 0 0 1px #000; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .tabs button { padding: 0.25rem 0; border: 0; background: linear-gradient(var(--red), var(--red)) 0 100% / 0 0.1875rem no-repeat; color: var(--muted); font-weight: 600; transition: background-size 0.3s var(--smooth), color 0.2s; }
 .tabs button:hover { color: var(--ink); }
