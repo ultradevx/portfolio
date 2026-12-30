@@ -99,11 +99,9 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .top nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .top .icon-button { margin-left: -1rem; }
 .name { display: flex; align-items: center; gap: 0.625rem; font-weight: 550; }
-.name svg { width: auto; height: 2rem; }
+.name svg { width: auto; height: 2.125rem; fill: #ffffff; }
 .name .back { fill: #ff2e4d; }
-.name .front { fill: light-dark(#16171d, #ffffff); }
-.name .pupil { fill: light-dark(#16171d, transparent); }
-.name .glint { fill: light-dark(transparent, #ffffff); }
+.name .outline { fill: light-dark(#16171d, transparent); }
 .menu { position: relative; }
 .menu button { display: flex; align-items: center; gap: 0.25rem; padding: 0; border: 0; background: none; }
 .menu button:hover { color: var(--link); }
