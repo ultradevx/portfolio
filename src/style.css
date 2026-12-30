@@ -179,6 +179,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* The desk goes over the edge of the text column, as far as the window has space for it */
 #desk-spot { position: relative; align-self: end; height: clamp(20rem, 38vw, 34rem); margin: 0 clamp(-10rem, (75rem - 100vw) / 2 + 0.5rem, 0rem) 4rem clamp(-5rem, -6vw + 2rem, 0rem); }
 #desk-spot .signal { position: absolute; z-index: -2; left: 54%; bottom: 74%; width: 23%; }
+/* The page for wrong addresses has the light alone */
+.lost { place-self: center; width: 13rem; padding-bottom: 6rem; }
 
 /* Experience */
 .korek { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) var(--gap); }
@@ -384,6 +386,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-text { gap: 1.5rem; padding-block: 2.5rem 0; }
   h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+  .lost { width: 9rem; padding-bottom: 3rem; }
   #desk-spot { height: 20rem; margin: 7.5rem -1rem 1.5rem; }
   #desk-spot .signal { left: 57%; bottom: 80%; width: 27%; }
   .city { --high: 20rem; }
