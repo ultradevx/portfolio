@@ -4,7 +4,7 @@ The personal site of Mohammed Khalid, a full-stack engineer in Erbil, Iraq.
 
 - **Experience, projects, teaching and skills** on one page.
 - **3D scenes** shown with three.js: a desk modeled in Blender, and a sphere you can build from more or fewer triangles.
-- **Light and dark themes**, and the page still reads well without WebGL.
+- **A black and a light theme**. It starts in black, and the page still reads well without WebGL.
 
 ## Run it
 
