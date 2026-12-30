@@ -15,8 +15,12 @@ const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
 switcher.addEventListener("click", async () => {
   const change = () => {
+    // The headings of the two looks are not equally high, so what you read has to stay in its place
+    const reading = document.elementFromPoint(innerWidth / 2, innerHeight / 2)!;
+    const { top } = reading.getBoundingClientRect();
     root.dataset.theme = isClassic() ? "light" : "dark";
     localStorage.setItem("theme", root.dataset.theme);
+    if (scrollY) scrollBy({ top: reading.getBoundingClientRect().top - top, behavior: "instant" });
   };
   if (reducedMotion.matches || !document.startViewTransition) return change();
   // The page must not wait for the headings of the other look while it changes

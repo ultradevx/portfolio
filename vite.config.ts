@@ -17,7 +17,7 @@ const parts: Plugin = {
         title: html.match(/<title>(.*)<\/title>/)![1],
         description: html.match(/name="description" content="(.*)"/)![1],
         address: SITE + address,
-        picture: `${SITE}/images/${project ? `share-${project}.jpg` : "share.png"}`,
+        picture: `${SITE}/images/${project ? `share-${project}.jpg` : "share.jpg"}`,
       };
       // A part can ask for other parts
       const fill = (text: string): string =>
