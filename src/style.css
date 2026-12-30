@@ -21,7 +21,8 @@
 [data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
+/* On a screen larger than 1920 pixels everything grows, up to 175% on a 4K monitor */
+html { font-size: clamp(100%, min(0.25rem + 0.625vw, 0.15rem + 1.35vh), 175%); scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
 body {
   margin: 0;
   background: linear-gradient(var(--top), var(--top)) top / 100% 8rem no-repeat var(--page);

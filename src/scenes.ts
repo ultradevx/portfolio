@@ -43,8 +43,9 @@ function animate(
   new ResizeObserver(() => {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
-    // Set here, because zooming the page changes it
-    const sharpness = Math.min(Math.max(devicePixelRatio, 1.5), 3);
+    // Set here, because zooming the page changes it. A very wide canvas is sharp enough without
+    // the extra pixels, which would be too much work for the graphics card.
+    const sharpness = Math.min(Math.max(devicePixelRatio, clientWidth > 2600 ? 1 : 1.5), 3);
     renderer.setDrawingBufferSize(clientWidth, clientHeight, sharpness);
     camera.aspect = clientWidth / clientHeight;
     camera.updateProjectionMatrix();
