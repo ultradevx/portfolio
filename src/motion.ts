@@ -18,8 +18,12 @@ export function startMotion() {
   if (reducedMotion.matches) return;
   const below = [...document.querySelectorAll(PARTS)].filter((part) => part.getBoundingClientRect().top > innerHeight);
   for (const part of below) part.classList.add("rise", "unseen");
-  // A jump down the page can pass parts without showing them, so everything above shows as well
-  onFirstSight(below, (part) => {
-    for (const reached of below.slice(0, below.indexOf(part) + 1)) reached.classList.remove("unseen");
-  });
+  onFirstSight(below, showReached);
+}
+
+// A jump down the page can pass parts without showing them, so everything above shows as well
+export function showReached() {
+  for (const part of document.querySelectorAll(".unseen")) {
+    if (part.getBoundingClientRect().top < innerHeight) part.classList.remove("unseen");
+  }
 }
