@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- part: head -->
+    <title>Modern OpenGL, a C++ course and starter kit | Mohammed Khalid</title>
+    <meta name="description" content="My Udemy course about 3D graphics with C++ and OpenGL, with the code of every lesson, and a CMake starter kit that builds on Windows, Linux and macOS." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Course",
+            "name": "Modern OpenGL",
+            "description": "3D graphics with C++, from an empty window to a 3D model with light.",
+            "url": "https://www.udemy.com/course/modern-opengl/",
+            "image": "https://portfolio.ultradevx.dev/images/opengl-cubes.jpg",
+            "provider": { "@type": "Organization", "name": "Udemy", "url": "https://www.udemy.com/" },
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "OpenGL Cross-Platform",
+            "description": "A starter kit that builds the same OpenGL project on Windows, Linux and macOS.",
+            "codeRepository": "https://github.com/ultradevx/OpenGL-Cross-Platform",
+            "programmingLanguage": "C++",
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Projects", "item": "https://portfolio.ultradevx.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Modern OpenGL" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/project.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the project</a>
+
+    <!-- part: header -->
+
+    <main id="story">
+      <div class="top-part cubes">
+        <div class="wrap">
+          <div class="intro">
+            <a class="back" href="/#projects">All projects</a>
+            <h1>Modern OpenGL</h1>
+            <p class="lead">My course about 3D graphics with C++, and a starter kit that builds the same project on Windows, Linux and macOS.</p>
+            <p class="actions">
+              <a class="button primary" href="https://www.udemy.com/course/modern-opengl/" target="_blank" rel="noopener">See the course</a>
+              <a href="#starter-kit">Get the starter kit</a>
+            </p>
+          </div>
+        </div>
+        <img src="/images/opengl-cubes.jpg" width="1600" height="1000" alt="Cubes with laughing faces in many colors turn in front of a dark blue background" />
+      </div>
+
+      <section class="wrap part">
+        <h2>From an empty window to a 3D model</h2>
+        <div class="text">
+          <p>
+            The course is on Udemy and has more than 100 lectures. The code of
+            the lessons is free on GitHub, as more than 80 small programs.
+            Together, this course and my Raylib course have more than 500
+            students.
+          </p>
+          <ol class="steps">
+            <li><strong>Getting started</strong> A window, buffers, shaders and textures, then the first 3D cube and a camera to walk around.</li>
+            <li><strong>ImGui</strong> Sliders, buttons and colors in your own window, to change values while the program runs.</li>
+            <li><strong>Light</strong> Materials, light maps, lamps and a flashlight, and a room of wooden cubes to try them all.</li>
+            <li><strong>Models</strong> Loading a finished 3D model from a file, like the well-known Sponza scene.</li>
+          </ol>
+        </div>
+        <figure class="row">
+          <div>
+            <img src="/images/opengl-pyramid.jpg" width="900" height="563" loading="lazy" alt="A turning pyramid with a stone texture" />
+            <img src="/images/opengl-lights.jpg" width="900" height="563" loading="lazy" alt="Wooden cubes with metal edges between three white lamps" />
+            <img src="/images/opengl-room.jpg" width="1200" height="750" loading="lazy" alt="Inside a room of wooden cubes, with a panel of sliders for the lights" />
+          </div>
+          <figcaption>A pyramid with a texture, cubes between lamps, and the room with its sliders. These pictures and the one at the top show examples from the starter kit.</figcaption>
+        </figure>
+      </section>
+
+      <section id="starter-kit" class="wrap part">
+        <h2>The setup is the first hard part</h2>
+        <div class="text">
+          <p>
+            Before you see your first triangle, you need a library for the
+            window, a loader for OpenGL, one for math and the right settings.
+            They're different on each system. So I made OpenGL Cross-Platform, a
+            starter kit with all of it inside: GLFW, GLAD, GLM, ImGui, stb_image
+            and Assimp. CMake picks the right parts for your system.
+          </p>
+          <pre class="code" tabindex="0" role="group" aria-label="Commands that build the starter kit">git clone https://github.com/ultradevx/OpenGL-Cross-Platform
+cd OpenGL-Cross-Platform
+cmake -S . -B build -D GLFW_BUILD_DOCS=OFF
+cmake --build build
+cd build && ./OpenGL</pre>
+          <p>
+            That's Linux. The readme has the steps for Windows and macOS, and
+            what to install first. There are also 16 small examples to start
+            from.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Made with</h2>
+        <div class="text">
+          <ul class="tags"><li class="cpp">C++</li><li class="opengl">OpenGL</li><li class="cmake">CMake</li></ul>
+          <ul class="links">
+            <li><a href="https://www.udemy.com/course/modern-opengl/" target="_blank" rel="noopener">The course on Udemy</a></li>
+            <li><a href="https://github.com/ultradevx/Modern-OpenGL-Course" target="_blank" rel="noopener">The code of the lessons</a></li>
+            <li><a href="https://github.com/ultradevx/OpenGL-Cross-Platform" target="_blank" rel="noopener">The starter kit</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="Next project">
+        <a class="next-project" href="/projects/oopsdex/">
+          <span>Next project <strong>Oopsdex</strong></span>
+          <img src="/images/oopsdex-start.jpg" width="1920" height="1200" loading="lazy" alt="" />
+        </a>
+      </nav>
+    </main>
+
+    <!-- part: footer -->
+  </body>
+</html>

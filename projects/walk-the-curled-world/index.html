@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- part: head -->
+    <title>Walk the Curled World, a 3D game in Godot | Mohammed Khalid</title>
+    <meta name="description" content="My own 3D open-world game in Godot, still in progress. The world is the inside of a ring, so the ground curls up into the sky. You walk, drive and dig through deep snow." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "name": "Walk the Curled World",
+            "description": "A 3D open-world game on the inside of a ring, still in progress.",
+            "url": "https://portfolio.ultradevx.dev/projects/walk-the-curled-world/",
+            "image": "https://portfolio.ultradevx.dev/images/curled-world-village.jpg",
+            "genre": "Open world",
+            "creativeWorkStatus": "In progress",
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Projects", "item": "https://portfolio.ultradevx.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Walk the Curled World" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/project.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the project</a>
+
+    <!-- part: header -->
+
+    <main id="story">
+      <div class="top-part film">
+        <video poster="/images/curled-world.jpg" width="1200" height="810" muted loop playsinline preload="metadata" aria-label="A stone villa on a snowy night, then a jeep driving through deep snow">
+          <source src="/videos/curled-world.mp4" type="video/mp4" />
+          <source src="/videos/curled-world.webm" type="video/webm" />
+        </video>
+        <div class="wrap">
+          <div class="intro">
+            <a class="back" href="/#projects">All projects</a>
+            <h1>Walk the Curled World</h1>
+            <p class="lead">My own 3D open-world game, still in progress. The world is the inside of a ring, so the ground curls up into the sky.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="wrap part">
+        <h2>What you do in it</h2>
+        <div class="text">
+          <p>
+            You walk, drive and dig through deep snow, while the time of day, the
+            weather and the seasons change around you.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>A world without a horizon</h2>
+        <div class="text">
+          <p>
+            On a flat map, the land ends at the horizon. In a ring it keeps going
+            up, so you see the next places above you.
+          </p>
+        </div>
+        <div class="stills">
+          <figure>
+            <img src="/images/curled-world-village.jpg" width="1200" height="810" loading="lazy" alt="A jeep drives into a snowy village at night, and the street with its houses climbs up in front of it" />
+            <figcaption>The street and its houses climb up in front of the jeep.</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/curled-world-valley.jpg" width="1200" height="810" loading="lazy" alt="The jeep on a snowy mountain road, with green fields high up at the top of the picture" />
+            <figcaption>The green fields at the top aren't sky. They're ground, further around the ring.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Made with</h2>
+        <div class="text">
+          <ul class="tags"><li class="godot">Godot</li><li class="gdscript">GDScript</li></ul>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="Next project">
+        <a class="next-project" href="/projects/modern-opengl/">
+          <span>Next project <strong>Modern OpenGL</strong></span>
+          <img src="/images/opengl-cubes.jpg" width="1600" height="1000" loading="lazy" alt="" />
+        </a>
+      </nav>
+    </main>
+
+    <!-- part: footer -->
+  </body>
+</html>

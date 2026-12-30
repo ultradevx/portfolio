@@ -1,0 +1,91 @@
+/* The pages of the projects. The first part of each page looks like its project, the rest is quiet */
+.top-part { position: relative; overflow: clip; background: var(--top); }
+.intro { display: grid; justify-items: start; gap: 1.25rem; }
+.back { display: flex; align-items: center; gap: 0.5rem; color: inherit; font-weight: 500; text-decoration: none; }
+.back::before { content: ""; width: 0.5rem; height: 0.5rem; border: solid; border-width: 0 0 1.5px 1.5px; rotate: 45deg; }
+.back:hover { text-decoration: underline; }
+.lead { max-width: 36rem; color: var(--muted); font-size: clamp(1.1875rem, 1.8vw, 1.375rem); line-height: 1.5; }
+
+.part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 2.5rem var(--gap); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.part + .part { border-top: 1px solid var(--line); }
+.part > h2 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+.part > :not(h2, .text) { grid-column: 1 / -1; }
+.text { display: grid; gap: 1.25rem; }
+.text :is(p, .steps, .links) { max-width: 40rem; }
+.text > p { font-size: 1.125rem; }
+.steps { display: grid; gap: 1rem; counter-reset: step; }
+.steps li { position: relative; padding-left: 2.75rem; font-size: 1.125rem; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.0625rem; width: 1.75rem; border-radius: 0.5rem; background: var(--sky); color: var(--link); font-size: 1rem; font-weight: 550; line-height: 1.75rem; text-align: center; }
+.steps strong { display: block; font-weight: 550; }
+.links { display: grid; gap: 0.5rem; }
+.code { margin: 0; padding: 1.25rem 1.5rem; overflow-x: auto; border-radius: 1rem; background: #1b2030; color: #dbe3f0; font: 0.9375rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; tab-size: 2; }
+.code b { color: #9dc1fb; font-weight: 400; }
+.code i { color: #a9b6c9; font-style: normal; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+.next-project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: var(--gap); margin-bottom: clamp(1.5rem, 4vw, 3rem); overflow: clip; border-radius: 1.5rem; background: var(--sky); color: var(--muted); text-decoration: none; }
+.next-project span { align-self: center; padding-left: clamp(1.25rem, 3vw, 2.25rem); }
+.next-project strong { display: block; color: var(--ink); font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-stretch: 106%; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.next-project:hover strong { color: var(--link); }
+.next-project img { display: block; width: 100%; height: clamp(9rem, 17vw, 16rem); object-fit: cover; object-position: 50% 22%; }
+
+/* Oopsdex: the website on a desktop, and the answer on a phone in front of it */
+.screens { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem); background: light-dark(#ffe8e0, #2a1316); }
+.devices { position: relative; margin-top: clamp(1.75rem, 4vw, 3rem); padding-right: 9%; }
+.devices img { display: block; height: auto; }
+.devices .desktop { width: 100%; border-radius: 1rem; box-shadow: 0 0 0 1px #343b50; }
+.devices .phone { position: absolute; right: 0; bottom: -2rem; width: 23%; border: 0.375rem solid #343b50; border-radius: 2rem; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45); }
+.becomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.becomes .code { font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* LendLoop: the app next to its name, on a tool board with holes like the one in the app */
+.board { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem); background: light-dark(#dcefe6, #0e2b24); }
+.board::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, light-dark(#a9cfbf, #2f6353) 0.1rem, transparent 0.11rem) 0 0 / 1.5rem 1.5rem; mask: linear-gradient(to right, transparent 35%, #000 55%); }
+.board > .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); align-items: center; gap: 2rem var(--gap); }
+.board .gallery img { border-color: transparent; box-shadow: var(--lift); }
+
+/* The game: the video from edge to edge. The text is below it on a phone, and when the video shows its buttons */
+.film { display: grid; background: #0c1019; color: #fff; }
+.film > * { grid-area: 1 / 1; }
+.film video { display: block; width: 100%; height: min(100svh - 4.75rem, 67vw); object-fit: cover; }
+.film > .wrap { position: relative; align-self: end; padding-bottom: clamp(2rem, 5vw, 4rem); pointer-events: none; }
+.film .back { pointer-events: auto; }
+.film::before { content: ""; grid-area: 1 / 1; z-index: 1; background: linear-gradient(to top, rgb(8 11 20 / 0.9), rgb(8 11 20 / 0.55) 30%, transparent 65%); pointer-events: none; }
+.film > .wrap { z-index: 1; }
+.film .lead { color: #dfe6f2; }
+.film:has([controls]) > .wrap { grid-area: 2 / 1; padding-top: 2rem; }
+.film:has([controls])::before { display: none; }
+.stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+
+/* OpenGL: the part has the color of the window in the picture, so the cubes float next to the text */
+.cubes { background: #19334c; color: #fff; }
+.cubes > .wrap { position: relative; z-index: 1; display: grid; align-content: center; min-height: clamp(26rem, 41vw, 44rem); padding-block: 2rem; }
+.cubes .intro { max-width: 25rem; }
+.cubes .lead { color: #d3deec; }
+.cubes .actions a:not(.button) { color: #b9d4ff; }
+.cubes > img { position: absolute; right: 0; top: 0; width: 66%; height: 100%; object-fit: cover; }
+.row > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.row img { aspect-ratio: 16 / 10; object-fit: cover; }
+
+@media (max-width: 56rem) {
+  .part, .board > .wrap, .becomes, .stills { grid-template-columns: minmax(0, 1fr); }
+  .part { gap: 1.25rem; }
+  .board::before { mask: linear-gradient(transparent 35%, #000 60%); }
+  .part > :not(h2, .text) { margin-top: 0.75rem; }
+}
+@media (max-width: 44rem) {
+  .devices { padding: 0; }
+  .devices .desktop { border-radius: 0.625rem; }
+  .devices .phone { display: none; }
+  .code { padding: 1rem; font-size: 0.8125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .film video { height: auto; }
+  .film > .wrap { grid-area: 2 / 1; padding-top: 1.5rem; }
+  .film::before { display: none; }
+  .next-project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem; }
+  .cubes > .wrap { min-height: 0; padding-block: 1.5rem 0; }
+  .cubes > img { position: static; display: block; width: 100%; height: auto; margin-top: 1rem; mask: linear-gradient(transparent, #000 12%); }
+  .row > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .row img:first-child { grid-column: 1 / -1; }
+}

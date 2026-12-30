@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- part: head -->
+    <title>Oopsdex, a handbook of error messages in Go | Mohammed Khalid</title>
+    <meta name="description" content="Paste an error and see the cause and the fix. How I built Oopsdex: one text file for each error, and one Go program behind the terminal, the website and VS Code." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Oopsdex",
+            "description": "A handbook of error messages and security checks. Paste an error to see its cause and its fix.",
+            "url": "https://oopsdex.ultradevx.dev/",
+            "image": "https://portfolio.ultradevx.dev/images/oopsdex-start.jpg",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "license": "https://github.com/ultradevx/oopsdex/blob/main/LICENSE",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Projects", "item": "https://portfolio.ultradevx.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Oopsdex" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/project.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the project</a>
+
+    <!-- part: header -->
+
+    <main id="story">
+      <div class="top-part screens">
+        <div class="wrap">
+          <div class="intro">
+            <a class="back" href="/#projects">All projects</a>
+            <h1>Oopsdex</h1>
+            <p class="lead">Paste an error from your app, and Oopsdex tells you what it means and how to fix it.</p>
+            <p class="actions">
+              <a class="button primary" href="https://oopsdex.ultradevx.dev/" target="_blank" rel="noopener">Try it</a>
+              <a href="https://github.com/ultradevx/oopsdex" target="_blank" rel="noopener">Read the code</a>
+            </p>
+          </div>
+          <div class="devices">
+            <img class="desktop" src="/images/oopsdex-start.jpg" width="1920" height="1200" alt="The start page of Oopsdex: a face looks over a box, and the title says Paste your error" />
+            <img class="phone" src="/images/oopsdex-phone.jpg" width="780" height="1688" alt="The answer on a phone: Laravel can't reach the database server, with the cause and the steps to fix it" />
+          </div>
+        </div>
+      </div>
+
+      <section class="wrap part">
+        <h2>What I built</h2>
+        <div class="text">
+          <p>
+            A handbook of more than 370 errors and more than 90 security checks,
+            and everything around it: a small program for the terminal, a website
+            in five languages, an extension for VS Code and a connector for Claude.
+          </p>
+          <p>
+            It's free and open source. I started it in November 2026, and other
+            developers write entries and code for it now.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>One small file for each error</h2>
+        <div class="text">
+          <p>
+            The program itself doesn't know a single error. Each one is a small
+            text file with the message, the cause and the fix. So somebody who
+            knows Django but not Go can still add a Django error.
+          </p>
+          <p>
+            Tests read every new file and say what to change if something is
+            wrong. After the merge, the file gets its own page on the website by
+            itself.
+          </p>
+        </div>
+        <div class="becomes">
+          <figure>
+            <pre class="code" tabindex="0" role="group" aria-label="A file of the handbook">---
+<b>title:</b> Laravel can't reach the database server
+<b>match:</b> 'SQLSTATE\[HY000\] \[2002\] Connection refused'
+<b>example:</b> 'SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: laravel, SQL: select * from `users`)'
+---
+
+<i>## Cause</i>
+Nothing is listening on the database host and port from your settings. The database is stopped, or `DB_HOST` or `DB_PORT` is wrong.
+
+<i>## Fix</i>
+1. Check that the database is running.
+2. Check `DB_HOST` and `DB_PORT` in `.env`. The error message shows the values Laravel really used.
+3. If they differ from `.env`, the settings are cached: `php artisan config:clear`
+4. In Docker, `DB_HOST` must be the name of the database service from your compose file (like `mysql`), not `127.0.0.1`. Inside a container, `127.0.0.1` is the container itself.</pre>
+            <figcaption>The file that somebody writes</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/oopsdex-page.jpg" width="1200" height="1221" loading="lazy" alt="A page of the Oopsdex website with the title Laravel can't reach the database server, the cause and four steps to fix it" />
+            <figcaption>The page that it becomes</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>How it finds an error</h2>
+        <div class="text">
+          <ol class="steps">
+            <li>It reads a log, a failed command or the text that you paste.</li>
+            <li>It compares each line with the messages in the handbook.</li>
+            <li>It shows the cause and the steps to fix it.</li>
+          </ol>
+          <p>
+            In the terminal and on the website, this happens on your own
+            computer, and your log isn't sent anywhere. The same program also
+            looks for risky code, like SQL injection. On the website it runs as
+            WebAssembly, so your code stays with you there too.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Made with</h2>
+        <div class="text">
+          <ul class="tags"><li class="go">Go</li><li class="javascript">JavaScript</li><li class="wasm">WebAssembly</li><li class="actions-tag">GitHub Actions</li></ul>
+          <ul class="links">
+            <li><a href="https://oopsdex.ultradevx.dev/" target="_blank" rel="noopener">The website</a></li>
+            <li><a href="https://github.com/ultradevx/oopsdex" target="_blank" rel="noopener">The code on GitHub</a></li>
+            <li><a href="https://marketplace.visualstudio.com/items?itemName=ultradevx.oopsdex" target="_blank" rel="noopener">The extension for VS Code</a></li>
+            <li><a href="https://claude.ai/directory/oopsdex" target="_blank" rel="noopener">The connector for Claude</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="Next project">
+        <a class="next-project" href="/projects/lendloop/">
+          <span>Next project <strong>LendLoop</strong></span>
+          <img src="/images/lendloop-home.jpg" width="1920" height="1200" loading="lazy" alt="" />
+        </a>
+      </nav>
+    </main>
+
+    <!-- part: footer -->
+  </body>
+</html>

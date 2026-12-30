@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- part: head -->
+    <title>LendLoop, a tool-lending app in Next.js and Convex | Mohammed Khalid</title>
+    <meta name="description" content="An app for lending tools to your neighbors. How I made sure that a tool can't be promised twice and that no message gets lost, with Next.js, Convex and n8n." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "LendLoop",
+            "description": "An app for lending tools to your neighbors.",
+            "url": "https://lend-loop-beta.vercel.app",
+            "image": "https://portfolio.ultradevx.dev/images/lendloop-home.jpg",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Any, in a browser",
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Projects", "item": "https://portfolio.ultradevx.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "LendLoop" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/project.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the project</a>
+
+    <!-- part: header -->
+
+    <main id="story">
+      <div class="top-part board">
+        <div class="wrap">
+          <div class="intro">
+            <a class="back" href="/#projects">All projects</a>
+            <h1>LendLoop</h1>
+            <p class="lead">An app for lending tools to your neighbors.</p>
+            <p class="actions">
+              <a class="button primary" href="https://lend-loop-beta.vercel.app" target="_blank" rel="noopener">Open the app</a>
+              <a href="https://github.com/ultradevx/LendLoop" target="_blank" rel="noopener">Read the code</a>
+            </p>
+          </div>
+          <div class="gallery">
+            <img src="/images/lendloop-home.jpg" width="1920" height="1200" alt="LendLoop home page with a board of tools" />
+            <div class="tabs" role="group" aria-label="LendLoop screens">
+              <button type="button" aria-pressed="true" data-image="home" data-alt="LendLoop home page with a board of tools">Home</button>
+              <button type="button" aria-pressed="false" data-image="tools" data-alt="List of tools that neighbors lend">Tools</button>
+              <button type="button" aria-pressed="false" data-image="calendar" data-alt="Calendar for choosing the days to borrow a tool">Booking</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="wrap part">
+        <h2>What I built</h2>
+        <div class="text">
+          <p>
+            You list a drill or a tent, and a neighbor asks for it for a few
+            days. You approve or decline, and later you mark it as returned. Both
+            of you see each step in the app right away, and can get an email too.
+          </p>
+          <p>
+            Admins see all loans, can remove a tool, and give the Trusted Lender
+            badge.
+          </p>
+          <p>
+            You can try it without your own account: choose “Use the demo
+            account” on its home page.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>A tool can't be promised twice</h2>
+        <div class="text">
+          <p>
+            Two neighbors can ask for the same Saturday, and both requests can
+            wait for an answer. So it isn't enough to check the dates when
+            someone asks. The server checks them again when the owner approves,
+            in the same step that saves the answer.
+          </p>
+          <pre class="code" tabindex="0" role="group" aria-label="Code that approves a loan"><i>// Another request may have been approved since this one was made</i>
+await assertNoApprovedOverlap(ctx, loan.toolId, loan);
+await setLoanStatus(ctx, loanId, <b>"approved"</b>);</pre>
+          <p>
+            If the days are gone, the app says so: “This tool is already on loan
+            for those dates.” A tool that is late still counts as out.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>No message gets lost</h2>
+        <div class="text">
+          <ol class="steps">
+            <li>The request and the message about it are saved together, so there is never one without the other.</li>
+            <li>The app sends it to n8n, which writes the email. A signature shows n8n that it really comes from the app.</li>
+            <li>If n8n doesn't answer, the app tries again, five times in about 21 minutes.</li>
+            <li>If that fails too, an admin sees it and can send it again.</li>
+          </ol>
+          <p>
+            The tests run the real server functions. They cover the lending
+            rules, the roles, the signatures and the retries.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Made with</h2>
+        <div class="text">
+          <ul class="tags"><li class="next">Next.js</li><li class="typescript">TypeScript</li><li class="convex">Convex</li><li class="clerk">Clerk</li><li class="n8n">n8n</li><li class="docker">Docker</li></ul>
+          <ul class="links">
+            <li><a href="https://lend-loop-beta.vercel.app" target="_blank" rel="noopener">The app</a></li>
+            <li><a href="https://github.com/ultradevx/LendLoop" target="_blank" rel="noopener">The code on GitHub</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="Next project">
+        <a class="next-project" href="/projects/walk-the-curled-world/">
+          <span>Next project <strong>Walk the Curled World</strong></span>
+          <img src="/images/curled-world-village.jpg" width="1200" height="810" loading="lazy" alt="" />
+        </a>
+      </nav>
+    </main>
+
+    <!-- part: footer -->
+  </body>
+</html>
