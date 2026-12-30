@@ -116,6 +116,9 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .menu [aria-expanded="true"] + ul { opacity: 1; visibility: visible; translate: none; }
 .menu li a { display: grid; grid-template-columns: 2.25rem auto; align-items: center; gap: 0 0.75rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 0.625rem; }
 .menu li a:hover { background: var(--sky); }
+.menu li img { grid-row: span 2; width: 4rem; height: 2.5rem; border-radius: 0.5rem; object-fit: cover; }
+.menu li a:has([src*="menu-"]) { grid-template-columns: 4rem auto; }
+.menu li .all { display: block; margin-top: 0.25rem; padding: 0.625rem 0.75rem; color: var(--link); font-weight: 500; }
 .menu .badge { grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; padding: 0.25rem; }
 .menu strong { font-weight: 550; line-height: 1.3; }
 .menu span:last-child { color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
@@ -235,7 +238,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 .project { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem var(--gap); align-items: center; margin-top: 2.25rem; }
 .project + .project { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .flipped { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
-.flipped .gallery { order: 1; }
+.flipped > :first-child { order: 1; }
 .project video { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .project h3 { font-size: 1.5rem; }
 .project h3 a { color: inherit; text-decoration: none; }
@@ -326,7 +329,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 
 @media (max-width: 56rem) {
   .project, .teaching, .contact { grid-template-columns: minmax(0, 1fr); }
-  .flipped .gallery { order: 0; }
+  .flipped > :first-child { order: 0; }
   .skills > li:nth-child(n) { grid-column: 1 / -1; }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more { grid-template-columns: minmax(0, 1fr); }
@@ -334,7 +337,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
   .built .extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* Between a phone and a laptop, the name grows with the space next to the menu */
-@media (max-width: 52rem) {
+@media (max-width: 54rem) {
   .top, .top nav { gap: 1rem; }
   .name { font-size: clamp(1.0625rem, 1.0625rem + (100vw - 44rem) * 0.047, 1.4375rem); }
   .name svg { height: 2.09em; }
@@ -349,6 +352,8 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
   .cv { gap: 0.25rem; padding-inline: 0.625rem; }
   .top nav { order: 1; justify-content: space-between; gap: 0.5rem; width: 100%; margin: 0; font-size: 0.9375rem; white-space: nowrap; }
   .top nav > a, .menu button { padding-block: 0.75rem; }
+  .top nav { position: relative; }
+  .menu { position: static; }
   .menu ul { top: 100%; left: 0; }
   #top { min-height: 0; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem; }
@@ -375,6 +380,7 @@ a, button, .courses li, .ways li { transition: color 0.15s, background-color 0.1
 /* On very small phones the logo would push the theme button to a new line */
 @media (max-width: 22rem) {
   .name svg { display: none; }
+  .top nav { gap: 0.25rem; font-size: 0.875rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

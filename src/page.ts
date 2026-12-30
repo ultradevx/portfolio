@@ -25,19 +25,20 @@ const currentPart = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -55%" });
 document.querySelectorAll("main section, #contact").forEach((part) => currentPart.observe(part));
 
-// The Experience menu in the top bar closes after a choice, on Escape and on a click outside
-const menu = find(".menu");
-const opener = find<HTMLButtonElement>(".menu button");
-const openMenu = (isOpen: boolean) => opener.setAttribute("aria-expanded", String(isOpen));
-opener.addEventListener("click", () => openMenu(opener.getAttribute("aria-expanded") === "false"));
-menu.addEventListener("click", ({ target }) => (target as Element).closest("a") && openMenu(false));
-menu.addEventListener("keydown", ({ key }) => {
-  if (key !== "Escape") return;
-  openMenu(false);
-  opener.focus();
-});
-for (const type of ["pointerdown", "focusin"]) {
-  addEventListener(type, ({ target }) => menu.contains(target as Node) || openMenu(false));
+// The menus in the top bar close after a choice, on Escape and on a click outside
+for (const menu of document.querySelectorAll<HTMLElement>(".menu")) {
+  const opener = find<HTMLButtonElement>("button", menu);
+  const open = (isOpen: boolean) => opener.setAttribute("aria-expanded", String(isOpen));
+  opener.addEventListener("click", () => open(opener.getAttribute("aria-expanded") === "false"));
+  menu.addEventListener("click", ({ target }) => (target as Element).closest("a") && open(false));
+  menu.addEventListener("keydown", ({ key }) => {
+    if (key !== "Escape") return;
+    open(false);
+    opener.focus();
+  });
+  for (const type of ["pointerdown", "focusin"]) {
+    addEventListener(type, ({ target }) => menu.contains(target as Node) || open(false));
+  }
 }
 
 // The buttons below a picture show other pictures in its place
