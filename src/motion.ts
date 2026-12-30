@@ -1,6 +1,6 @@
 import { reducedMotion } from "./dom";
 
-const PARTS = ".section > h2, .jobs > li, .project, .more-title, .more > li, .teaching, .skills > li, .contact";
+const PARTS = ".section > h2, .korek > *, .jobs > li, .project, .more > li, .teaching > *, .skills > li, .part";
 
 function onFirstSight(parts: Iterable<Element>, show: (part: HTMLElement) => void) {
   const observer = new IntersectionObserver((entries) => {
@@ -13,21 +13,7 @@ function onFirstSight(parts: Iterable<Element>, show: (part: HTMLElement) => voi
   for (const part of parts) observer.observe(part);
 }
 
-function countUp(number: HTMLElement) {
-  const digits = number.innerText.match(/^[\d.]+/)![0];
-  const rest = number.innerText.slice(digits.length);
-  const decimals = digits.split(".")[1]?.length ?? 0;
-  const started = performance.now();
-  const step = (now: number) => {
-    const progress = Math.min((now - started) / 1200, 1);
-    const slowingDown = 1 - (1 - progress) ** 3;
-    number.innerText = (Number(digits) * slowingDown).toFixed(decimals) + rest;
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-// Parts below the first screen fade in when you reach them, and the Korek numbers count up
+// Parts below the first screen fade in when you reach them, and the light at the end turns on
 export function startMotion() {
   if (reducedMotion.matches) return;
   const below = [...document.querySelectorAll(PARTS)].filter((part) => part.getBoundingClientRect().top > innerHeight);
@@ -36,5 +22,7 @@ export function startMotion() {
   onFirstSight(below, (part) => {
     for (const reached of below.slice(0, below.indexOf(part) + 1)) reached.classList.remove("unseen");
   });
-  onFirstSight(document.querySelectorAll(".numbers strong"), countUp);
+  const lamps = document.querySelectorAll("#contact .signal");
+  for (const lamp of lamps) lamp.classList.add("waits");
+  onFirstSight(lamps, (lamp) => lamp.classList.remove("waits"));
 }

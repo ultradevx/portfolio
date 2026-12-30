@@ -1,17 +1,34 @@
 // What every page needs: the look, the top bar, the videos and the contact part
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/league-spartan/latin-800.css";
+import "@fontsource/abril-fatface/latin-400.css";
 import "./style.css";
-import { find, onChoose, reducedMotion } from "./dom";
+import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { startMotion } from "./motion";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
-const colorPhoneBar = () => find<HTMLMetaElement>("meta[name=theme-color]").content = root.dataset.theme === "dark" ? "#0f1118" : "#eaf2fd";
-colorPhoneBar();
-find("#theme").addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", root.dataset.theme);
-  colorPhoneBar();
+onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1a1b1f" : "#ffffff"));
+
+// The other look comes in from the right. A browser that can't do that only changes it.
+const switcher = find("#theme");
+onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
+switcher.addEventListener("click", async () => {
+  const change = () => {
+    root.dataset.theme = isClassic() ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+  };
+  if (reducedMotion.matches || !document.startViewTransition) return change();
+  // The page must not wait for the headings of the other look while it changes
+  await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em "Abril Fatface"');
+  const edge = document.createElement("div");
+  edge.className = "edge";
+  document.body.append(edge);
+  const transition = document.startViewTransition(() => {
+    change();
+    edge.classList.add("there");
+  });
+  transition.finished.finally(() => edge.remove());
 });
 
 startMotion();

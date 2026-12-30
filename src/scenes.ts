@@ -3,9 +3,47 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { TeapotGeometry } from "three/addons/geometries/TeapotGeometry.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { reducedMotion } from "./dom";
+import { isClassic, onLook, reducedMotion } from "./dom";
 
-const BLUE = 0x4a7fe0;
+// 1 for the classic look, 0 for the modern one
+const classic = { value: 1 };
+onLook(() => (classic.value = Number(isClassic())));
+
+// Paints a color like an old film would show it. Blue things become black or white, and only a
+// strong red stays, like in the logo.
+const FILM = /* glsl */ `
+uniform float classic;
+vec3 film(vec3 color) {
+  float high = max(color.r, max(color.g, color.b));
+  float spread = high - min(color.r, min(color.g, color.b)) + 0.0001;
+  float strong = spread / (high + 0.0001);
+  float light = dot(color, vec3(0.299, 0.587, 0.114));
+  float hue = 60.0 * (high == color.r ? mod((color.g - color.b) / spread, 6.0)
+    : high == color.g ? (color.b - color.r) / spread + 2.0
+    : (color.r - color.g) / spread + 4.0);
+  float blue = clamp((hue - 185.0) / 15.0, 0.0, 1.0) * clamp((300.0 - hue) / 20.0, 0.0, 1.0) * clamp(strong * 6.0, 0.0, 1.0);
+  float ofBlue = light < 0.3 ? light * 0.15 + 0.03 : 0.075 + smoothstep(0.3, 0.78, light) * 0.875;
+  float ofOthers = pow(clamp((light - 0.06) / 0.86, 0.0, 1.0), 1.35);
+  float red = clamp(1.0 - min(abs(hue - 6.0), abs(hue - 366.0)) / 14.0, 0.0, 1.0)
+    * clamp((strong - 0.42) / 0.15, 0.0, 1.0) * clamp((high - 0.35) / 0.1, 0.0, 1.0);
+  vec3 gray = vec3(0.99, 0.995, 1.0) * mix(ofOthers, ofBlue, blue) * 0.95;
+  return mix(gray, clamp(light / 0.62, 0.35, 1.05) * vec3(1.0, 0.18, 0.3), red);
+}
+`;
+// The film in the second screen has no colors at all
+const PHOTO = FILM.replace(/vec3 film[^]*/, "vec3 film(vec3 color) { return vec3(pow(dot(color, vec3(0.299, 0.587, 0.114)), 1.1) * 1.05); }\n");
+
+function addFilm<T extends THREE.Material>(material: T, isPhoto = false) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.classic = classic;
+    shader.fragmentShader = (isPhoto ? PHOTO : FILM) + shader.fragmentShader.replace(
+      "#include <colorspace_fragment>",
+      "#include <colorspace_fragment>\n  gl_FragColor.rgb = mix(gl_FragColor.rgb, film(gl_FragColor.rgb), classic);",
+    );
+  };
+  material.customProgramCacheKey = () => (isPhoto ? "photo" : "film");
+  return material;
+}
 
 type Stage = ReturnType<typeof createStage>;
 type Frame = (seconds: number, passed: number) => void;
@@ -72,8 +110,8 @@ function createShadow() {
   canvas.width = canvas.height = 256;
   const context = canvas.getContext("2d")!;
   const fade = context.createRadialGradient(128, 128, 40, 128, 128, 128);
-  fade.addColorStop(0, "rgb(24 40 80 / 0.4)");
-  fade.addColorStop(1, "rgb(24 40 80 / 0)");
+  fade.addColorStop(0, "rgb(0 0 0 / 0.45)");
+  fade.addColorStop(1, "rgb(0 0 0 / 0)");
   context.fillStyle = fade;
   context.fillRect(0, 0, 256, 256);
 
@@ -97,7 +135,7 @@ function createFloor() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const context = canvas.getContext("2d")!;
-  context.strokeStyle = "rgb(110 140 200 / 0.55)";
+  context.strokeStyle = "rgb(140 142 150 / 0.55)";
   context.lineWidth = 2;
   for (let at = 0; at <= size; at += size / 16) {
     context.moveTo(at, 0);
@@ -130,13 +168,13 @@ function addShine(desk: THREE.Object3D) {
     if (!(part instanceof THREE.Mesh)) return;
     const { map, name } = part.material as THREE.MeshStandardMaterial;
     if (map) map.anisotropy = 8;
-    part.material = new THREE.MeshStandardMaterial({
+    part.material = addFilm(new THREE.MeshStandardMaterial({
       color: 0x000000,
       emissive: 0xffffff,
       emissiveMap: map,
       roughness: name === "gloss" ? 0.18 : 0.5,
       toneMapped: false,
-    });
+    }), part.name === "picture");
   });
 }
 
@@ -182,7 +220,7 @@ function playGame(
     film.anisotropy = still.anisotropy;
     film.needsUpdate = true;
     const playing = screen.clone();
-    playing.material = screen.material.clone();
+    playing.material = addFilm(screen.material.clone(), true);
     playing.material.emissiveMap = film;
     await renderer.compileAsync(playing, camera, scene);
     screen.material = playing.material;
@@ -228,6 +266,9 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
   addShine(ring);
   const screen = getPart("picture") as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
   addShine(screen);
+  model.traverse((part) => {
+    if (part instanceof THREE.Mesh && !part.material.onBeforeCompile.length) addFilm(part.material);
+  });
 
   model.add(createShadow(), snow);
   model.position.y = -0.55;
@@ -247,7 +288,7 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
 
   await stage.renderer.compileAsync(stage.scene, stage.camera);
   await sendPictures(stage, model);
-  animate(
+  const render = animate(
     stage,
     (width, height) => {
       const stageBox = canvas.getBoundingClientRect();
@@ -272,6 +313,9 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
       });
     },
   );
+  onLook(() => {
+    if (reducedMotion.matches) render();
+  });
   canvas.classList.add("ready");
   if (!reducedMotion.matches) playGame(screen, stage);
 }
@@ -296,7 +340,6 @@ export async function startTeapot(
   const stage = createStage(canvas, 30, 6);
   stage.scene.environmentIntensity = 0.9;
   const lit = new THREE.MeshPhysicalMaterial({
-    color: BLUE,
     roughness: 0.35,
     clearcoat: 1,
     clearcoatRoughness: 0.15,
@@ -312,10 +355,10 @@ export async function startTeapot(
     polygonOffsetFactor: 6,
   });
   const surface = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(new THREE.BufferGeometry(), lit);
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BLUE }));
+  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial());
   const points = new THREE.Points(
     surface.geometry,
-    new THREE.PointsMaterial({ color: 0x2f68cf, size: 0.14, map: createDot(), alphaTest: 0.5 }),
+    new THREE.PointsMaterial({ color: 0xff2e4d, size: 0.14, map: createDot(), alphaTest: 0.5 }),
   );
   const teapot = new THREE.Group();
   const shadow = createShadow();
@@ -349,6 +392,11 @@ export async function startTeapot(
   const refresh = () => {
     if (reducedMotion.matches) render();
   };
+  onLook(() => {
+    lit.color.set(isClassic() ? 0xe6e4de : 0xff2e4d);
+    lines.material.color.set(isClassic() ? 0xf1f0ec : 0x16171d);
+    render();
+  });
 
   function showDetail() {
     surface.geometry.dispose();
