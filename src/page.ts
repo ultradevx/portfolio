@@ -4,11 +4,33 @@ import "@fontsource/league-spartan/latin-800.css";
 import "@fontsource/abril-fatface/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
-import { startMotion } from "./motion";
+import { showReached, startMotion } from "./motion";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
 onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1a1b1f" : "#ffffff"));
+
+// Changes the page with an animation from style.css
+let latest: ViewTransition | undefined;
+function animateChange(name: "changing" | "going", change: () => void) {
+  root.classList.remove("changing", "going");
+  root.classList.add(name);
+  const transition = (latest = document.startViewTransition(change));
+  transition.ready.catch(() => {});
+  transition.finished.finally(() => {
+    if (transition !== latest) return;
+    root.classList.remove(name);
+    latest = undefined;
+  });
+}
+// While it runs, a click reaches no button. So it ends the animation, and then it counts.
+addEventListener("click", async ({ target, clientX, clientY }) => {
+  if (!latest || target !== root) return;
+  latest.skipTransition();
+  await latest.finished;
+  const click = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+  document.elementFromPoint(clientX, clientY)?.dispatchEvent(click);
+});
 
 // The other look opens from the button. A browser that can't do that only changes it.
 const switcher = find("#theme");
@@ -27,22 +49,50 @@ switcher.addEventListener("click", async () => {
   await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em "Abril Fatface"');
   const { left, top, width, height } = switcher.getBoundingClientRect();
   root.style.setProperty("--from", `${left + width / 2}px ${top + height / 2}px`);
-  // Only the circle moves now, so it is smooth and every button has its new colors at once
-  root.classList.add("changing");
-  const transition = document.startViewTransition(change);
-  transition.finished.finally(() => root.classList.remove("changing"));
+  animateChange("changing", change);
 });
 
 startMotion();
 
-// Marks the part of the page you are reading in the top bar
+// A line in the top bar shows which part of the page you are reading. It moves to the next one.
+const nav = find(".bar nav");
+const line = document.createElement("span");
+line.className = "here";
+nav.append(line);
+function moveLine() {
+  const link = nav.querySelector<HTMLElement>('[aria-current="true"]');
+  line.style.scale = `${link?.offsetWidth ?? 0} 1`;
+  if (!link) return;
+  const box = link.getBoundingClientRect();
+  const around = nav.getBoundingClientRect();
+  line.style.translate = `${box.left - around.left}px ${box.bottom - around.top}px`;
+}
 const currentPart = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    const link = document.querySelector(`.bar nav > [href$="#${target.id}"], .bar [data-part="${target.id}"]`);
+    const link = nav.querySelector(`:scope > [href$="#${target.id}"], [data-part="${target.id}"]`);
     link?.setAttribute("aria-current", String(isIntersecting));
   }
+  moveLine();
 }, { rootMargin: "-45% 0px -55%" });
 document.querySelectorAll("main section, #contact").forEach((part) => currentPart.observe(part));
+new ResizeObserver(moveLine).observe(nav);
+
+// A link in the top bar goes straight to its part, without rushing past everything between.
+// With the keyboard it stays a normal jump, so the next Tab goes on from there.
+find(".bar").addEventListener("click", (event) => {
+  const link = (event.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
+  if (!link || !event.detail || event.metaKey || event.ctrlKey || event.shiftKey || link.pathname !== location.pathname) return;
+  const part = document.querySelector<HTMLElement>(link.hash);
+  if (!part || reducedMotion.matches || !document.startViewTransition) return;
+  event.preventDefault();
+  const way = Math.sign(part.getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop));
+  root.style.setProperty("--way", String(way));
+  animateChange("going", () => {
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    part.scrollIntoView({ behavior: "instant" });
+    showReached();
+  });
+});
 
 // The menus in the top bar close after a choice, on Escape and on a click outside
 for (const menu of document.querySelectorAll<HTMLElement>(".menu")) {
