@@ -1,4 +1,5 @@
 import { reducedMotion } from "./dom";
+import { createProgram } from "./shader";
 
 // examples/cubes.cpp from the starter kit of my OpenGL course, for WebGL. The shaders are the same,
 // only their first lines are different
@@ -80,16 +81,7 @@ export async function startCubes(canvas: HTMLCanvasElement, isChosen: () => bool
   const gl = canvas.getContext("webgl2", { alpha: false });
   if (!gl) throw new Error("No WebGL 2");
 
-  const program = gl.createProgram();
-  for (const [type, code] of [[gl.VERTEX_SHADER, vertexShader], [gl.FRAGMENT_SHADER, fragmentShader]] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, code);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? "The shader doesn't work");
-  gl.useProgram(program);
+  const program = createProgram(gl, vertexShader, fragmentShader);
   const place = (name: string) => gl.getUniformLocation(program, name);
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());

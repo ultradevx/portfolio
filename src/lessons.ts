@@ -30,10 +30,23 @@ export function startLessons() {
 function startLamp() {
   const lamp = find(".lamp");
   const buttons = [...lamp.querySelectorAll("button")];
+  let shine: ((button: HTMLButtonElement) => void) | undefined;
   for (const button of buttons) {
     button.addEventListener("click", () => {
       lamp.style.setProperty("--light", button.style.getPropertyValue("--color"));
       for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+      shine?.(button);
     });
   }
+  // The light is a shader. Without WebGL, the lamp looks like in the lesson
+  const nearby = new IntersectionObserver(([{ isIntersecting }]) => {
+    if (!isIntersecting) return;
+    nearby.disconnect();
+    import("./light")
+      .then(async ({ startLight }) => {
+        shine = await startLight(lamp, buttons);
+      })
+      .catch(() => {});
+  }, { rootMargin: "400px" });
+  nearby.observe(lamp);
 }
