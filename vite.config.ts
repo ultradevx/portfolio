@@ -34,6 +34,6 @@ const parts: Plugin = {
 export default defineConfig({
   plugins: [parts],
   build: {
-    rolldownOptions: { input: ["index.html", "404.html", ...projects.map((project) => `projects/${project}/index.html`)] },
+    rolldownOptions: { input: ["index.html", "404.html", "logos/index.html", ...projects.map((project) => `projects/${project}/index.html`)] },
   },
 });

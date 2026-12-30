@@ -22,6 +22,14 @@
 .code i { color: #a9abb3; font-style: normal; }
 figcaption { margin-top: 0.875rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
+/* The logos keep their colors in both looks */
+.part > .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); }
+.text > .logos { max-width: 24rem; }
+[data-theme] .logos img[src] { outline: none; border: 0.125rem solid var(--line); filter: none; }
+.logos figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.logos .files { display: flex; gap: 1rem; font-weight: 600; }
+.logos .files a { color: var(--ink); }
+
 /* A wide picture. In the classic look it is a photo again: the white border lies on its edge, so its size stays the same */
 :is(figure, .top-part, .lessons) :is(img, video), .both { display: block; width: 100%; height: auto; border-radius: var(--corner); }
 .film video, .cubes img, .board img, .devices .desktop { border-radius: var(--big-corner) var(--corner) var(--corner); }
