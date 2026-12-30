@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <!-- part: head -->
+    <title>Long Climb, a 2D climbing game in the browser | Mohammed Khalid</title>
+    <meta name="description" content="My own 2D climbing game, still a prototype. You climb from the Earth's core to the edge of the universe, alone, against bots or with up to 25 players. Plain JavaScript on a canvas, without a game engine." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "name": "Long Climb",
+            "description": "A 2D climbing game from the Earth's core to the edge of the universe, still a prototype.",
+            "url": "https://ultradevx.dev/projects/long-climb/",
+            "image": "https://ultradevx.dev/images/long-climb-hero.jpg",
+            "genre": "Platform game",
+            "gamePlatform": "Web browser",
+            "inLanguage": ["en", "ckb"],
+            "creativeWorkStatus": "Prototype",
+            "creator": { "@id": "https://ultradevx.dev/#me" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Projects", "item": "https://ultradevx.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Long Climb" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/project.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the project</a>
+
+    <!-- part: header -->
+
+    <main id="story">
+      <div class="top-part film">
+        <div class="wrap">
+          <div class="intro">
+            <a class="all" href="/#projects">All projects</a>
+            <h1>Long Climb</h1>
+            <p class="lead">My own 2D climbing game, still a prototype. You start at the Earth's core and jump up to the edge of the universe.</p>
+          </div>
+          <video poster="/images/long-climb-hero.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="At sunset, a man jumps from ledge to ledge between floating islands, breaks the shield of a masked fighter and climbs on into the night">
+            <source src="/videos/long-climb-hero-small.mp4" type="video/mp4" media="(max-width: 44rem)" />
+            <source src="/videos/long-climb-hero-av1.mp4" type='video/mp4; codecs="av01.0.09M.10"' />
+            <source src="/videos/long-climb-hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <section class="wrap part">
+        <h2>What you do in it</h2>
+        <div class="text">
+          <p>
+            You jump from ledge to ledge. The ledges are sofas, bathtubs, buses,
+            trucks, asteroids and flying saucers. If you miss one, you fall until
+            something below catches you.
+          </p>
+          <p>
+            You also have hearts. Lose them all, and you go back to your last
+            checkpoint, or to the start. You can play with a keyboard, a
+            controller or on a touch screen.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>One climb through everything</h2>
+        <div class="text">
+          <p>
+            There are 36 levels in 12 worlds, and they all stand on top of each
+            other. The background changes while you climb. Each of its four parts
+            is one very tall painting, cut into pieces, and the game draws only
+            the pieces you see.
+          </p>
+          <p>
+            Every player gets the same tower, so nobody has easier ledges.
+          </p>
+        </div>
+        <figure class="tower">
+          <ul>
+            <li>
+              <div>
+                <h3>Space</h3>
+                <p>The last part, up to the edge of the universe.</p>
+              </div>
+              <img src="/images/long-climb-way-space.jpg" width="1920" height="600" loading="lazy" alt="The Milky Way, a pink nebula and a black hole. The climber floats in the nebula" />
+            </li>
+            <li>
+              <div>
+                <h3>The clouds</h3>
+                <p>Old houses and waterfalls on islands in the sky.</p>
+              </div>
+              <img src="/images/long-climb-way-clouds.jpg" width="1920" height="600" loading="lazy" alt="A pink evening sky with cranes, a waterfall and cherry blossoms. The climber jumps next to a freezer" />
+            </li>
+            <li>
+              <div>
+                <h3>The valley</h3>
+                <p>A village and a citadel in the mountains.</p>
+              </div>
+              <img src="/images/long-climb-way-valley.jpg" width="1920" height="600" loading="lazy" alt="A village of stone houses in autumn, with a citadel on the hill and snow on the mountains behind it" />
+            </li>
+            <li>
+              <div>
+                <h3>Underground</h3>
+                <p>You start down here, at the Earth's core.</p>
+              </div>
+              <img src="/images/long-climb-way-underground.jpg" width="1920" height="600" loading="lazy" alt="An old mine with a cart, a lantern and bats. The climber holds a torch" />
+            </li>
+          </ul>
+          <figcaption>Read it from the bottom, like you climb it.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap part">
+        <h2>Full of Kurdish things</h2>
+        <div class="text">
+          <p>
+            The valley has a citadel on its hill, and a Newroz fire burns at the
+            summit. With the stars you collect, you buy outfits, and 18 of them
+            are Kurdish. You can play in English and in Kurdish (Sorani).
+          </p>
+          <p>
+            The valley also has seasons. Each one lasts 40 seconds of climbing.
+          </p>
+        </div>
+        <figure>
+          <div class="both">
+            <img src="/images/long-climb-spring.jpg" width="1920" height="1080" loading="lazy" alt="The valley in spring, with red poppies, a blue stream and blossoms in the village" />
+            <img src="/images/long-climb-winter.jpg" width="1920" height="1080" loading="lazy" alt="The same valley in winter at sunset, under snow" />
+            <input type="range" min="0" max="100" value="52" aria-label="How much of the winter you see" />
+          </div>
+          <figcaption>Drag the line to make it winter.</figcaption>
+        </figure>
+        <div class="stills">
+          <figure>
+            <img src="/images/long-climb-outfits.jpg" width="1280" height="720" loading="lazy" alt="The outfits you can buy, like a klaw cap, kalash shoes and a red jamadani. A man in Rank u Chokha stands next to them" />
+            <figcaption>The outfits. This one is Rank u Chokha, and it costs 120 stars.</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/long-climb-menu.jpg" width="1280" height="720" loading="lazy" alt="The main menu, with playing alone, racing the bots, rooms, levels and the language" />
+            <figcaption>The main menu.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Torch, sun and moon</h2>
+        <div class="text">
+          <p>
+            Underground it's too dark to see the way, so you take a torch first.
+          </p>
+          <p>
+            On some levels only the sun ledges or only the moon ledges are solid,
+            and every jump swaps them. So you have to think one jump ahead.
+          </p>
+        </div>
+        <div class="stills">
+          <figure>
+            <video poster="/images/long-climb-torch.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="In a dark hall, a man takes a torch. The hall lights up, and he jumps over a bathtub and crates to the ledges above">
+              <source src="/videos/long-climb-torch.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Take the torch first.</figcaption>
+          </figure>
+          <figure>
+            <video poster="/images/long-climb-sun-and-moon.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A man climbs over vans and trucks in the sky. With every jump some of them turn solid, and others fade">
+              <source src="/videos/long-climb-sun-and-moon.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Only one kind is solid. The pale ones don't hold you.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Four bosses</h2>
+        <div class="text">
+          <p>
+            They are the Magma Giant, the Gang Chief, the Storm Bird and the
+            Star-Eater. You fight with a sword, and you dodge and parry.
+          </p>
+        </div>
+        <div class="stills">
+          <figure>
+            <video poster="/images/long-climb-boss.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A giant of rock and lava swings its fists. The man parries, the glowing core of the giant opens, and he strikes it with his sword">
+              <source src="/videos/long-climb-boss.mp4" type="video/mp4" />
+            </video>
+            <figcaption>The Magma Giant. Your sword only hurts it when its core is open.</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/long-climb-star-eater.jpg" width="1280" height="720" loading="lazy" alt="A purple monster with golden horns and a mouth full of teeth, in front of a glowing ball of galaxies" />
+            <figcaption>The Star-Eater, the last boss. The flag behind it is the summit.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Leaving the Earth</h2>
+        <div class="text">
+          <p>
+            In space you jump higher and fall slower, and you get a blaster.
+          </p>
+        </div>
+        <div class="stills">
+          <figure>
+            <img src="/images/long-climb-earth.jpg" width="1920" height="1080" loading="lazy" alt="The climber stands on a broken crate, high above the blue Earth and its clouds" />
+            <figcaption>The last level before space.</figcaption>
+          </figure>
+          <figure>
+            <video poster="/images/long-climb-space.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A man jumps past the Milky Way from ledge to ledge and into a pink nebula, not far from a black hole">
+              <source src="/videos/long-climb-space.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Past the Milky Way and into a nebula.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Alone or together</h2>
+        <div class="text">
+          <p>
+            You can climb alone, race four bots, or open a room for up to 25
+            players. In a room you race or climb together. In a race you're
+            allowed to shove the others, or to hold on to their feet.
+          </p>
+          <figure>
+            <video poster="/images/long-climb-race.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Five players start next to each other under a big tree. One jumps ahead from ledge to ledge, and the bots come after">
+              <source src="/videos/long-climb-race.mp4" type="video/mp4" />
+            </video>
+            <figcaption>A race against four bots.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>TikTok viewers can join in</h2>
+        <div class="text">
+          <p>
+            I made it for streaming too, so the viewers of a live stream can
+            change the climb. Most gifts make trouble, like a piano that falls on
+            you. Only the most expensive ones help. The chat can also vote.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>The hardest problem so far</h2>
+        <div class="text">
+          <p>
+            The game was too slow on phones. In a test without the graphics chip,
+            one frame took 230 to 370 ms, and that's only about three frames per
+            second. Almost all of that time was drawing.
+          </p>
+          <p>
+            So phones draw in a lighter way now. Glows and lights are painted once
+            and used again, not 60 times a second. A safety timer also drew late
+            frames two or three times, which made a slow phone even slower.
+            That's fixed too.
+          </p>
+          <p>
+            Phones also loaded about 150 files again on every visit, 14 MB each
+            time. Now the browser keeps them, and the page itself is much smaller.
+          </p>
+          <dl class="bars">
+            <div><dt>The page before</dt><dd style="--part: 1">915 KB</dd></div>
+            <div><dt>Now</dt><dd style="--part: 0.32">291 KB</dd></div>
+          </dl>
+          <p class="small">In the next test on a phone, the lag was gone. I have no numbers for the frames per second on a real phone.</p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>What is still missing</h2>
+        <div class="text">
+          <p>
+            All 36 levels, the four bosses and the ending can be played, but it's
+            still a prototype. An online leaderboard is missing, and so are real
+            Kurdish songs and a real voice for the woman. In a room, every player
+            still meets their own last boss. There is no public link and no
+            release date yet.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap part">
+        <h2>Made with</h2>
+        <div class="text">
+          <p class="with">JavaScript, HTML canvas, Node.js</p>
+          <p>
+            There is no game engine. The game is plain JavaScript that draws
+            everything on a canvas, and the server for the rooms runs on Node.js.
+          </p>
+          <p>
+            I started on 15 November 2026, and I make the game with the help of
+            AI. The idea, the decisions and the testing are mine, and Claude
+            writes the code with me. The pictures, most of the sounds and
+            a part of the music are made with AI in Higgsfield. The voice of the
+            man is my own, and the voice of the woman comes from a computer.
+          </p>
+          <p>
+            The TikTok part uses tiktok-live-connector by zerodytrash, and the
+            project began with the template Claude Code Game Studios by Donchitos.
+          </p>
+          <p class="small">All pictures and clips are from the game. For some of them, a script chose the level, the season or the starting place.</p>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="Next project">
+        <a class="next-project" href="/projects/modern-opengl/">
+          <span>Next project <strong>Modern OpenGL</strong></span>
+          <span class="picture"><img src="/images/opengl-cubes.jpg" width="1600" height="1000" loading="lazy" alt="" /></span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- part: footer -->
+  </body>
+</html>
