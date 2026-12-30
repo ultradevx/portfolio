@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { TeapotGeometry } from "three/addons/geometries/TeapotGeometry.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { isClassic, onLook, reducedMotion } from "./dom";
 
@@ -127,39 +126,6 @@ function createShadow() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.6;
   return shadow;
-}
-
-// A grid on the floor that fades out towards its edge
-function createFloor() {
-  const size = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const context = canvas.getContext("2d")!;
-  context.strokeStyle = "rgb(140 142 150 / 0.55)";
-  context.lineWidth = 2;
-  for (let at = 0; at <= size; at += size / 16) {
-    context.moveTo(at, 0);
-    context.lineTo(at, size);
-    context.moveTo(0, at);
-    context.lineTo(size, at);
-  }
-  context.stroke();
-  const fade = context.createRadialGradient(size / 2, size / 2, size / 8, size / 2, size / 2, size / 2);
-  fade.addColorStop(0, "rgb(0 0 0 / 1)");
-  fade.addColorStop(1, "rgb(0 0 0 / 0)");
-  context.globalCompositeOperation = "destination-in";
-  context.fillStyle = fade;
-  context.fillRect(0, 0, size, size);
-
-  const grid = new THREE.CanvasTexture(canvas);
-  grid.colorSpace = THREE.SRGBColorSpace;
-  grid.anisotropy = 8;
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(6, 6),
-    new THREE.MeshBasicMaterial({ map: grid, transparent: true, depthWrite: false, toneMapped: false }),
-  );
-  floor.rotation.x = -Math.PI / 2;
-  return floor;
 }
 
 // The light is already painted into the texture, so the material only adds the shine
@@ -318,118 +284,4 @@ export async function startDesk(canvas: HTMLCanvasElement, spot: HTMLElement) {
   });
   canvas.classList.add("ready");
   if (!reducedMotion.matches) playGame(screen, stage);
-}
-
-function createDot() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 64;
-  const context = canvas.getContext("2d")!;
-  context.fillStyle = "white";
-  context.arc(32, 32, 30, 0, Math.PI * 2);
-  context.fill();
-  return new THREE.CanvasTexture(canvas);
-}
-
-export type Step = "points" | "triangles" | "light";
-
-export async function startTeapot(
-  canvas: HTMLCanvasElement,
-  slider: HTMLInputElement,
-  output: HTMLOutputElement,
-) {
-  const stage = createStage(canvas, 30, 6);
-  stage.scene.environmentIntensity = 0.9;
-  const lit = new THREE.MeshPhysicalMaterial({
-    roughness: 0.35,
-    clearcoat: 1,
-    clearcoatRoughness: 0.15,
-    side: THREE.DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-  });
-  // Draws nothing, but still hides the points and lines at the back
-  const invisible = new THREE.MeshBasicMaterial({
-    colorWrite: false,
-    side: THREE.DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: 6,
-  });
-  const surface = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(new THREE.BufferGeometry(), lit);
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial());
-  const points = new THREE.Points(
-    surface.geometry,
-    new THREE.PointsMaterial({ color: 0xff2e4d, size: 0.14, map: createDot(), alphaTest: 0.5 }),
-  );
-  const teapot = new THREE.Group();
-  const shadow = createShadow();
-  shadow.scale.setScalar(0.42);
-  shadow.position.y = -0.8;
-  const floor = createFloor();
-  floor.position.y = -0.81;
-  teapot.add(floor, shadow, surface, lines, points);
-
-  const light = new THREE.DirectionalLight(0xffffff, 2.2);
-  light.position.set(-3, 4, 5);
-  stage.scene.add(teapot, light);
-
-  // Prepares every step, so that changing it never stops the page
-  surface.geometry = points.geometry = new TeapotGeometry(1, 2).deleteAttribute("uv");
-  for (const material of [invisible, lit]) {
-    surface.material = material;
-    await stage.renderer.compileAsync(stage.scene, stage.camera);
-  }
-
-  const turn = { x: 0.35, y: -0.4 };
-  const render = animate(
-    stage,
-    (width, height) => teapot.scale.setScalar(Math.min(width / 5, height / 2.9)),
-    (seconds, passed) => {
-      const follow = (from: number, to: number) => (passed ? THREE.MathUtils.damp(from, to, 10, passed) : to);
-      teapot.rotation.x = follow(teapot.rotation.x, turn.x);
-      teapot.rotation.y = follow(teapot.rotation.y, turn.y + seconds * 0.25);
-    },
-  );
-  const refresh = () => {
-    render();
-  };
-  onLook(() => {
-    lit.color.set(isClassic() ? 0xe6e4de : 0xff2e4d);
-    lines.material.color.set(isClassic() ? 0xf1f0ec : 0x16171d);
-    render();
-  });
-
-  function showDetail() {
-    surface.geometry.dispose();
-    lines.geometry.dispose();
-    surface.geometry = new TeapotGeometry(1, Number(slider.value)).center();
-    // With these, every dot would show only one pixel of its picture
-    surface.geometry.deleteAttribute("uv");
-    points.geometry = surface.geometry;
-    lines.geometry = new THREE.WireframeGeometry(surface.geometry);
-    const triangles = surface.geometry.index!.count / 3;
-    output.value = `${triangles.toLocaleString("en")} triangles`;
-    const filled = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
-    slider.style.setProperty("--filled", `${filled * 100}%`);
-    refresh();
-  }
-
-  function showStep(step: Step) {
-    surface.material = step === "light" ? lit : invisible;
-    lines.visible = step === "triangles";
-    points.visible = step !== "light";
-    refresh();
-  }
-
-  slider.addEventListener("input", showDetail);
-  canvas.addEventListener("pointerdown", ({ pointerId }) => canvas.setPointerCapture(pointerId));
-  canvas.addEventListener("pointermove", ({ pointerId, movementX, movementY }) => {
-    if (!canvas.hasPointerCapture(pointerId)) return;
-    turn.y += movementX * 0.01;
-    turn.x = THREE.MathUtils.clamp(turn.x + movementY * 0.01, -1.2, 1.2);
-    refresh();
-  });
-
-  showDetail();
-  showStep("light");
-  return showStep;
 }

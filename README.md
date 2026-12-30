@@ -4,7 +4,8 @@ The personal site of Mohammed Khalid, a full-stack engineer in Erbil, Iraq.
 
 - **Experience, projects, teaching and skills** on one page.
 - **A page for each project**, like [LendLoop](https://ultradevx.dev/projects/lendloop/).
-- **3D scenes** shown with three.js: a desk modeled in Blender, and a teapot you can build from more or fewer triangles.
+- **A 3D desk**, modeled in Blender and shown with three.js.
+- **A real lesson to try**: the lamp from my Raylib course.
 - **A classic and a modern look**. The classic one is black and white, like an old film, and only the red stays. The modern one has colors. The button in the top bar changes between them, and for a moment you see both.
 - **It still reads well** without WebGL, and nothing moves by itself if you turn motion off.
 
