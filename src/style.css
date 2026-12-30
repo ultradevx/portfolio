@@ -173,7 +173,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Until the 3D desk is loaded, a picture of it lies in the same place */
 #desk-spot::before { content: ""; position: absolute; inset: -10%; z-index: -1; background: center / contain no-repeat url("/images/desk-modern.webp"); transition: opacity 0.4s; }
 [data-theme="dark"] #desk-spot::before { background-image: url("/images/desk-classic.webp"); }
-#desk.ready + .hero #desk-spot::before { opacity: 0; }
+/* Not "+", because the video for the screen comes between the two */
+#desk.ready ~ .hero #desk-spot::before { opacity: 0; }
 .no-3d :is(#desk, .demo, .needs-3d) { display: none; }
 .no-3d .teaching { grid-template-columns: minmax(0, 1fr); }
 .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); }
