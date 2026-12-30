@@ -23,7 +23,17 @@ function play(part: SVGElement) {
   );
 }
 
+// One of the parts I built is always open, because its drawing fills the place next to the list
+function keepOneOpen() {
+  for (const summary of document.querySelectorAll<HTMLElement>(".show summary")) {
+    summary.addEventListener("click", (event) => {
+      if ((summary.parentElement as HTMLDetailsElement).open) event.preventDefault();
+    });
+  }
+}
+
 export function startDrawings() {
+  keepOneOpen();
   if (reducedMotion.matches) return;
   document.querySelectorAll<SVGElement>(".drawing [data-from]").forEach(play);
 

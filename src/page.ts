@@ -1,17 +1,38 @@
 // What every page needs: the look, the top bar, the videos and the contact part
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/league-spartan/latin-800.css";
+import "@fontsource/abril-fatface/latin-400.css";
 import "./style.css";
-import { find, onChoose, reducedMotion } from "./dom";
+import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { startMotion } from "./motion";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
-const colorPhoneBar = () => find<HTMLMetaElement>("meta[name=theme-color]").content = root.dataset.theme === "dark" ? "#0f1118" : "#eaf2fd";
-colorPhoneBar();
-find("#theme").addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", root.dataset.theme);
-  colorPhoneBar();
+onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1a1b1f" : "#ffffff"));
+
+// The other look comes in from the right. A browser that can't do that only changes it.
+const switcher = find("#theme");
+onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
+switcher.addEventListener("click", async () => {
+  const change = () => {
+    // The headings of the two looks are not equally high, so what you read has to stay in its place
+    const reading = document.elementFromPoint(innerWidth / 2, innerHeight / 2)!;
+    const { top } = reading.getBoundingClientRect();
+    root.dataset.theme = isClassic() ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+    if (scrollY) scrollBy({ top: reading.getBoundingClientRect().top - top, behavior: "instant" });
+  };
+  if (reducedMotion.matches || !document.startViewTransition) return change();
+  // The page must not wait for the headings of the other look while it changes
+  await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em "Abril Fatface"');
+  const edge = document.createElement("div");
+  edge.className = "edge";
+  document.body.append(edge);
+  const transition = document.startViewTransition(() => {
+    change();
+    edge.classList.add("there");
+  });
+  transition.finished.finally(() => edge.remove());
 });
 
 startMotion();
@@ -25,19 +46,20 @@ const currentPart = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -55%" });
 document.querySelectorAll("main section, #contact").forEach((part) => currentPart.observe(part));
 
-// The Experience menu in the top bar closes after a choice, on Escape and on a click outside
-const menu = find(".menu");
-const opener = find<HTMLButtonElement>(".menu button");
-const openMenu = (isOpen: boolean) => opener.setAttribute("aria-expanded", String(isOpen));
-opener.addEventListener("click", () => openMenu(opener.getAttribute("aria-expanded") === "false"));
-menu.addEventListener("click", ({ target }) => (target as Element).closest("a") && openMenu(false));
-menu.addEventListener("keydown", ({ key }) => {
-  if (key !== "Escape") return;
-  openMenu(false);
-  opener.focus();
-});
-for (const type of ["pointerdown", "focusin"]) {
-  addEventListener(type, ({ target }) => menu.contains(target as Node) || openMenu(false));
+// The menus in the top bar close after a choice, on Escape and on a click outside
+for (const menu of document.querySelectorAll<HTMLElement>(".menu")) {
+  const opener = find<HTMLButtonElement>("button", menu);
+  const open = (isOpen: boolean) => opener.setAttribute("aria-expanded", String(isOpen));
+  opener.addEventListener("click", () => open(opener.getAttribute("aria-expanded") === "false"));
+  menu.addEventListener("click", ({ target }) => (target as Element).closest("a") && open(false));
+  menu.addEventListener("keydown", ({ key }) => {
+    if (key !== "Escape") return;
+    open(false);
+    opener.focus();
+  });
+  for (const type of ["pointerdown", "focusin"]) {
+    addEventListener(type, ({ target }) => menu.contains(target as Node) || open(false));
+  }
 }
 
 // The buttons below a picture show other pictures in its place

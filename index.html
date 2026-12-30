@@ -12,66 +12,61 @@
     <!-- part: header -->
 
     <div id="top">
+      <!-- part: city -->
       <canvas id="desk" aria-hidden="true"></canvas>
-
       <section class="wrap hero">
         <div class="hero-text">
-          <p class="status">Open to work</p>
-          <h1>I build systems that <em>finish what they start.</em></h1>
+          <h1>I build<br /> systems that<br /> finish what<br /> they start.</h1>
           <p>
             I'm a full-stack engineer in Erbil, Iraq. I build web systems with
             Laravel, React and Next.js, and in my free time I make games and
-            teach 3D graphics on Udemy.
+            teach 3D graphics. I'm open to work.
           </p>
           <p class="actions">
             <a class="button primary" href="#experience">See my work</a>
-            <a class="button plain" href="#contact">Get in touch</a>
+            <a href="#contact">Get in touch</a>
           </p>
         </div>
-        <div id="desk-spot"></div>
+        <div id="desk-spot">
+          <!-- part: signal -->
+        </div>
       </section>
-
-      <ul class="wrap glance">
-        <li><a href="#experience">Company systems</a><span>A company-wide CRM for a telecom</span></li>
-        <li><a href="#experience">Client work</a><span>Online shops, shipping and HR</span></li>
-        <li><a href="#projects">My own projects</a><span>Oopsdex, LendLoop and a 3D game</span></li>
-        <li><a href="#teaching">Games and graphics</a><span>Godot, Unity and two Udemy courses</span></li>
-      </ul>
     </div>
 
     <main>
-      <section id="experience" class="wrap section">
-        <h2>Experience</h2>
-        <ol class="jobs">
-          <li id="korek">
-            <img class="badge" src="/images/logo-korek.png" alt="" width="48" height="48" />
-            <div class="role">
-              <h3>Senior Full-Stack Developer</h3>
-              <span class="years">2024 to now</span>
-              <p class="where">Korek Telecom</p>
+      <section id="experience" class="paper">
+        <div class="wrap section">
+          <h2>Experience</h2>
+          <div id="korek" class="korek">
+            <div class="about">
+              <h3>Korek Telecom</h3>
+              <p class="job">Senior Full-Stack Developer, 2024 to now</p>
+              <p>
+                I'm a main developer in the team of 4–5 that built the CRM the
+                whole company uses. It replaced a vendor's platform. I designed
+                its transaction core and became senior in my first year.
+              </p>
+              <p class="with">Laravel, Next.js, React, Oracle, Figma</p>
             </div>
-            <p>
-              I'm a main developer in the team of 4–5 that built the CRM the
-              whole company uses. It replaced a vendor's platform and cut a
-              typical transaction from about 15 minutes to 5 or less. I designed
-              its transaction core and became senior in my first year.
+            <dl class="bars">
+              <div><dt>A typical transaction before</dt><dd style="--part: 1">15 min</dd></div>
+              <div><dt>And now, or less</dt><dd style="--part: 0.33">5 min</dd></div>
+            </dl>
+            <p class="big">
+              More than 780 people use it, in 32 cities. In less than a year it
+              handled over 1.3 million transactions, and more than 350 sales
+              agents work with it at about 100 points of sale.
             </p>
-            <ul class="tags"><li class="laravel">Laravel</li><li class="next">Next.js</li><li class="react">React</li><li class="oracle">Oracle</li><li class="figma">Figma</li></ul>
-            <div class="built">
-              <ul class="numbers">
-                <li><strong>780+</strong>active users across the company</li>
-                <li><strong>1.3M+</strong>transactions in under a year</li>
-                <li><strong>350+</strong>sales agents at about 100 points of sale</li>
-                <li><strong>32</strong>cities in 16 governorates</li>
-              </ul>
-              <h4 class="label">What I built there</h4>
-              <ul class="cards">
-                <li>
-                  <svg class="drawing blue" viewBox="0 0 336 210" aria-hidden="true">
+            <div class="show">
+              <details name="built" open>
+                <summary><h4>A sale, step by step</h4></summary>
+                <p>I designed the shared core behind new lines, SIM swaps and changes of owner. It records each step, and a finished sale is never processed twice.</p>
+                <div class="stage">
+                  <svg class="drawing" viewBox="0 0 336 210" aria-hidden="true">
                     <g transform="translate(0 -12)">
                     <rect class="shade" x="33" y="36" width="280" height="174" rx="14" /><rect class="win" x="28" y="28" width="280" height="174" rx="14" />
                     <text x="48" y="58" class="title">New line</text>
-                    <g data-from="0" data-to="6"><rect class="pill blue" x="212" y="42" width="78" height="22" rx="11" /><text x="251" y="57.3" class="middle blue">Step 3 of 4</text></g>
+                    <g data-from="0" data-to="6"><rect class="pill now" x="212" y="42" width="78" height="22" rx="11" /><text x="251" y="57.3" class="middle now">Step 3 of 4</text></g>
                     <g data-from="6.4"><rect class="pill good" x="224" y="42" width="66" height="22" rx="11" /><text x="257" y="57.3" class="middle good">Finished</text></g>
                     <path class="line" d="M76 104h184" />
                     <path class="line good draw" pathLength="1" data-from="0.7" d="M76 104h61" />
@@ -88,11 +83,13 @@
                     <text x="168" y="177.5" class="middle good" data-from="6.5">Finished, processed once</text>
                     </g>
                   </svg>
-                  <h4>A sale, step by step</h4>
-                  <p>I designed the shared core behind new lines, SIM swaps and changes of owner. It records each step, and a finished sale is never processed twice.</p>
-                </li>
-                <li>
-                  <svg class="drawing violet" viewBox="0 0 336 210" aria-hidden="true">
+                </div>
+              </details>
+              <details name="built">
+                <summary><h4>Connected systems</h4></summary>
+                <p>I built Laravel services that connect the CRM to billing, order, validation and document systems.</p>
+                <div class="stage">
+                  <svg class="drawing" viewBox="0 0 336 210" aria-hidden="true">
                     <path class="wire" d="M168 105 72 54M168 105 264 54M168 105 72 156M168 105 264 156" />
                     <circle class="pulse" cx="168" cy="105" r="5" style="--x: -96px; --y: -51px; --wait: 0.0s" />
                     <circle class="pulse" cx="168" cy="105" r="5" style="--x: 96px; --y: -51px; --wait: 0.75s" />
@@ -104,11 +101,13 @@
                     <rect class="shade" x="217" y="133" width="104" height="62" rx="13" /><rect class="win" x="212" y="125" width="104" height="62" rx="13" /><path class="icon" transform="translate(264 147)" d="M-6-8h7l5 5V8H-6zM1-8v5h5M-2 2h4" /><text x="264" y="175" class="middle">Documents</text>
                     <rect class="shade" x="137" y="79" width="72" height="68" rx="18" /><rect class="core" x="132" y="71" width="72" height="68" rx="18" /><text x="168" y="111" class="middle light big">CRM</text>
                   </svg>
-                  <h4>Connected systems</h4>
-                  <p>I built Laravel services that connect the CRM to billing, order, validation and document systems.</p>
-                </li>
-                <li>
-                  <svg class="drawing teal" viewBox="0 0 336 210" aria-hidden="true">
+                </div>
+              </details>
+              <details name="built">
+                <summary><h4>Bill payment</h4></summary>
+                <p>Bills for single lines and companies. If a later update fails, the payment is still recorded and flagged.</p>
+                <div class="stage">
+                  <svg class="drawing" viewBox="0 0 336 210" aria-hidden="true">
                     <g transform="translate(0 -12)">
                     <rect class="shade" x="33" y="36" width="280" height="174" rx="14" /><rect class="win" x="28" y="28" width="280" height="174" rx="14" />
                     <text x="48" y="58" class="title">Bills</text>
@@ -123,11 +122,13 @@
                     <g data-from="5.7"><rect class="pill good" x="208" y="122" width="76" height="22" rx="11" /><text x="246" y="137.3" class="middle good">Corrected</text></g>
                     </g>
                   </svg>
-                  <h4>Bill payment</h4>
-                  <p>Bills for single lines and companies. If a later update fails, the payment is still recorded and flagged.</p>
-                </li>
-                <li>
-                  <svg class="drawing plum" viewBox="0 0 336 210" aria-hidden="true">
+                </div>
+              </details>
+              <details name="built">
+                <summary><h4>Approvals and codes</h4></summary>
+                <p>Approvals, documents and one-time codes protect the sensitive actions.</p>
+                <div class="stage">
+                  <svg class="drawing" viewBox="0 0 336 210" aria-hidden="true">
                     <g transform="translate(0 -12)">
                     <g transform="rotate(-5 98 110)"><rect class="shade" x="27" y="66" width="152" height="104" rx="13" /><rect class="win" x="22" y="58" width="152" height="104" rx="13" /><rect class="field" x="36" y="74" width="44" height="52" rx="8" /><circle class="face" cx="58" cy="93" r="8" /><path class="face" d="M43 126c0-22 30-22 30 0z" /><path class="bar-line" d="M94 82h62M94 97h48M94 112h56M36 144h84" /></g>
                     <g data-from="0.8"><circle class="fill good ring" cx="164" cy="64" r="15" /><path class="tick light" d="m158.5 64.55 3.96 3.96 7.26-8.14" /></g>
@@ -140,11 +141,13 @@
                     <g data-from="4.4"><circle class="pill good" cx="252" cy="146" r="19" /><path class="tick good" d="m244.5 146.75 5.4 5.4 9.9-11.1" /><text x="252" y="185" class="middle good">Confirmed</text></g>
                     </g>
                   </svg>
-                  <h4>Approvals and codes</h4>
-                  <p>Approvals, documents and one-time codes protect the sensitive actions.</p>
-                </li>
-                <li>
-                  <svg class="drawing indigo" viewBox="0 0 336 210" aria-hidden="true">
+                </div>
+              </details>
+              <details name="built">
+                <summary><h4>Shops and user access</h4></summary>
+                <p>I built most of the tools that manage shops, staff and what each person is allowed to open.</p>
+                <div class="stage">
+                  <svg class="drawing" viewBox="0 0 336 210" aria-hidden="true">
                     <g transform="translate(0 -12)">
                     <rect class="shade" x="33" y="36" width="280" height="174" rx="14" /><rect class="win" x="28" y="28" width="280" height="174" rx="14" />
                     <circle class="avatar" cx="62" cy="64" r="18" /><circle class="win" cx="62" cy="59" r="6" /><path class="win" d="M51 76c1-12 21-12 22 0a18 18 0 0 1-22 0z" />
@@ -157,70 +160,58 @@
                     <path class="rule" d="M46 164h244" /><text x="48" y="185.5" class="soft">Reports</text><rect class="off" x="256" y="172" width="34" height="19" rx="9.5" /><circle class="knob" cx="265.5" cy="181.5" r="7" />
                     </g>
                   </svg>
-                  <h4>Shops and user access</h4>
-                  <p>I built most of the tools that manage shops, staff and what each person is allowed to open.</p>
-                </li>
-                <li>
-                  <svg class="drawing sea" viewBox="0 0 336 210" aria-hidden="true">
+                </div>
+              </details>
+              <details name="built">
+                <summary><h4>Contracts and documents</h4></summary>
+                <p>I designed the printed contract and built contracts, invoices and receipts in Arabic, English and Kurdish.</p>
+                <div class="stage">
+                  <svg class="drawing" viewBox="0 0 336 210" aria-hidden="true">
                     <g transform="rotate(-9 94 200)"><rect class="shade" x="43" y="36" width="112" height="152" rx="10" /><rect class="win paper" x="38" y="28" width="112" height="152" rx="10" /><text x="94" y="56" class="middle title">عقد</text><path class="bar-line" d="M54 76h80M54 90h80M54 104h56" /></g>
                     <g transform="rotate(9 242 200)"><rect class="shade" x="191" y="36" width="112" height="152" rx="10" /><rect class="win paper" x="186" y="28" width="112" height="152" rx="10" /><text x="242" y="56" class="middle title">پسوڵە</text><path class="bar-line" d="M202 76h80M202 90h80M202 104h56" /></g>
                     <g transform="rotate(0 168 200)"><rect class="shade" x="117" y="36" width="112" height="152" rx="10" /><rect class="win paper" x="112" y="28" width="112" height="152" rx="10" /><text x="168" y="56" class="middle title">Contract</text><path class="bar-line" d="M128 76h80M128 90h80M128 104h56" /><path class="rule" d="M128 158h80" /><path class="sign draw" pathLength="1" data-from="1.4" d="M132 150c8-22 16-22 14-6s10 6 16-5 5 13 13 5 8-5 24-3" /></g>
                     <g data-from="3.2"><circle class="fill good ring" cx="224" cy="170" r="16" /><path class="tick light" d="m218 170.6 4.32 4.32 7.92-8.88" /></g>
                   </svg>
-                  <h4>Contracts and documents</h4>
-                  <p>I designed the printed contract and built contracts, invoices and receipts in Arabic, English and Kurdish.</p>
-                </li>
-              </ul>
-              <p class="note">These are drawings with sample data. The real screens are private.</p>
-              <h4 class="label">More of my work there</h4>
-              <dl class="extra">
-                <div><dt><svg class="blue" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6" /></svg>Reports</dt><dd>Sales, call and case reports. Each person only sees data for their own work location.</dd></div>
-                <div><dt><svg class="violet" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 16.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5z" /></svg>Document capture</dt><dd>Staff take photos of customer documents with the camera, inside the sale itself.</dd></div>
-                <div><dt><svg class="teal" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12v7.5h13V12M10 19.5V15h4v4.5" /></svg>Shop management</dt><dd>Screens for shop profiles, map locations, employees, attendance, shifts and activity charts.</dd></div>
-                <div><dt><svg class="plum" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8M12 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM8.2 14.3a5.4 5.4 0 0 1 0-7.6M15.8 14.3a5.4 5.4 0 0 0 0-7.6M5.4 17a9.2 9.2 0 0 1 0-13M18.6 17a9.2 9.2 0 0 0 0-13" /></svg>Outage alerts</dt><dd>I extended a dashboard that texts staff when network sites go down, with site checks and Excel export.</dd></div>
-                <div><dt><svg class="indigo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4zM4 8l8 4 8-4M12 12v8.5M8 6l8 4" /></svg>Office supplies</dt><dd>I added a supplies feature to the vehicle fleet system, from database tables to screens and export.</dd></div>
-                <div><dt><svg class="sea" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14" /></svg>Java and .NET</dt><dd>I extended a Spring Boot transaction service and fixed approval bugs in an ASP.NET Core document system.</dd></div>
-              </dl>
-              <dl>
-                <div><dt>Design and front end</dt><dd>I use Figma for design, and built most of the transaction screens in Next.js and React from shared components.</dd></div>
-                <div><dt>Documentation and demos</dt><dd>I drew the technical diagrams, wrote the documentation and showed new features to sales and technical teams.</dd></div>
-              </dl>
+                </div>
+              </details>
             </div>
-          </li>
-          <li id="jiasaz">
-            <img class="badge" src="/images/logo-jiasaz.svg" alt="" width="48" height="48" />
-            <div class="role">
-              <h3>Full-Stack Developer</h3>
-              <span class="years">2023 to 2024</span>
-              <p class="where">JIASAZ</p>
-            </div>
-            <p>
-              Client projects: online shops, the EagleExpress shipping platform,
-              an HR system and the IQBooks app. I built shops in several
-              languages and moved older Slim APIs to Laravel. I began as an
-              intern, then worked part-time.
-            </p>
-            <ul class="tags"><li class="laravel">Laravel</li><li class="vue">Vue.js</li><li class="next">Next.js</li></ul>
-          </li>
-          <li id="udemy">
-            <img class="badge" src="/images/logo-udemy.svg" alt="" width="48" height="48" />
-            <div class="role">
-              <h3>Instructor</h3>
-              <span class="years">2021 to now</span>
-              <p class="where">Udemy</p>
-            </div>
-            <p>I made two C++ graphics courses, Modern OpenGL and Raylib. More than 500 students have joined.</p>
-            <ul class="tags"><li class="cpp">C++</li><li class="opengl">OpenGL</li><li class="raylib">Raylib</li></ul>
-          </li>
-          <li id="university">
-            <img class="badge" src="/images/logo-epu.png" alt="" width="48" height="48" />
-            <div class="role">
-              <h3>Bachelor's in Information System Engineering</h3>
-              <span class="years">2020 to 2024</span>
-              <p class="where">Erbil Polytechnic University</p>
-            </div>
-          </li>
-        </ol>
+            <p class="small">These are drawings with sample data. The real screens are private.</p>
+            <dl class="extra">
+              <div><dt>Reports</dt><dd>Sales, call and case reports. Each person only sees data for their own work location.</dd></div>
+              <div><dt>Document capture</dt><dd>Staff take photos of customer documents with the camera, inside the sale itself.</dd></div>
+              <div><dt>Shop management</dt><dd>Screens for shop profiles, map locations, employees, attendance, shifts and activity charts.</dd></div>
+              <div><dt>Outage alerts</dt><dd>I extended a dashboard that texts staff when network sites go down, with site checks and Excel export.</dd></div>
+              <div><dt>Office supplies</dt><dd>I added a supplies feature to the vehicle fleet system, from database tables to screens and export.</dd></div>
+              <div><dt>Java and .NET</dt><dd>I extended a Spring Boot transaction service and fixed approval bugs in an ASP.NET Core document system.</dd></div>
+              <div><dt>Design and front end</dt><dd>I use Figma for design, and built most of the transaction screens in Next.js and React from shared components.</dd></div>
+              <div><dt>Documentation and demos</dt><dd>I drew the technical diagrams, wrote the documentation and showed new features to sales and technical teams.</dd></div>
+            </dl>
+          </div>
+          <ol class="jobs">
+            <li id="jiasaz">
+              <h3>JIASAZ</h3>
+              <p class="job">Full-Stack Developer, 2023 to 2024</p>
+              <p>
+                Client projects: online shops, the EagleExpress shipping
+                platform, an HR system and the IQBooks app. I built shops in
+                several languages and moved older Slim APIs to Laravel. I began
+                as an intern, then worked part-time.
+              </p>
+              <p class="with">Laravel, Vue.js, Next.js</p>
+            </li>
+            <li id="udemy">
+              <h3>Udemy</h3>
+              <p class="job">Instructor, 2021 to now</p>
+              <p>I made two C++ graphics courses, Modern OpenGL and Raylib. More than 500 students have joined.</p>
+              <p class="with">C++, OpenGL, Raylib</p>
+            </li>
+            <li id="university">
+              <h3>Erbil Polytechnic University</h3>
+              <p class="job">2020 to 2024</p>
+              <p>Bachelor's in Information System Engineering</p>
+            </li>
+          </ol>
+        </div>
       </section>
 
       <section id="projects">
@@ -233,13 +224,10 @@
               <p>
                 Paste an error from your app, and see what it means and how to
                 fix it. It's a handbook of more than 470 errors and 90 security
-                checks, free and open source.
+                checks, free and open source. Other developers write it with me
+                now.
               </p>
-              <p>
-                Each error is one small text file, so people can add one without
-                knowing the program. Other developers write it with me now.
-              </p>
-              <ul class="tags"><li class="go">Go</li><li class="javascript">JavaScript</li><li class="wasm">WebAssembly</li></ul>
+              <p class="with">Go, JavaScript, WebAssembly</p>
               <p class="actions">
                 <a class="button primary" href="/projects/oopsdex/">About Oopsdex</a>
                 <a href="https://oopsdex.ultradevx.dev/" target="_blank" rel="noopener">Try it</a>
@@ -248,14 +236,28 @@
           </div>
 
           <div class="project flipped">
-            <div class="gallery">
-              <img src="/images/lendloop-home.jpg" width="1920" height="1200" loading="lazy" alt="LendLoop home page with a board of tools" />
-              <div class="tabs" role="group" aria-label="LendLoop screens">
-                <button type="button" aria-pressed="true" data-image="lendloop-home" data-alt="LendLoop home page with a board of tools">Home</button>
-                <button type="button" aria-pressed="false" data-image="lendloop-tools" data-alt="List of tools that neighbors lend">Tools</button>
-                <button type="button" aria-pressed="false" data-image="lendloop-calendar" data-alt="Calendar for choosing the days to borrow a tool">Booking</button>
-              </div>
+            <div class="picture">
+              <video poster="/images/curled-world-ring.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="The camera looks along a village road and turns up. The road goes on into the sky, to an old city and the next villages">
+                <source src="/videos/curled-world-ring-small.mp4" type="video/mp4" media="(max-width: 44rem)" />
+                <source src="/videos/curled-world-ring.mp4" type="video/mp4" />
+              </video>
             </div>
+            <div class="about">
+              <h3><a href="/projects/walk-the-curled-world/">Walk the Curled World</a></h3>
+              <p>
+                My own 3D open-world game, still in progress. The world is the
+                inside of a ring, so the ground curls up into the sky. You walk,
+                drive and dig through deep snow.
+              </p>
+              <p class="with">Godot, GDScript</p>
+              <p class="actions">
+                <a class="button primary" href="/projects/walk-the-curled-world/">About the game</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="project">
+            <a class="picture" href="/projects/lendloop/" tabindex="-1" aria-hidden="true"><img src="/images/lendloop-home.jpg" width="1920" height="1200" loading="lazy" alt="" /></a>
             <div class="about">
               <h3><a href="/projects/lendloop/">LendLoop</a></h3>
               <p>
@@ -263,11 +265,7 @@
                 dates when someone asks and again when the owner approves, so a
                 tool can't be promised twice.
               </p>
-              <p>
-                Emails go out through signed n8n workflows. If one can't be sent,
-                the app keeps it and tries again.
-              </p>
-              <ul class="tags"><li class="next">Next.js</li><li class="typescript">TypeScript</li><li class="convex">Convex</li><li class="clerk">Clerk</li><li class="n8n">n8n</li><li class="docker">Docker</li></ul>
+              <p class="with">Next.js, TypeScript, Convex, Clerk, n8n, Docker</p>
               <p class="actions">
                 <a class="button primary" href="/projects/lendloop/">About LendLoop</a>
                 <a href="https://lend-loop-beta.vercel.app" target="_blank" rel="noopener">Open the app</a>
@@ -276,95 +274,66 @@
             </div>
           </div>
 
-          <div class="project">
-            <video poster="/images/curled-world-ring.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="The camera looks along a village road and turns up. The road goes on into the sky, to an old city and the next villages">
-              <source src="/videos/curled-world-ring-small.mp4" type="video/mp4" media="(max-width: 44rem)" />
-              <source src="/videos/curled-world-ring.mp4" type="video/mp4" />
-            </video>
-            <div class="about">
-              <h3><a href="/projects/walk-the-curled-world/">Walk the Curled World</a></h3>
-              <p>
-                My own 3D open-world game, still in progress. The world is the
-                inside of a ring, so the ground curls up into the sky.
-              </p>
-              <p>
-                You walk, drive and dig through deep snow, while the time of day,
-                the weather and the seasons change around you.
-              </p>
-              <ul class="tags"><li class="godot">Godot</li><li class="gdscript">GDScript</li></ul>
-              <p class="actions">
-                <a class="button primary" href="/projects/walk-the-curled-world/">About the game</a>
-              </p>
-            </div>
-          </div>
-
-          <h3 class="more-title">More projects</h3>
           <ul class="more">
             <li>
-              <img src="/images/opengl-cubes.jpg" width="1600" height="1000" loading="lazy" alt="" />
-              <h4><a href="/projects/modern-opengl/">Modern OpenGL</a><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></h4>
+              <div class="picture"><img src="/images/opengl-cubes.jpg" width="1600" height="1000" loading="lazy" alt="" /></div>
+              <h3><a href="/projects/modern-opengl/">Modern OpenGL</a></h3>
               <p>My Udemy course about 3D graphics, with the code of every lesson.</p>
-              <ul class="tags"><li class="cpp">C++</li><li class="opengl">OpenGL</li></ul>
             </li>
             <li>
-              <img src="/images/opengl-pyramid.jpg" width="900" height="563" loading="lazy" alt="" />
-              <h4><a href="/projects/modern-opengl/#starter-kit">OpenGL Cross-Platform</a><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></h4>
+              <div class="picture"><img src="/images/opengl-pyramid.jpg" width="900" height="563" loading="lazy" alt="" /></div>
+              <h3><a href="/projects/modern-opengl/#starter-kit">OpenGL Cross-Platform</a></h3>
               <p>A starter kit that builds the same OpenGL project on Windows, Linux and macOS.</p>
-              <ul class="tags"><li class="cpp">C++</li><li class="cmake">CMake</li></ul>
             </li>
             <li>
-              <img src="/images/raylib-card.jpg" width="1600" height="1000" loading="lazy" alt="" />
-              <h4><a href="/projects/raylib/">Learn Raylib</a><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></h4>
+              <div class="picture"><img src="/images/raylib-card.jpg" width="1600" height="1000" loading="lazy" alt="" /></div>
+              <h3><a href="/projects/raylib/">Learn Raylib</a></h3>
               <p>My C++ course for beginners, from a rectangle to a finished app.</p>
-              <ul class="tags"><li class="cpp">C++</li><li class="raylib">Raylib</li></ul>
             </li>
           </ul>
         </div>
       </section>
 
-      <section id="teaching" class="wrap teaching">
-        <div class="demo">
-          <canvas id="teapot" aria-hidden="true"></canvas>
-          <div class="controls">
-            <div class="tabs" role="group" aria-label="Steps of drawing the teapot">
-              <button type="button" aria-pressed="false" data-step="points">Points</button>
-              <button type="button" aria-pressed="false" data-step="triangles">Triangles</button>
-              <button type="button" aria-pressed="true" data-step="light">Light</button>
-            </div>
-            <div class="detail">
-              <label for="detail">Detail</label>
-              <output id="triangles" for="detail"></output>
-              <input id="detail" type="range" min="2" max="10" value="6" />
+      <section id="teaching" class="paper">
+        <div class="wrap section teaching">
+          <div class="demo">
+            <div class="picture"><canvas id="teapot" aria-hidden="true"></canvas></div>
+            <div class="controls">
+              <div class="tabs" role="group" aria-label="Steps of drawing the teapot">
+                <button type="button" aria-pressed="false" data-step="points">Points</button>
+                <button type="button" aria-pressed="false" data-step="triangles">Triangles</button>
+                <button type="button" aria-pressed="true" data-step="light">Light</button>
+              </div>
+              <div class="detail">
+                <label for="detail">Detail</label>
+                <output id="triangles" for="detail"></output>
+                <input id="detail" type="range" min="2" max="10" value="6" />
+              </div>
             </div>
           </div>
-        </div>
-        <div class="about">
-          <h2>I teach graphics, one triangle at a time</h2>
-          <p>
-            A 3D shape starts as points. Join them into triangles, add light, and
-            it looks solid.
-            <span class="needs-3d">The teapot is a famous test model: try the steps, move the slider, and drag it to turn it.</span>
-          </p>
-          <ul class="numbers">
-            <li><strong>500+</strong>students on Udemy</li>
-            <li><strong>100+</strong>lectures on OpenGL</li>
-            <li><strong>2</strong>courses since 2021</li>
-          </ul>
-          <ul class="courses">
-            <li>
-              <svg aria-hidden="true"><use href="/images/logos.svg#opengl" /></svg>
-              <h3><a href="https://www.udemy.com/course/modern-opengl/" target="_blank" rel="noopener">Modern OpenGL</a></h3>
-              <p>3D graphics with C++</p>
-              <p class="rating"><span class="stars" style="--rating: 4" aria-hidden="true">★★★★★</span> 4 out of 5</p>
-            </li>
-            <li>
-              <svg aria-hidden="true"><use href="/images/logos.svg#raylib" /></svg>
-              <h3><a href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/" target="_blank" rel="noopener">Raylib</a></h3>
-              <p>A fast and easy graphics library</p>
-              <p class="rating"><span class="stars" style="--rating: 4.5" aria-hidden="true">★★★★★</span> 4.5 out of 5</p>
-            </li>
-          </ul>
-          <p>See what you build in <a href="/projects/modern-opengl/">Modern OpenGL</a> and in <a href="/projects/raylib/">Raylib</a>.</p>
+          <div class="about">
+            <h2>I teach graphics, one triangle at a time</h2>
+            <p>
+              A 3D shape starts as points. Join them into triangles, add light, and
+              it looks solid.
+              <span class="needs-3d">The teapot is a famous test model: try the steps, move the slider, and drag it to turn it.</span>
+            </p>
+            <p>
+              More than 500 students have joined my two courses on Udemy. The one
+              about OpenGL has more than 100 lectures.
+            </p>
+            <ul class="courses">
+              <li>
+                <h3><a href="https://www.udemy.com/course/modern-opengl/" target="_blank" rel="noopener">Modern OpenGL</a></h3>
+                <p>3D graphics with C++, 4 out of 5 stars</p>
+              </li>
+              <li>
+                <h3><a href="https://www.udemy.com/course/learn-raylib-c-fast-and-easy-graphics-library/" target="_blank" rel="noopener">Raylib</a></h3>
+                <p>A fast and easy graphics library, 4.5 out of 5 stars</p>
+              </li>
+            </ul>
+            <p>See what you build in <a href="/projects/modern-opengl/">Modern OpenGL</a> and in <a href="/projects/raylib/">Raylib</a>.</p>
+          </div>
         </div>
       </section>
 
@@ -415,11 +384,7 @@
             </li>
             <li>
               <h3>Tools and other languages</h3>
-              <p>
-                I ship with Git and GitLab, know basic Docker, and automate with n8n. For
-                other jobs I pick the language that fits, such as Go for oopsdex
-                and C++ with CMake for graphics.
-              </p>
+              <p>I ship with Git and GitLab, know basic Docker, and automate with n8n. For other jobs I pick the language that fits, such as Go for oopsdex and C++ with CMake for graphics.</p>
               <ul class="logos">
                 <li><svg aria-hidden="true"><use href="/images/logos.svg#git" /></svg>Git</li>
                 <li><svg aria-hidden="true"><use href="/images/logos.svg#gitlab" /></svg>GitLab</li>
@@ -433,11 +398,7 @@
             </li>
             <li>
               <h3>Working with people</h3>
-              <p>
-                I write technical documentation, show new features to sales and
-                technical teams, work directly with vendors, and teach 500+
-                students on Udemy.
-              </p>
+              <p>I write technical documentation, show new features to sales and technical teams, work directly with vendors, and teach 500+ students on Udemy.</p>
               <ul class="logos">
                 <li>Kurdish <span>native</span></li>
                 <li>English <span>professional</span></li>
