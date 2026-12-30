@@ -79,6 +79,18 @@ figcaption { margin-top: 0.875rem; color: var(--muted); font-size: 0.9375rem; li
 .row > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .row img { aspect-ratio: 16 / 10; object-fit: cover; }
 
+/* Long Climb: four pictures on top of each other, from the start underground up to space */
+.tower li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 10fr); align-items: center; gap: 0.75rem var(--gap); }
+/* One pixel over each other, so no thin line shows between two pictures */
+.tower li + li { margin-top: -1px; }
+[data-theme="dark"] .tower li img { outline: 0; border: clamp(0.375rem, 0.7vw, 0.625rem) solid #e9e7e1; }
+.tower h3 { margin-bottom: 0.5rem; }
+.tower li img { aspect-ratio: 16 / 5; border-radius: 0; object-fit: cover; }
+.tower li:first-child img { border-radius: var(--big-corner) var(--corner) 0 0; }
+.tower li:last-child img { border-radius: 0 0 var(--corner) var(--corner); }
+.tower figcaption { margin-left: calc((100% - var(--gap)) * 3 / 13 + var(--gap)); }
+.text figure { margin-top: 0.75rem; }
+
 /* Raylib: the finished app on both sides of the text, in its dark and in its light mode */
 .player > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
 .player .intro { order: 1; }
@@ -108,4 +120,8 @@ figcaption { margin-top: 0.875rem; color: var(--muted); font-size: 0.9375rem; li
   .next-project { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .row > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .row img:first-child { grid-column: 1 / -1; }
+  .tower li { grid-template-columns: minmax(0, 1fr); }
+  .tower li + li { margin-top: 1.75rem; }
+  .tower li img { aspect-ratio: 2; }
+  .tower figcaption { margin-left: 0; }
 }
