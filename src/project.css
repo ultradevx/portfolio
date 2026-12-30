@@ -23,8 +23,17 @@
 figcaption { margin-top: 0.875rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
 /* The logos keep their colors in both looks */
-.part > .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); }
-.text > .logos { max-width: 24rem; }
+.about-files { color: var(--muted); }
+.group { margin-top: clamp(2.5rem, 5vw, 4rem); }
+h2 + .group { margin-top: 0; }
+.group h3 { margin-bottom: 0.5rem; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.group > p { max-width: 38rem; }
+.group > .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); margin-top: 1.5rem; }
+.group > .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.group > .mixed { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mixed > .wide { grid-column: span 2; }
+/* As high as the squares next to them */
+.group .mixed img { height: clamp(10rem, 17vw, 15rem); object-fit: cover; }
 [data-theme] .logos img[src] { outline: none; border: 0.125rem solid var(--line); filter: none; }
 .logos figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
 .logos .files { display: flex; gap: 1rem; font-weight: 600; }
@@ -118,6 +127,8 @@ figcaption { margin-top: 0.875rem; color: var(--muted); font-size: 0.9375rem; li
   .player > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .player .intro { order: 0; grid-column: 1 / -1; }
   .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .group > :is(.three, .mixed) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .group .mixed img { height: auto; }
   .part > :not(h2, .text) { margin-top: 0.75rem; }
   .ring { max-width: 24rem; margin-inline: auto; }
 }

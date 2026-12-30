@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Oopsdex</title><defs>
+<clipPath id="l"><path d="M40 210L268 232V430H40z"/></clipPath><clipPath id="q"><path d="M272 262L476 232V430H272z"/></clipPath>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><g transform="translate(336 14) rotate(8) scale(.94)"><path d="M58 0L4 92H44L26 168L104 66H62L88 0z" fill="#000" stroke="#000" stroke-width="38" stroke-linejoin="round"/></g></mask></defs>
+<g mask="url(#cut)"><path d="M162.56 90H349.44C447.42 90 504 146.58 504 244.56V347.44C504 445.42 447.42 502 349.44 502H162.56C64.58 502 8 445.42 8 347.44V244.56C8 146.58 64.58 90 162.56 90z" fill="#b3261a"/><path d="M162.56 66H349.44C447.42 66 504 122.58 504 220.56V323.44C504 421.42 447.42 478 349.44 478H162.56C64.58 478 8 421.42 8 323.44V220.56C8 122.58 64.58 66 162.56 66z" fill="#ff4a36"/>
+<path d="M158.72 98H353.28C428.54 98 472 141.46 472 216.72V327.28C472 402.54 428.54 446 353.28 446H158.72C83.46 446 40 402.54 40 327.28V216.72C40 141.46 83.46 98 158.72 98z" fill="#16171d"/></g>
+<g clip-path="url(#l)"><path fill-rule="evenodd" fill="#fff" d="M69 268a95 95 0 1 0 190 0a95 95 0 1 0 -190 0zM138 272a52 52 0 1 0 104 0a52 52 0 1 0 -104 0z"/><circle cx="209" cy="252" r="17" fill="#fff"/></g>
+<g clip-path="url(#q)"><path fill-rule="evenodd" fill="#fff" d="M287 288a71 71 0 1 0 142 0a71 71 0 1 0 -142 0zM336 292a39 39 0 1 0 78 0a39 39 0 1 0 -78 0z"/><circle cx="389" cy="277" r="13" fill="#fff"/></g>
+<path d="M234 402Q288 418 322 378" fill="none" stroke="#fff" stroke-width="21" stroke-linecap="round"/>
+<g transform="translate(336 14) rotate(8) scale(.94)"><path d="M58 0L4 92H44L26 168L104 66H62L88 0z" fill="#ffcb2e" stroke="#ffcb2e" stroke-width="10" stroke-linejoin="round"/></g></svg>
