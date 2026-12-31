@@ -437,6 +437,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The scene between the looks, see scene.ts */
 .scene { position: fixed; inset: 0; z-index: 10; overflow: clip; }
+.scene .front { z-index: 1; }
+.scene.over svg { z-index: 2; }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scene svg { position: absolute; left: 0; top: 0; width: 300px; height: 480px; overflow: visible; transform-origin: 0 0; will-change: transform; }
 .scene :is(.front, .eyes) { fill: #ffffff; }

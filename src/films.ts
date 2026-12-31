@@ -4,6 +4,7 @@ import { clamp, part, smooth, slowDown, speedUp, spring, mix, chance } from "./s
 export type Box = { x: number; y: number; big: number };
 export type Stage = {
   draw: CanvasRenderingContext2D;
+  front: CanvasRenderingContext2D; // lies over the logo
   width: number;
   height: number;
   night: boolean;
@@ -13,7 +14,7 @@ export type Stage = {
   after: () => Box | null;
   put: (which: "old" | "new", box: Box, turn?: number, visible?: number) => void;
 };
-export type Film = { length: number; change: number; make: (stage: Stage) => (now: number) => void };
+export type Film = { length: number; change: number; old?: boolean; make: (stage: Stage) => (now: number) => void };
 
 const TAU = Math.PI * 2;
 type Shade = [number, number, number];
@@ -24,9 +25,10 @@ const between = (a: Box, b: Box, p: number): Box => ({ x: mix(a.x, b.x, p), y: m
 const turnAround = (p: number) => (p < 0.5 ? 2 * p ** 2 : 1 - (2 - 2 * p) ** 2 / 2);
 
 // The logo flies from here to its place on the page
-function land({ after, put, night, size }: Stage, from: Box, flies: number) {
+export function land({ after, put, night, size }: Stage, from: Box, flies: number) {
   const goal = after();
   const p = smooth(flies);
+  document.querySelector(".scene")?.classList.add("over");
   if (goal) {
     const box = between(from, goal, p);
     put("new", { ...box, y: box.y - Math.sin(p * Math.PI) * size * 0.3 });
@@ -418,9 +420,11 @@ export function show(film: Film, night: boolean, change: () => void, done: () =>
   const scene = document.createElement("div");
   scene.className = "scene";
   scene.setAttribute("aria-hidden", "true");
-  scene.innerHTML = `<canvas width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}"></canvas><svg class="${night ? "day" : "night"}" viewBox="0 0 300 480">${LOGO}</svg><svg class="${night ? "night" : "day"}" viewBox="0 0 300 480">${LOGO}</svg>`;
+  scene.innerHTML = `<canvas width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}"></canvas><canvas class="front" width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}"></canvas><svg class="${night ? "day" : "night"}" viewBox="0 0 300 480">${LOGO}</svg><svg class="${night ? "night" : "day"}" viewBox="0 0 300 480">${LOGO}</svg>`;
   const draw = scene.querySelector("canvas")!.getContext("2d")!;
   draw.scale(sharp, sharp);
+  const front = scene.querySelector<HTMLCanvasElement>(".front")!.getContext("2d")!;
+  front.scale(sharp, sharp);
   const [old, next] = scene.querySelectorAll("svg");
   old.style.opacity = next.style.opacity = "0";
 
@@ -431,7 +435,7 @@ export function show(film: Film, night: boolean, change: () => void, done: () =>
   }
   let real = false;
   const stage: Stage = {
-    draw, width, height, night, size: Math.min(width * 0.19, height * 0.17), before: look(), after: () => (real ? look() : null),
+    draw, front, width, height, night, size: Math.min(width * 0.19, height * 0.17), before: look(), after: () => (real ? look() : null),
     put(which, { x, y, big }, turn = 0, visible = 1) {
       const badge = which === "old" ? old : next;
       const scale = big / 122;
@@ -446,7 +450,9 @@ export function show(film: Film, night: boolean, change: () => void, done: () =>
   function changePage() {
     changed = true;
     root.classList.add("behind-scene");
+    scene.style.pointerEvents = "none";
     change();
+    scene.style.pointerEvents = "";
     real = Boolean(look());
     root.classList.toggle("logo-comes", real);
   }
@@ -456,7 +462,7 @@ export function show(film: Film, night: boolean, change: () => void, done: () =>
     if (now >= film.change && !changed) changePage();
     if (now >= film.length) return end();
     paint(now);
-    if (stage.before && film !== flight) root.classList.add("logo-comes");
+    if (stage.before && film !== flight && film.old !== false) root.classList.add("logo-comes");
     frame = requestAnimationFrame(next);
   });
   function end() {
