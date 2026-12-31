@@ -193,7 +193,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero h1 { display: grid; justify-items: start; }
 .hero h1 > span { grid-area: 1 / 1; }
 .hero p.day, .hero p.night { grid-area: 2 / 1; }
-[data-theme="dark"] .day, [data-theme="light"] .night { visibility: hidden; }
+[data-theme="dark"] .hero .day, [data-theme="light"] .hero .night { visibility: hidden; }
 [data-hello="tea"] .still, html:not([data-hello="tea"]) .tea { display: none; }
 .hero .actions { max-width: none; }
 /* The desk goes over the edge of the text column, as far as the window has space for it */
@@ -443,7 +443,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
 /* The light under the logo comes when the logo lands */
 :is(.behind-scene, .lit)[data-theme="dark"] .signal { animation: none; }
-.behind-scene .beam { animation: beam 0.4s 1.3s both; }
+.behind-scene .beam { animation: beam 0.4s 3.03s both; }
 @keyframes beam { from { opacity: 0; } }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
