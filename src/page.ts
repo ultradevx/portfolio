@@ -5,6 +5,7 @@ import "@fontsource/bevan/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { showReached, startMotion } from "./motion";
+import { play } from "./scene";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
@@ -32,6 +33,7 @@ addEventListener("click", async ({ target, clientX, clientY }) => {
   document.elementFromPoint(clientX, clientY)?.dispatchEvent(click);
 });
 
+let playing = false;
 // The other look opens from the button. A browser that can't do that only changes it.
 const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
@@ -47,6 +49,7 @@ switcher.addEventListener("click", async () => {
   if (reducedMotion.matches || !document.startViewTransition) return change();
   // The page must not wait for the headings of the other look while it changes
   await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em Bevan');
+  if (idea === "scene") return playing || (playing = true, play(!isClassic(), change, () => (playing = false)));
   root.dataset.switch = idea;
   const rises = !isClassic();
   animateChange("changing", change);
@@ -84,12 +87,12 @@ function skyline(top: number, high: number) {
 }
 
 // Only for choosing: each button changes the look in its own way
-let idea = "film";
+let idea = "scene";
 const ideas = document.createElement("div");
 ideas.className = "ideas";
-for (const [i, name] of ["film", "city", "light"].entries()) {
+for (const name of ["scene", "city", "film"]) {
   const button = document.createElement("button");
-  button.textContent = `${i + 1} ${{ film: "Film", city: "City", light: "Light" }[name]}`;
+  button.textContent = `${{ scene: "New", city: "City", film: "Film" }[name]}`;
   button.onclick = () => { idea = name; switcher.click(); };
   ideas.append(button);
 }
