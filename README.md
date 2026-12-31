@@ -29,7 +29,7 @@ Copy a folder in `projects`, and change its text, title and description. Then ad
 
 ## The two looks
 
-Both have the same text and the same sizes, so nothing jumps when you change the look. The colors, the fonts and the corners of both are at the top of `src/style.css`. `FILM` in `src/scenes.ts` paints the 3D scenes in black and white. The city is one drawing in two times: `public/images/city-classic.svg` and `city-modern.svg`, with every building at the same place.
+Both have the same sizes, so nothing jumps when you change the look. Only the first words are different: the classic look is the night, and the modern one is the day. There are two pairs of them, and each visit shows the other one. The colors, the fonts and the corners of both are at the top of `src/style.css`. `FILM` in `src/scenes.ts` paints the 3D scenes in black and white. The city is one drawing in two times: `public/images/city-classic.svg` and `city-modern.svg`, with every building at the same place.
 
 The Quran recordings in `public/audio` are recited by Aaqib Azeez, from Wikimedia Commons: surah [100](https://commons.wikimedia.org/wiki/File:Chapter_100,_Al-Adiyat_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3), [101](https://commons.wikimedia.org/wiki/File:Chapter_101,_Al-Qaria_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3) and [102](https://commons.wikimedia.org/wiki/File:Chapter_102,_At-Takathur_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3). They are free to use (CC0). Here they are smaller, in mono with 96 kbit/s.
 
