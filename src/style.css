@@ -445,6 +445,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .night .disc { fill: #0a0b0d; stroke: #ecebe5; }
 .night .outline { fill: transparent; }
 .night .string { display: none; }
+.scene.day .string { display: inline; }
 .behind-scene * { transition: none !important; }
 .logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
 :is(.behind-scene, .lit)[data-theme="dark"] .signal { animation: none; }
