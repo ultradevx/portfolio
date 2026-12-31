@@ -442,9 +442,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .scene :is(.front, .eyes) { fill: #ffffff; }
 .scene .disc { fill: #ffffff; stroke: #16171d; }
 .scene .outline { fill: #16171d; }
+.scene .string { display: inline; }
 .night .disc { fill: #0a0b0d; stroke: #ecebe5; }
 .night .outline { fill: transparent; }
-.night .string { display: none; }
+.scene:is(.night) .string, .scene .night .string { display: none; }
 .scene.day .string { display: inline; }
 .behind-scene * { transition: none !important; }
 .logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
@@ -453,8 +454,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes beam { from { opacity: 0; } }
 
 /* Only for choosing */
-.ideas { position: fixed; z-index: 5; left: 50%; bottom: 1.25rem; translate: -50%; display: flex; gap: 0.5rem; padding: 0.5rem; border: 0.125rem solid var(--ink); background: var(--raised); font-weight: 600; white-space: nowrap; }
-.ideas button { min-width: 3rem; min-height: 2.75rem; padding: 0 0.875rem; border: 0; background: var(--ink); color: var(--page); }
+.ideas { position: fixed; z-index: 5; left: 50%; bottom: 1.25rem; translate: -50%; display: flex; gap: 0.25rem; padding: 0.375rem; border: 0.125rem solid var(--ink); background: var(--raised); font-weight: 600; white-space: nowrap; }
+.ideas button { font-size: min(1rem, 3.6vw); min-height: 2.75rem; padding: 0 0.875rem; border: 0; background: var(--ink); color: var(--page); }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
 .going .bar { view-transition-name: bar; }

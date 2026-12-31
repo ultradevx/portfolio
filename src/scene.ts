@@ -13,17 +13,17 @@ type Colors = { sky: [string, string]; layers: string[]; window: string };
 const NIGHT: Colors = { sky: ["#0a0b0d", "#30333a"], layers: ["#1f2126", "#141519", "#08090b"], window: "#f4f1e6" };
 const DAY: Colors = { sky: ["#ffffff", "#eceef3"], layers: ["#dfe2e8", "#c6cad3", "#a9adb8"], window: "#ffffff" };
 
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
+export const clamp = (value: number) => Math.min(1, Math.max(0, value));
 // How far a movement is that begins and ends at these times
-const part = (now: number, from: number, to: number) => clamp((now - from) / (to - from));
-const smooth = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
-const slowDown = (p: number) => 1 - (1 - p) ** 3;
-const speedUp = (p: number) => p ** 3;
+export const part = (now: number, from: number, to: number) => clamp((now - from) / (to - from));
+export const smooth = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
+export const slowDown = (p: number) => 1 - (1 - p) ** 3;
+export const speedUp = (p: number) => p ** 3;
 // Goes a bit too far and comes back
-const spring = (p: number, more = 1.7) => 1 + (more + 1) * (p - 1) ** 3 + more * (p - 1) ** 2;
-const mix = (from: number, to: number, p: number) => from + (to - from) * p;
+export const spring = (p: number, more = 1.7) => 1 + (more + 1) * (p - 1) ** 3 + more * (p - 1) ** 2;
+export const mix = (from: number, to: number, p: number) => from + (to - from) * p;
 // The same "random" numbers each time, so that the scene always looks good
-const chance = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+export const chance = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 
 function build(width: number, height: number, night: boolean) {
   const houses: House[] = [];
