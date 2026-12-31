@@ -412,10 +412,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rise { transition: opacity 0.8s var(--smooth), translate 0.8s var(--smooth); }
 .unseen { opacity: 0; translate: 0 1.25rem; }
 
-/* The night is a city that rises over the page, see page.ts. For the day it lies on top and goes down. */
-:is(.changing, .going) * { transition: none !important; }
-.changing::view-transition-old(root), .changing::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-.changing[data-theme="light"]::view-transition-old(root) { z-index: 1; }
+/* The film between the two looks, see world.ts */
+.scene { position: fixed; inset: 0; z-index: 10; overflow: clip; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene svg { position: absolute; left: 0; top: 0; width: 300px; height: 480px; overflow: visible; transform-origin: 0 0; will-change: transform; }
+.scene :is(.front, .eyes) { fill: #ffffff; }
+.scene .day .disc { fill: #ffffff; stroke: #16171d; }
+.scene .day .outline { fill: #16171d; }
+.scene .day .string { display: inline; }
+.scene .night .disc { fill: #0a0b0d; stroke: #ecebe5; }
+.scene .night .outline { fill: transparent; }
+.scene .night .string { display: none; }
+:is(.behind-scene, .going) * { transition: none !important; }
+.logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
+/* The light under the logo comes when the logo lands */
+:is(.behind-scene, .lit)[data-theme="dark"] .signal { animation: none; }
+.behind-scene .beam { animation: beam 0.4s 1.3s both; }
+@keyframes beam { from { opacity: 0; } }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
 .going .bar { view-transition-name: bar; }
@@ -455,9 +468,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .top { flex-wrap: wrap; gap: 0 0.5rem; padding-block: 0.75rem 0; }
   .name { gap: 0.5em; margin-right: auto; font-size: clamp(1rem, 4.9vw, 1.25rem); }
   .name svg { height: 2em; }
-  .top .icon-button { margin-left: 0; }
+  /* This row stays when you scroll, so the button for the look is in it */
+  .top .icon-button { order: 2; min-width: 2.5rem; margin-left: 0; padding-inline: 0; }
   .cv { gap: 0.25rem; padding-inline: 0.625rem; }
-  .top nav { order: 1; justify-content: space-between; gap: 0.5rem; width: 100%; margin: 0; font-size: 0.9375rem; white-space: nowrap; }
+  .top nav { order: 1; justify-content: space-between; gap: 0.25rem; flex: 1 1 calc(100% - 3rem); min-width: 0; margin: 0; font-size: clamp(0.875rem, 3.6vw, 0.9375rem); white-space: nowrap; }
   .top nav > a, .menu button { padding-block: 0.625rem; }
   .menu { position: static; }
   .menu ul { top: 100%; left: 0; }
@@ -480,10 +494,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .end { font-size: 0.9375rem; }
 }
 
+@media (max-width: 24rem) {
+  .menu .arrow { display: none; }
+}
 /* On very small phones the logo would push the theme button to a new line */
 @media (max-width: 22rem) {
   .name svg { display: none; }
-  .top nav { gap: 0.25rem; font-size: 0.875rem; }
+  .top nav { font-size: 0.8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
