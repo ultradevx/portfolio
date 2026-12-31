@@ -9,7 +9,7 @@ import { showWorld } from "./world";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
-onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#0a0b0d" : "#ffffff"));
+onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1b1c21" : "#eceef3"));
 
 // Jumps to a part of the page with an animation from style.css
 let latest: ViewTransition | undefined;

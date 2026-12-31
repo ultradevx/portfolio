@@ -7,7 +7,7 @@
     <meta property="og:url" content="{{address}}" />
     <meta property="og:image" content="{{picture}}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1a1b1f" />
+    <meta name="theme-color" content="#1b1c21" />
     <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png?v=2" type="image/png" sizes="48x48" />
     <link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96" />
@@ -36,4 +36,8 @@
     <script>
       const saved = localStorage.getItem("theme");
       if (saved) document.documentElement.dataset.theme = saved;
+      // Each visit says hello with the other words
+      const hello = localStorage.getItem("hello") === "still" ? "tea" : "still";
+      document.documentElement.dataset.hello = hello;
+      if (document.querySelector("link[rel=canonical]").href.endsWith("dev/")) localStorage.setItem("hello", hello);
     </script>
