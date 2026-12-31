@@ -5,22 +5,21 @@ import "@fontsource/bevan/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { showReached, startMotion } from "./motion";
-import { skyline } from "./skyline";
+import { showWorld } from "./world";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
 onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#0a0b0d" : "#ffffff"));
 
-// Changes the page with an animation from style.css
+// Jumps to a part of the page with an animation from style.css
 let latest: ViewTransition | undefined;
-function animateChange(name: "changing" | "going", change: () => void) {
-  root.classList.remove("changing", "going");
-  root.classList.add(name);
+function animateJump(change: () => void) {
+  root.classList.add("going");
   const transition = (latest = document.startViewTransition(change));
   transition.ready.catch(() => {});
   transition.finished.finally(() => {
     if (transition !== latest) return;
-    root.classList.remove(name);
+    root.classList.remove("going");
     latest = undefined;
   });
 }
@@ -33,8 +32,8 @@ addEventListener("click", async ({ target, clientX, clientY }) => {
   document.elementFromPoint(clientX, clientY)?.dispatchEvent(click);
 });
 
-// The night comes as a city that rises over the page, and it goes down again for the day.
-// A browser that can't do that only changes the look.
+// The button for the other look starts a little film
+let playing = false;
 const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
 switcher.addEventListener("click", async () => {
@@ -46,20 +45,12 @@ switcher.addEventListener("click", async () => {
     localStorage.setItem("theme", root.dataset.theme);
     if (scrollY) scrollBy({ top: reading.getBoundingClientRect().top - top, behavior: "instant" });
   };
-  if (reducedMotion.matches || !document.startViewTransition) return change();
+  if (reducedMotion.matches) return change();
+  if (playing) return;
+  playing = true;
   // The page must not wait for the headings of the other look while it changes
   await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em Bevan');
-  const night = !isClassic();
-  animateChange("changing", change);
-  // Somebody who clicks again right away ends it before it starts
-  if (!(await latest!.ready.then(() => true, () => false))) return;
-  const high = Math.min(innerHeight * 0.4, 340);
-  const below = skyline(innerHeight + 2, high);
-  const above = skyline(-high - 2, high);
-  root.animate({ clipPath: night ? [below, above] : [above, below] }, {
-    duration: 1300, easing: "cubic-bezier(0.45, 0, 0.35, 1)", fill: "both",
-    pseudoElement: `::view-transition-${night ? "new" : "old"}(root)`,
-  });
+  showWorld(!isClassic(), change, () => { playing = false; });
 });
 
 startMotion();
@@ -97,7 +88,7 @@ find(".bar").addEventListener("click", (event) => {
   event.preventDefault();
   const way = Math.sign(part.getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop));
   root.style.setProperty("--way", String(way));
-  animateChange("going", () => {
+  animateJump(() => {
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     part.scrollIntoView({ behavior: "instant" });
     showReached();
