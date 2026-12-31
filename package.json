@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/bevan": "^6.0.2",
     "@fontsource/league-spartan": "^6.0.2",
     "three": "^0.187.0"
   },

@@ -1,14 +1,15 @@
 // What every page needs: the look, the top bar, the videos and the contact part
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/league-spartan/latin-800.css";
-import "@fontsource/abril-fatface/latin-400.css";
+import "@fontsource/bevan/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { showReached, startMotion } from "./motion";
+import { skyline } from "./skyline";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
-onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1a1b1f" : "#ffffff"));
+onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#0a0b0d" : "#ffffff"));
 
 // Changes the page with an animation from style.css
 let latest: ViewTransition | undefined;
@@ -32,7 +33,8 @@ addEventListener("click", async ({ target, clientX, clientY }) => {
   document.elementFromPoint(clientX, clientY)?.dispatchEvent(click);
 });
 
-// The other look opens from the button. A browser that can't do that only changes it.
+// The night comes as a city that rises over the page, and it goes down again for the day.
+// A browser that can't do that only changes the look.
 const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
 switcher.addEventListener("click", async () => {
@@ -46,10 +48,18 @@ switcher.addEventListener("click", async () => {
   };
   if (reducedMotion.matches || !document.startViewTransition) return change();
   // The page must not wait for the headings of the other look while it changes
-  await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em "Abril Fatface"');
-  const { left, top, width, height } = switcher.getBoundingClientRect();
-  root.style.setProperty("--from", `${left + width / 2}px ${top + height / 2}px`);
+  await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em Bevan');
+  const night = !isClassic();
   animateChange("changing", change);
+  // Somebody who clicks again right away ends it before it starts
+  if (!(await latest!.ready.then(() => true, () => false))) return;
+  const high = Math.min(innerHeight * 0.4, 340);
+  const below = skyline(innerHeight + 2, high);
+  const above = skyline(-high - 2, high);
+  root.animate({ clipPath: night ? [below, above] : [above, below] }, {
+    duration: 1300, easing: "cubic-bezier(0.45, 0, 0.35, 1)", fill: "both",
+    pseudoElement: `::view-transition-${night ? "new" : "old"}(root)`,
+  });
 });
 
 startMotion();
