@@ -214,14 +214,22 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
     return { x: box.left + box.width / 2, y: box.top + box.height / 2, big: box.width / 2 / (124.5 / 122) };
   }
   let real = false;
+  const size = Math.min(width * 0.19, height * 0.17), seen = look();
+  // A browser draws each logo once, and then it only moves that picture. So it has the largest size that it gets
+  // in the film, because a small picture isn't sharp when it grows.
+  const full = Math.max(size, seen?.big ?? 0) / 122;
+  for (const badge of [old, next]) {
+    badge.style.width = `${300 * full}px`;
+    badge.style.height = `${480 * full}px`;
+  }
   const stage: Stage = {
-    draw, width, height, night, sharp, size: Math.min(width * 0.19, height * 0.17), before: look(), after: () => (real ? look() : null),
+    draw, width, height, night, sharp, size, before: seen, after: () => (real ? look() : null),
     put(which, { x, y, big }, turn = 0, visible = 1) {
       const badge = which === "old" ? old : next;
-      const scale = big / 122;
+      const scale = big / 122 / full;
       badge.style.opacity = String(visible);
       // It turns around the middle of the disc
-      badge.style.transform = `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${scale}) translate(-150px, -130px)`;
+      badge.style.transform = `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${scale}) translate(${-150 * full}px, ${-130 * full}px)`;
     },
     cut(line) {
       const far = 2 * (width + height);
