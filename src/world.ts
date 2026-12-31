@@ -163,13 +163,15 @@ const LOGO = `<path class="string" d="M150 252v11m-7 0h14l-7-11zM150 263c-14 60 
 
 // Shows the film and calls change when the page is hidden behind it. A click ends it at once.
 export function showWorld(night: boolean, change: () => void, done: () => void) {
-  const width = innerWidth, height = innerHeight;
+  // On a phone the film also fills the place behind the bar at the bottom, which is not a part of innerHeight
+  const phone = matchMedia("(pointer: coarse)").matches;
+  const width = innerWidth, height = phone ? Math.min(innerHeight + 130, Math.max(innerHeight, screen.height)) : innerHeight;
   const sharp = Math.min(devicePixelRatio, 2);
   const root = document.documentElement;
   const scene = document.createElement("div");
   scene.className = "scene";
   scene.setAttribute("aria-hidden", "true");
-  scene.innerHTML = `<canvas width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}"></canvas><svg class="${night ? "day" : "night"}" viewBox="0 0 300 480">${LOGO}</svg><svg class="${night ? "night" : "day"}" viewBox="0 0 300 480">${LOGO}</svg>`;
+  scene.innerHTML = `<canvas width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}" style="width: ${width}px; height: ${height}px"></canvas><svg class="${night ? "day" : "night"}" viewBox="0 0 300 480">${LOGO}</svg><svg class="${night ? "night" : "day"}" viewBox="0 0 300 480">${LOGO}</svg>`;
   const draw = scene.querySelector("canvas")!.getContext("2d")!;
   draw.scale(sharp, sharp);
   const [old, next] = scene.querySelectorAll("svg");
@@ -193,7 +195,24 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
     },
   };
   const paint = makeWorld(stage);
+  // On a phone the film lies where you are on the page, and it never makes the page longer
+  function cover() {
+    if (!phone) return;
+    scene.style.top = `${scrollY}px`;
+    scene.style.height = "0";
+    scene.style.height = `${Math.min(height, root.scrollHeight - scrollY)}px`;
+  }
+  cover();
+  scene.style.setProperty("--sky", night ? "#ffffff" : "#0a0b0d");
   document.body.append(scene);
+  // Nobody can scroll the page away under the film
+  const stay = (event: Event) => event.preventDefault();
+  scene.addEventListener("touchmove", stay, { passive: false });
+  scene.addEventListener("wheel", stay, { passive: false });
+  const stayKeys = (event: KeyboardEvent) => {
+    if ([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) event.preventDefault();
+  };
+  addEventListener("keydown", stayKeys);
   let changed = false, now = 0, before = 0;
   function changePage() {
     changed = true;
@@ -201,6 +220,7 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
     scene.style.pointerEvents = "none"; // the change looks for the text that you read, under the film
     change();
     scene.style.pointerEvents = "";
+    cover(); // the change moves the page a little
     real = Boolean(look());
     root.classList.toggle("logo-comes", real);
   }
@@ -211,6 +231,7 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
     if (now >= CHANGE && !changed) changePage();
     if (now >= LENGTH) return end();
     paint(now);
+    if (now > (TURNS + STANDS) / 2) scene.style.setProperty("--sky", night ? "#0a0b0d" : "#ffffff");
     if (stage.before && !changed) root.classList.add("logo-comes");
     // The desk draws its new look once, and then it waits until somebody can see it
     root.classList.toggle("covered", now > CHANGE + 60 && now < STANDS);
@@ -221,6 +242,7 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
     if (!changed) changePage();
     root.classList.remove("behind-scene", "logo-comes", "covered");
     root.classList.add("lit"); // the lamp of the page is on already
+    removeEventListener("keydown", stayKeys);
     scene.remove();
     done();
   }
