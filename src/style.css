@@ -431,6 +431,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .scene::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 1; height: 0.25rem; background-color: var(--sky); }
 }
 .scene canvas { position: absolute; left: 0; top: 0; }
+.scene > div { position: absolute; inset: 0; }
 .scene svg { position: absolute; left: 0; top: 0; width: 300px; height: 480px; overflow: visible; transform-origin: 0 0; will-change: transform; }
 .scene :is(.front, .eyes) { fill: #ffffff; }
 .scene .day .disc { fill: #ffffff; stroke: #16171d; }
@@ -443,7 +444,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
 /* The light under the logo comes when the logo lands */
 :is(.behind-scene, .lit)[data-theme="dark"] .signal { animation: none; }
-.behind-scene .beam { animation: beam 0.4s 3.03s both; }
+.behind-scene .beam { animation: beam 0.4s 3.43s both; }
 @keyframes beam { from { opacity: 0; } }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
