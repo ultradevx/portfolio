@@ -497,9 +497,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .top { flex-wrap: wrap; gap: 0 0.5rem; padding-block: 0.75rem 0; }
   .name { gap: 0.5em; margin-right: auto; font-size: clamp(1rem, 4.9vw, 1.25rem); }
   .name svg { height: 2em; }
-  .top .icon-button { margin-left: 0; }
+  /* This row stays when you scroll, so the button for the look is in it */
+  .top .icon-button { order: 2; min-width: 2.5rem; margin-left: 0; padding-inline: 0; }
   .cv { gap: 0.25rem; padding-inline: 0.625rem; }
-  .top nav { order: 1; justify-content: space-between; gap: 0.5rem; width: 100%; margin: 0; font-size: 0.9375rem; white-space: nowrap; }
+  .top nav { order: 1; justify-content: space-between; gap: 0.25rem; flex: 1 1 calc(100% - 3rem); min-width: 0; margin: 0; font-size: clamp(0.875rem, 3.6vw, 0.9375rem); white-space: nowrap; }
   .top nav > a, .menu button { padding-block: 0.625rem; }
   .menu { position: static; }
   .menu ul { top: 100%; left: 0; }
@@ -522,10 +523,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .end { font-size: 0.9375rem; }
 }
 
+@media (max-width: 24rem) {
+  .menu .arrow { display: none; }
+}
 /* On very small phones the logo would push the theme button to a new line */
 @media (max-width: 22rem) {
   .name svg { display: none; }
-  .top nav { gap: 0.25rem; font-size: 0.875rem; }
+  .top nav { font-size: 0.8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

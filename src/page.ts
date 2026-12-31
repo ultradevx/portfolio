@@ -8,6 +8,7 @@ import { showReached, startMotion } from "./motion";
 import { cinema, type Film, flight, show, world } from "./films";
 import { play } from "./scene";
 import { erbil, newroz, oneLine } from "./stories";
+import { climb, home, planet } from "./worlds";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
@@ -59,13 +60,13 @@ switcher.addEventListener("click", async () => {
 });
 
 // Only for choosing: each button changes the look in its own way
-const FILMS: Record<string, Film> = { world, flight, cinema, erbil, newroz, line: oneLine };
-let idea = "erbil";
+const FILMS: Record<string, Film> = { world, flight, cinema, erbil, newroz, line: oneLine, home, climb, planet };
+let idea = "world";
 const ideas = document.createElement("div");
 ideas.className = "ideas";
-for (const [i, name] of ["erbil", "newroz", "line", "world"].entries()) {
+for (const [i, name] of ["world", "home", "climb", "planet"].entries()) {
   const button = document.createElement("button");
-  button.textContent = `${i + 1} ${{ world: "World", erbil: "Erbil", newroz: "Newroz", line: "One line" }[name]}`;
+  button.textContent = `${i + 1} ${{ world: "World", home: "Home and city", climb: "Climber", planet: "Little planet" }[name]}`;
   button.onclick = () => { idea = name; switcher.click(); };
   ideas.append(button);
 }
