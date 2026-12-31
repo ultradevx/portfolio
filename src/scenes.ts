@@ -96,7 +96,7 @@ function animate(
     const isPlaying = entry.isIntersecting && !reducedMotion.matches;
     let last = performance.now();
     renderer.setAnimationLoop(isPlaying ? (now) => {
-      if (!document.documentElement.classList.contains("covered")) render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
+      if (!document.documentElement.classList.contains("changing")) render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
       last = now;
     } : null);
   }).observe(canvas);
