@@ -1,14 +1,15 @@
 // The film between the two looks: a small round world with a day side and a night side makes half a turn.
 // The modern side is always on the left, and the classic one on the right. So the world turns to the right
-// for the modern look, and to the left for the classic one, and each side brings its own logo.
+// for the modern look, and to the left for the classic one. The logo stays above the world, and the line between
+// the two sides changes it piece by piece.
 // The page changes behind the film, while nobody can see it.
 
 const FLIES = 440;
 const CHANGE = 440; // the logo has just arrived and the world still stands, so nobody sees if this takes a moment
 const GROWN = 640; // all houses are up
 const TURNS = 600;
-const STANDS = 3100;
-const LENGTH = 3720;
+const STANDS = 3500;
+const LENGTH = 4120;
 
 type Box = { x: number; y: number; big: number };
 type Stage = {
@@ -22,14 +23,16 @@ type Stage = {
   before: Box | null;
   after: () => Box | null;
   put: (which: "old" | "new", box: Box, turn?: number, visible?: number) => void;
+  // Shows of each logo only what is on its own side of the line
+  cut: (line: { x: number; y: number; angle: number } | null) => void;
 };
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 // How far a movement is that begins and ends at these times
 const part = (now: number, from: number, to: number) => clamp((now - from) / (to - from));
 const smooth = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
-// Starts and stops softly. Between that, it has nearly the same speed, also where both sides are up
-const turnAround = (p: number) => p - Math.sin(2 * Math.PI * p) / (4 * Math.PI) - Math.sin(4 * Math.PI * p) / (8 * Math.PI);
+// Starts and stops softly, and takes its time in the middle, where the line goes over the logo
+const turnAround = (p: number) => p - (0.3 * Math.sin(2 * Math.PI * p)) / (2 * Math.PI) - (0.7 * Math.sin(4 * Math.PI * p)) / (4 * Math.PI);
 const slowDown = (p: number) => 1 - (1 - p) ** 3;
 const speedUp = (p: number) => p ** 3;
 // Goes a bit too far and comes back
@@ -52,7 +55,7 @@ function land({ after, put, night, size }: Stage, from: Box, flies: number) {
 
 // A small round world with a day side and a night side. It makes half a turn.
 function makeWorld(stage: Stage) {
-  const { draw, width, height, night, size, sharp, before, put } = stage;
+  const { draw, width, height, night, size, sharp, before, put, cut } = stage;
   const round = Math.min(height * 0.42, width * 0.95);
   const tall = round * 0.36;
   const far = round + tall + size * 1.35;
@@ -61,7 +64,6 @@ function makeWorld(stage: Stage) {
   const wide = Math.hypot(width, height) * 1.3;
   const goal: Box = { x: cx, y: cy - far, big: size };
   const turns = night ? -1 : 1;
-  const soft = Math.max(0.03, (cx / 2 - size * 1.1) / far / 1.7);
   // Half of the houses belong to the side that is up first
   const houses = Array.from({ length: 44 }, (_, i) => {
     const side = i < 22 ? 0 : 1;
@@ -174,22 +176,15 @@ function makeWorld(stage: Stage) {
     } else drawWorld(draw, now);
     draw.restore();
 
-    // Each logo stays over its own side. away is 1 when it is outside of the window, and 0 in the middle of it.
-    const place = (away: number, to: number): Box => {
-      const w = Math.max(0, away * 2 - 1);
-      // So far from the middle, the two sides meet up there. The logo begins softly to stay behind that line.
-      const line = far * Math.tan(Math.min(w, 0.96) * Math.PI / 2) * (w / (w + soft));
-      return { x: cx + to * (cx * away + line), y: goal.y + Math.sin(away * Math.PI) * size * 0.35, big: size };
-    };
-    const tilt = (box: Box) => ((box.x - cx) / cx) * 14;
-    const old = place(turned, turns);
+    // It meets the line, and then it goes along with it for a moment. So people see each piece change.
+    const sway = -turns * Math.sin(2 * Math.PI * turned);
+    const above: Box = { x: goal.x + sway * size * 0.6, y: goal.y + Math.sin(turned * Math.PI) * size * 0.2, big: size };
     const start = before ?? { ...goal, y: -size * 2 };
-    const p = smooth(part(now, 0, FLIES));
-    if (now < STANDS) put("old", p < 1 ? between(start, goal, p) : old, p < 1 ? 0 : tilt(old));
-    else put("old", old, 0, 0);
-    const next = place(1 - turned, -turns);
     if (goes > 0) land(stage, goal, part(now, STANDS + 60, LENGTH - 40));
-    else put("new", next, tilt(next), now < TURNS ? 0 : 1);
+    else put("new", above, sway * 7, now < TURNS ? 0 : 1);
+    if (now < TURNS) put("old", between(start, goal, smooth(part(now, 0, FLIES))));
+    else put("old", above, sway * 7, now < STANDS ? 1 : 0);
+    cut(now < TURNS || now >= STANDS ? null : { x: cx, y: cy, angle });
   };
 }
 
@@ -206,7 +201,7 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
   const scene = document.createElement("div");
   scene.className = "scene";
   scene.setAttribute("aria-hidden", "true");
-  scene.innerHTML = `<canvas width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}" style="width: ${width}px; height: ${height}px"></canvas><svg class="${night ? "day" : "night"}" viewBox="0 0 300 480">${LOGO}</svg><svg class="${night ? "night" : "day"}" viewBox="0 0 300 480">${LOGO}</svg>`;
+  scene.innerHTML = `<canvas width="${Math.round(width * sharp)}" height="${Math.round(height * sharp)}" style="width: ${width}px; height: ${height}px"></canvas><div class="${night ? "day" : "night"}"><svg viewBox="0 0 300 480">${LOGO}</svg></div><div class="${night ? "night" : "day"}"><svg viewBox="0 0 300 480">${LOGO}</svg></div>`;
   const draw = scene.querySelector("canvas")!.getContext("2d")!;
   draw.scale(sharp, sharp);
   const [old, next] = scene.querySelectorAll("svg");
@@ -227,6 +222,18 @@ export function showWorld(night: boolean, change: () => void, done: () => void) 
       badge.style.opacity = String(visible);
       // It turns around the middle of the disc
       badge.style.transform = `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${scale}) translate(-150px, -130px)`;
+    },
+    cut(line) {
+      const far = 2 * (width + height);
+      for (const [badge, side] of [[old, 1], [next, -1]] as const) {
+        const half = badge.parentElement!;
+        if (!line) { half.style.clipPath = ""; continue; }
+        // The line, and a large half of the window next to it
+        const [ax, ay] = [Math.cos(line.angle) * far, Math.sin(line.angle) * far];
+        const [ux, uy] = [ay * side, -ax * side];
+        const corners = [[-ax, -ay], [ax, ay], [ax + ux, ay + uy], [-ax + ux, -ay + uy]];
+        half.style.clipPath = `polygon(${corners.map(([x, y]) => `${line.x + x}px ${line.y + y}px`).join(", ")})`;
+      }
     },
   };
   const paint = makeWorld(stage);
