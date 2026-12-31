@@ -412,12 +412,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rise { transition: opacity 0.8s var(--smooth), translate 0.8s var(--smooth); }
 .unseen { opacity: 0; translate: 0 1.25rem; }
 
-/* The new look spreads over the page from the button. Its edge is soft, like light. */
-@property --open { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-:is(.changing, .going) * { transition: none !important; }
-.changing::view-transition-old(root) { animation: none; }
-.changing::view-transition-new(root) { animation: open 0.9s cubic-bezier(0.45, 0, 0.25, 1) both; mix-blend-mode: normal; mask: radial-gradient(circle farthest-corner at var(--from), #000 calc(var(--open) - 25%), #0000 var(--open)); }
-@keyframes open { to { --open: 125%; } }
+/* The film between the two looks, see world.ts */
+.scene { position: fixed; inset: 0; z-index: 10; overflow: clip; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene svg { position: absolute; left: 0; top: 0; width: 300px; height: 480px; overflow: visible; transform-origin: 0 0; will-change: transform; }
+.scene :is(.front, .eyes) { fill: #ffffff; }
+.scene .day .disc { fill: #ffffff; stroke: #16171d; }
+.scene .day .outline { fill: #16171d; }
+.scene .day .string { display: inline; }
+.scene .night .disc { fill: #0a0b0d; stroke: #ecebe5; }
+.scene .night .outline { fill: transparent; }
+.scene .night .string { display: none; }
+:is(.behind-scene, .going) * { transition: none !important; }
+.logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
+/* The light under the logo comes when the logo lands */
+:is(.behind-scene, .lit)[data-theme="dark"] .signal { animation: none; }
+.behind-scene .beam { animation: beam 0.4s 1.3s both; }
+@keyframes beam { from { opacity: 0; } }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
 .going .bar { view-transition-name: bar; }

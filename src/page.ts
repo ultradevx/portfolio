@@ -5,21 +5,21 @@ import "@fontsource/bevan/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { showReached, startMotion } from "./motion";
+import { showWorld } from "./world";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
 onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#0a0b0d" : "#ffffff"));
 
-// Changes the page with an animation from style.css
+// Jumps to a part of the page with an animation from style.css
 let latest: ViewTransition | undefined;
-function animateChange(name: "changing" | "going", change: () => void) {
-  root.classList.remove("changing", "going");
-  root.classList.add(name);
+function animateJump(change: () => void) {
+  root.classList.add("going");
   const transition = (latest = document.startViewTransition(change));
   transition.ready.catch(() => {});
   transition.finished.finally(() => {
     if (transition !== latest) return;
-    root.classList.remove(name);
+    root.classList.remove("going");
     latest = undefined;
   });
 }
@@ -32,7 +32,8 @@ addEventListener("click", async ({ target, clientX, clientY }) => {
   document.elementFromPoint(clientX, clientY)?.dispatchEvent(click);
 });
 
-// The other look opens from the button. A browser that can't do that only changes it.
+// The button for the other look starts a little film
+let playing = false;
 const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
 switcher.addEventListener("click", async () => {
@@ -44,12 +45,12 @@ switcher.addEventListener("click", async () => {
     localStorage.setItem("theme", root.dataset.theme);
     if (scrollY) scrollBy({ top: reading.getBoundingClientRect().top - top, behavior: "instant" });
   };
-  if (reducedMotion.matches || !document.startViewTransition) return change();
+  if (reducedMotion.matches) return change();
+  if (playing) return;
+  playing = true;
   // The page must not wait for the headings of the other look while it changes
   await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em Bevan');
-  const { left, top, width, height } = switcher.getBoundingClientRect();
-  root.style.setProperty("--from", `${left + width / 2}px ${top + height / 2}px`);
-  animateChange("changing", change);
+  showWorld(!isClassic(), change, () => { playing = false; });
 });
 
 startMotion();
@@ -87,7 +88,7 @@ find(".bar").addEventListener("click", (event) => {
   event.preventDefault();
   const way = Math.sign(part.getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop));
   root.style.setProperty("--way", String(way));
-  animateChange("going", () => {
+  animateJump(() => {
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     part.scrollIntoView({ behavior: "instant" });
     showReached();
