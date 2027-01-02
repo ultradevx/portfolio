@@ -96,7 +96,8 @@ function animate(
     const isPlaying = entry.isIntersecting && !reducedMotion.matches;
     let last = performance.now();
     renderer.setAnimationLoop(isPlaying ? (now) => {
-      if (!document.documentElement.classList.contains("covered")) render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
+      // While the line moves over the page, the desk stays as it is. It has drawn its new look already
+      if (!document.documentElement.classList.contains("wiping")) render(Math.min(Math.max(now - last, 0) / 1000, 0.1));
       last = now;
     } : null);
   }).observe(canvas);

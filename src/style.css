@@ -422,30 +422,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rise { transition: opacity 0.8s var(--smooth), translate 0.8s var(--smooth); }
 .unseen { opacity: 0; translate: 0 1.25rem; }
 
-/* The film between the two looks, see world.ts */
-.scene { position: fixed; inset: 0; z-index: 10; overflow: clip; }
-/* Safari on the iPhone cuts everything fixed off above its bottom bar, so there the film lies on the page itself */
-@media (pointer: coarse) {
-  .scene { position: absolute; bottom: auto; }
-  /* Safari paints the bar with the clock in the color of a fixed element at the top */
-  .scene::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 1; height: 0.25rem; background-color: var(--sky); }
-}
-.scene canvas { position: absolute; left: 0; top: 0; }
-.scene > div { position: absolute; inset: 0; }
-.scene svg { position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; will-change: transform; }
-.scene :is(.front, .eyes) { fill: #ffffff; }
-.scene .day .disc { fill: #ffffff; stroke: #16171d; }
-.scene .day .outline { fill: #16171d; }
-.scene .day .string { display: inline; }
-.scene .night .disc { fill: #0a0b0d; stroke: #ecebe5; }
-.scene .night .outline { fill: transparent; }
-.scene .night .string { display: none; }
-:is(.behind-scene, .going) * { transition: none !important; }
-.logo-comes .signal :is(.disc, .logo, .string) { visibility: hidden; }
-/* The light under the logo comes when the logo lands */
-:is(.behind-scene, .lit)[data-theme="dark"] .signal { animation: none; }
-.behind-scene .beam { animation: beam 0.4s 3.43s both; }
-@keyframes beam { from { opacity: 0; } }
+/* The other look: a red line moves over the page, and the new look comes behind it. To the modern one it goes to the right,
+   and back to the left. By now the page has the new look already, so its name says the way. */
+:is(.wiping, .going) * { transition: none !important; }
+.wiping { --slow: 1.8s cubic-bezier(0.6, 0, 0.3, 1) both; }
+/* The line is a red area over the whole page, and only a thin part of it shows. So both move with a clip-path, and the
+   line never leaves the edge between the two looks. */
+.edge { position: fixed; inset: 0; z-index: 10; background: var(--red); pointer-events: none; view-transition-name: edge; }
+.wiping::view-transition-old(root), .wiping::view-transition-group(edge) { animation: none; }
+.wiping::view-transition-new(root) { animation: show-from-left var(--slow); }
+.wiping::view-transition-new(edge) { animation: line-to-right var(--slow); }
+.wiping[data-theme="dark"]::view-transition-new(root) { animation-name: show-from-right; }
+.wiping[data-theme="dark"]::view-transition-new(edge) { animation-name: line-to-left; }
+.wiping::view-transition-old(edge) { display: none; }
+@keyframes show-from-left { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes show-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes line-to-right { from { clip-path: inset(0 100% 0 -0.25rem); } to { clip-path: inset(0 0 0 calc(100% - 0.25rem)); } }
+@keyframes line-to-left { from { clip-path: inset(0 -0.25rem 0 100%); } to { clip-path: inset(0 calc(100% - 0.25rem) 0 0); } }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
 .going .bar { view-transition-name: bar; }
