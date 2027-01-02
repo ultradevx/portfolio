@@ -3,7 +3,8 @@
 The personal site of Mohammed Khalid, a full-stack engineer in Erbil, Iraq.
 
 - **Experience, projects, teaching and skills** on one page.
-- **A page for each project**, like [LendLoop](https://ultradevx.dev/projects/lendloop/).
+- **A page for each project**, like [LendLoop](https://ultradevx.dev/projects/lendloop/), and one with [all of them](https://ultradevx.dev/projects/).
+- **[About me](https://ultradevx.dev/about/)**, my [work](https://ultradevx.dev/work/) and my [courses](https://ultradevx.dev/courses/).
 - **A 3D desk**, modeled in Blender and shown with three.js.
 - **Real lessons to try**: the lamp and the Quran player from my Raylib course, and the cubes from the starter kit of my OpenGL course.
 - **A classic and a modern look**. The classic one is black and white, like an old film, and only the red stays. The modern one has colors. The button in the top bar changes between them, and for a moment you see both.
@@ -20,7 +21,7 @@ npm run dev
 
 ## Add a project page
 
-Copy a folder in `projects`, and change its text, title and description. Then add its picture for links as `public/images/share-<folder>.jpg` (1200 x 630), its address in `public/sitemap.xml`, and a link on the home page. The top bar, the footer and the shared part of the head are in `parts`, and `vite.config.ts` puts them into every page.
+Copy a folder in `projects`, and change its text, title and description. Then add its picture for links as `public/images/share-<folder>.jpg` (1200 x 630), its address in `public/sitemap.xml`, and a link on the home page and in `projects/index.html`. The top bar, the footer and the shared part of the head are in `parts`, and `vite.config.ts` puts them into every page.
 
 ## Deployment
 

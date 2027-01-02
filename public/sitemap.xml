@@ -5,6 +5,10 @@
     <image:image><image:loc>https://ultradevx.dev/ultradevx-logo.png</image:loc></image:image>
     <image:image><image:loc>https://ultradevx.dev/ultradevx-logo-with-name.png</image:loc></image:image>
   </url>
+  <url><loc>https://ultradevx.dev/about/</loc></url>
+  <url><loc>https://ultradevx.dev/work/</loc></url>
+  <url><loc>https://ultradevx.dev/projects/</loc></url>
+  <url><loc>https://ultradevx.dev/courses/</loc></url>
   <url><loc>https://ultradevx.dev/projects/oopsdex/</loc></url>
   <url><loc>https://ultradevx.dev/projects/lendloop/</loc></url>
   <url><loc>https://ultradevx.dev/projects/walk-the-curled-world/</loc></url>
