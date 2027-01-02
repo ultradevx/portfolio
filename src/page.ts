@@ -5,23 +5,23 @@ import "@fontsource/bevan/latin-400.css";
 import "./style.css";
 import { find, isClassic, onChoose, onLook, reducedMotion } from "./dom";
 import { showReached, startMotion } from "./motion";
-import { showWorld } from "./world";
 
 const root = document.documentElement;
 // Phones paint their status bar in this color, so it has to match the top of the page
 onLook(() => (find<HTMLMetaElement>("meta[name=theme-color]").content = isClassic() ? "#1b1c21" : "#eceef3"));
 
-// Jumps to a part of the page with an animation from style.css
+// Changes the page with an animation from style.css: "going" to a part of the page, or "wiping" to the other look
 let latest: ViewTransition | undefined;
-function animateJump(change: () => void) {
-  root.classList.add("going");
+function animate(name: "going" | "wiping", change: () => void) {
+  root.classList.add(name);
   const transition = (latest = document.startViewTransition(change));
   transition.ready.catch(() => {});
   transition.finished.finally(() => {
     if (transition !== latest) return;
-    root.classList.remove("going");
+    root.classList.remove(name);
     latest = undefined;
   });
+  return transition;
 }
 // While it runs, a click reaches no button. So it ends the animation, and then it counts.
 addEventListener("click", async ({ target, clientX, clientY }) => {
@@ -32,7 +32,7 @@ addEventListener("click", async ({ target, clientX, clientY }) => {
   document.elementFromPoint(clientX, clientY)?.dispatchEvent(click);
 });
 
-// The button for the other look starts a little film
+// The button for the other look: a line moves over the page, and the other look comes behind it
 let playing = false;
 const switcher = find("#theme");
 onLook(() => switcher.setAttribute("aria-label", isClassic() ? "Modern look" : "Classic look"));
@@ -45,12 +45,17 @@ switcher.addEventListener("click", async () => {
     localStorage.setItem("theme", root.dataset.theme);
     if (scrollY) scrollBy({ top: reading.getBoundingClientRect().top - top, behavior: "instant" });
   };
-  if (reducedMotion.matches) return change();
+  if (reducedMotion.matches || !document.startViewTransition) return change();
   if (playing) return;
   playing = true;
   // The page must not wait for the headings of the other look while it changes
   await document.fonts.load(isClassic() ? '800 1em "League Spartan"' : '1em Bevan');
-  showWorld(!isClassic(), change, () => { playing = false; });
+  const edge = document.createElement("i");
+  edge.className = "edge";
+  document.body.append(edge);
+  await animate("wiping", change).finished;
+  edge.remove();
+  playing = false;
 });
 
 startMotion();
@@ -88,7 +93,7 @@ find(".bar").addEventListener("click", (event) => {
   event.preventDefault();
   const way = Math.sign(part.getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop));
   root.style.setProperty("--way", String(way));
-  animateJump(() => {
+  animate("going", () => {
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     part.scrollIntoView({ behavior: "instant" });
     showReached();
