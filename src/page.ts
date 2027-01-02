@@ -53,7 +53,11 @@ switcher.addEventListener("click", async () => {
   const edge = document.createElement("i");
   edge.className = "edge";
   document.body.append(edge);
-  await animate("wiping", change).finished;
+  await animate("wiping", () => {
+    change();
+    root.classList.add("changed");
+  }).finished;
+  root.classList.remove("changed");
   edge.remove();
   playing = false;
 });

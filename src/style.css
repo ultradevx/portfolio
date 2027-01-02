@@ -423,22 +423,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .unseen { opacity: 0; translate: 0 1.25rem; }
 
 /* The other look: a red line moves over the page, and the new look comes behind it. To the modern one it goes to the right,
-   and back to the left. By now the page has the new look already, so its name says the way. */
+   and back to the left. By now the page has the new look already, so its name says the way.
+   Only the graphics card moves things here, so it stays smooth: the new look is in a window that slides in, and slides the
+   other way in it. So it stands still, and only the window moves. For this, both looks need a name of their own. */
 :is(.wiping, .going) * { transition: none !important; }
-.wiping { --slow: 3s cubic-bezier(0.6, 0, 0.35, 1) both; }
-/* The line is a red area over the whole page, and only a thin part of it shows. So both move with a clip-path, and the
-   line never leaves the edge between the two looks. */
-.edge { position: fixed; inset: 0; z-index: 10; background: var(--red); pointer-events: none; view-transition-name: edge; }
-.wiping::view-transition-old(root), .wiping::view-transition-group(edge) { animation: none; }
-.wiping::view-transition-new(root) { animation: show-from-left var(--slow); }
-.wiping::view-transition-new(edge) { animation: line-to-right var(--slow); }
-.wiping[data-theme="dark"]::view-transition-new(root) { animation-name: show-from-right; }
-.wiping[data-theme="dark"]::view-transition-new(edge) { animation-name: line-to-left; }
+.wiping { --slow: 3s cubic-bezier(0.6, 0, 0.35, 1) both; --from: -100%; --back: 100%; view-transition-name: before; }
+.wiping.changed { view-transition-name: after; }
+.wiping[data-theme="dark"] { --from: 100%; --back: -100%; }
+/* A moving logo would make the browser draw the whole page again and again */
+.wiping * { animation-play-state: paused !important; }
+.edge { position: fixed; inset: 0 auto 0 0; z-index: 10; width: 0.25rem; background: var(--red); pointer-events: none; view-transition-name: edge; }
+.wiping::view-transition-group(before), .wiping::view-transition-old(before), .wiping::view-transition-new(after) { animation: none; }
+.wiping::view-transition-group(after) { overflow: clip; animation: slide-in var(--slow); }
+.wiping::view-transition-image-pair(after) { animation: stand-still var(--slow); }
+.wiping::view-transition-group(edge) { z-index: 1; animation: line-to-right var(--slow); }
+.wiping[data-theme="dark"]::view-transition-group(edge) { animation-name: line-to-left; }
 .wiping::view-transition-old(edge) { display: none; }
-@keyframes show-from-left { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes show-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes line-to-right { from { clip-path: inset(0 100% 0 -0.25rem); } to { clip-path: inset(0 0 0 calc(100% - 0.25rem)); } }
-@keyframes line-to-left { from { clip-path: inset(0 -0.25rem 0 100%); } to { clip-path: inset(0 calc(100% - 0.25rem) 0 0); } }
+.wiping::view-transition-new(edge) { animation: none; }
+@keyframes slide-in { from { transform: translateX(var(--from)); } to { transform: none; } }
+@keyframes stand-still { from { transform: translateX(var(--back)); } to { transform: none; } }
+@keyframes line-to-right { from { transform: translateX(-0.25rem); } to { transform: translateX(100vw); } }
+@keyframes line-to-left { from { transform: translateX(100vw); } to { transform: translateX(-0.25rem); } }
 
 /* A choice in the menu goes straight there. The top bar stays, and only the line below it moves. */
 .going .bar { view-transition-name: bar; }
