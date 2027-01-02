@@ -425,7 +425,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* The other look: a red line moves over the page, and the new look comes behind it. To the modern one it goes to the right,
    and back to the left. By now the page has the new look already, so its name says the way. */
 :is(.wiping, .going) * { transition: none !important; }
-.wiping { --slow: 2.4s cubic-bezier(0.6, 0, 0.35, 1) both; }
+.wiping { --slow: 3s cubic-bezier(0.6, 0, 0.35, 1) both; }
 /* The line is a red area over the whole page, and only a thin part of it shows. So both move with a clip-path, and the
    line never leaves the edge between the two looks. */
 .edge { position: fixed; inset: 0; z-index: 10; background: var(--red); pointer-events: none; view-transition-name: edge; }
